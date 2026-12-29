@@ -1,0 +1,141 @@
+Une équation différentielle, c'est une énigme dont la réponse est une fonction. Ce chapitre suit les diapos du Dr H. Fall : ordre 1 à coefficients constants, ordre 1 à coefficients variables, ordre 2 à coefficients constants. Il ajoute ce que les épreuves demandent et que les diapos ne détaillent pas.
+
+:pre p2 p3 p7 p8 p9
+
+:fig champ | Une équation d'ordre 1 donne une pente en chaque point du plan. Résoudre, c'est suivre les flèches ; la condition initiale choisit la courbe.
+
+# 1. Qu'est-ce qu'une équation différentielle ?
+:old ana4 1
+:stop Donne l'ordre et la nature : (a) $y'+xy=\sin x$ ; (b) $y''+3y'=0$ ; (c) $y'+y^2=x$.
+(a) Ordre 1, linéaire, coefficients non constants. (b) Ordre 2, linéaire, coefficients constants, sans second membre. (c) Ordre 1, **non** linéaire à cause de $y^2$ : les méthodes de ce cours ne s'appliquent pas.
+:end
+:mem Vocabulaire
+
+# 2. Ordre 1, coefficients constants, sans second membre
+:old ana4 2
+:lab champ?f=-y/2&x=0&y=4 | Voir toutes les solutions de 2y' + y = 0
+:stop Résous $y'-4y=0$, puis $3y'+y=0$ avec $y(0)=2$.
+$y'-4y=0$ : $a=1$, $b=-4$, $-\frac ba=4$, donc $y=ke^{4x}$. $3y'+y=0$ : $y=ke^{-x/3}$ et $y(0)=k=2$, donc $y=2e^{-x/3}$. Le piège est le signe : $-\frac ba$.
+:end
+:mem Ordre 1 sans second membre
+
+# 3. Solution particulière et solution générale
+:old ana4 3
+:thm Quelle forme essayer pour $y_p$ ? {forme-yp}
+| Second membre $f(x)$ | Forme à essayer | Si cette forme est déjà solution sans second membre |
+| constante | constante $A$ | $Ax$ |
+| polynôme de degré $n$ | polynôme de degré $n$ **complet** | multiplier par $x$ |
+| $\alpha e^{rx}$ | $Ae^{rx}$ | $Axe^{rx}$, puis $Ax^2e^{rx}$ (ordre 2, racine double) |
+| $\alpha\cos\omega x+\beta\sin\omega x$ | $A\cos\omega x+B\sin\omega x$ (**les deux**) | multiplier par $x$ |
+| somme de plusieurs termes | somme des formes | terme par terme |
+:end
+La diapo ne donne que la ligne $\alpha e^{rx}$ ; les autres suivent le même principe : dériver une fonction de ce type redonne une fonction du même type, donc l'identification peut aboutir.
+:ex Second membre polynôme : $y'-2y=2x$ (Série 3, exercice 2)
+On essaie $y_p=Ax+B$, polynôme complet même si le second membre n'a pas de constante. $A-2(Ax+B)=2x$ donne $-2A=2$ et $A-2B=0$ : $A=-1$, $B=-\frac12$. Solution générale $y=ke^{2x}-x-\frac12$ ; avec $y(0)=\frac14$, $k=\frac34$.
+:end
+:stop Quelle forme essaies-tu pour $y'+y=3e^{-x}$ ? Et pour $y'+y=x^2$ ?
+$e^{-x}$ est déjà solution sans second membre ($-\frac ba=-1$) : on essaie $Axe^{-x}$, et $A=3$. Pour $x^2$ : $Ax^2+Bx+C$, qui donne $x^2-2x+2$.
+:end
+:mem Solution particulière
+
+# 4. Ordre 1, coefficients non constants, sans second membre
+:old ana4 4
+:att L'intervalle fait partie de la réponse
+Pour $(x+1)y'+y=0$ sur $]-1,+\infty[$, on a $x+1>0$ : on peut écrire $\ln(x+1)$ sans valeur absolue, et $y_0=\frac k{x+1}$. L'énoncé donne toujours l'intervalle : recopie-le.
+:end
+:stop Résous $(x^2+1)y'+xy=0$ sur $\mathbb R$.
+$-\frac ba=-\frac x{x^2+1}$, de [[prim-comp|la forme $\frac{u'}{2u}$]] au signe près : $G=-\frac12\ln(x^2+1)$. Donc $y=ke^{G}=\frac k{\sqrt{x^2+1}}$.
+:end
+:mem Coefficients non constants
+
+# 5. Variation de la constante
+:old ana4 5
+:ex L'équation tombée deux fois : $(x+1)y'+y=6x(x+1)$, $y(1)=0$ (examen 2021-2022 et rattrapage 2023-2024)
+1. Sans second membre : $y_0=\frac k{x+1}$.
+2. Variation de la constante : $k'=\frac{f}{a}e^{-G}=\frac{6x(x+1)}{x+1}(x+1)=6x^2+6x$, donc $k(x)=2x^3+3x^2$.
+3. $y_p=\frac{2x^3+3x^2}{x+1}$ et $y=\frac{2x^3+3x^2+k}{x+1}$.
+4. $y(1)=\frac{5+k}2=0$, donc $k=-5$ et $y=\frac{2x^3+3x^2-5}{x+1}$.
+**Raccourci à remarquer** : le premier membre est $\big((x+1)y\big)'$. On intègre directement : $(x+1)y=2x^3+3x^2+k$.
+:end
+:lab champ?f=6*x-y/(x+1)&x=1&y=0&xmin=-0.9&xmax=3 | Tracer cette solution
+:stop Dans la variation de la constante, qu'est-ce qui doit **toujours** se simplifier ?
+Les termes en $k(x)$ : il ne doit rester que $k'(x)$. S'il reste un $k(x)$, il y a une erreur dans $G$ ou dans la dérivée. C'est ton meilleur contrôle.
+:end
+:mem Variation de la constante
+
+# 6. Ordre 2 : l'équation caractéristique, cas de deux racines réelles
+:old ana4 6
+:mem Équation caractéristique
+
+# 7. Ordre 2 : racine double et racines complexes
+:old ana4 7
+:lab oscillateur?a=1&b=2&c=5 | Passer d'un régime à l'autre avec les curseurs
+:stop $y''+4y=0$ avec $y(0)=0$ et $y'(0)=2$ : donne $y$ et la période.
+$r^2+4=0$, $r=\pm2i$ : $y=\lambda\cos2x+\mu\sin2x$. $y(0)=\lambda=0$ ; $y'(0)=2\mu=2$, $\mu=1$. Donc $y=\sin2x$, de période $\frac{2\pi}2=\pi$.
+:end
+:mem Racine double et racines complexes
+
+# 8. Ordre 2 avec second membre
+:old ana4 8
+:ex Examen 2024-2025 : $3y''+12y'+9y=9x-15$
+1. **La proposition $y=x-3$** : $y'=1$, $y''=0$, donc $0+12+9(x-3)=9x-15$. Oui, c'est une solution particulière.
+2. **Sans second membre** : $3r^2+12r+9=0$, soit $r^2+4r+3=0$, racines $-1$ et $-3$. $y_0=\lambda e^{-x}+\mu e^{-3x}$.
+3. **Générale** : $y_g=\lambda e^{-x}+\mu e^{-3x}+x-3$.
+:end
+:stop Quelle forme essaies-tu pour $y''+y=\cos x$ ?
+$\cos x$ et $\sin x$ sont solutions sans second membre ($r=\pm i$) : on multiplie par $x$ et on essaie $x(A\cos x+B\sin x)$. On trouve $\frac x2\sin x$ : l'amplitude grandit sans fin, c'est la **résonance**.
+:end
+:mem Ordre 2 avec second membre
+
+# 9. Trois équations d'ingénieur, résolues
+:ex Circuit RL : $Li'+Ri=E$, $i(0)=0$ (examen 2021-2022)
+$i_0=ke^{-Rt/L}$, $i_p=\frac ER$, et $i(0)=0$ impose $k=-\frac ER$ : $i(t)=\frac ER\left(1-e^{-Rt/L}\right)$.
+:end
+:ex Pendule : $\theta''+\frac g\ell\theta=0$, $\theta(0)=\theta_0$, $\theta'(0)=0$ (examen 2022-2023)
+$r=\pm i\omega$ avec $\omega=\sqrt{\frac g\ell}$. $\theta=\lambda\cos\omega t+\mu\sin\omega t$ ; $\theta(0)=\lambda=\theta_0$ ; $\theta'(0)=\mu\omega=0$. Donc $\theta(t)=\theta_0\cos\left(\sqrt{\tfrac g\ell}\,t\right)$, de période $T=2\pi\sqrt{\frac\ell g}$. L'équation exacte contient $\sin\theta$ ; on l'a remplacé par $\theta$ : c'est le DL d'ordre 1 du chapitre 1.
+:end
+:ex Flambement : $EIv''+Pv=0$, barre articulée aux deux bouts (examen 2023-2024) {flambement}
+On pose $\omega^2=\frac P{EI}$ : $v=\lambda\cos\omega x+\mu\sin\omega x$. Articulation en $x=0$ : $v(0)=0$, donc $\lambda=0$. Articulation en $x=L$ : $v(L)=\mu\sin\omega L=0$.
+Deux possibilités : $\mu=0$, la barre reste droite ; ou $\sin\omega L=0$, soit $\omega L=n\pi$. La première charge qui permet une barre courbée est la **charge critique d'Euler** $P_{cr}=\frac{\pi^2EI}{L^2}$, et $v(x)=f\sin\frac{\pi x}L$, où $f$ est la flèche au milieu.
+:end
+:fig flambement | La déformée v(x) = f sin(πx/L) : une demi-sinusoïde entre les deux articulations.
+:att Conditions aux limites, conditions initiales
+Le pendule donne deux conditions **au même instant** : solution unique. La barre donne deux conditions en deux points **différents** : selon $P$, il peut y avoir une seule solution (zéro) ou une infinité. C'est ce qui fait apparaître la charge critique.
+:end
+:thm Trois résultats à savoir retrouver {trois-ingenieur}
+- Circuit RL, $i(0)=0$ : $i(t)=\frac ER\left(1-e^{-Rt/L}\right)$.
+- Pendule lâché de $\theta_0$ sans vitesse : $\theta(t)=\theta_0\cos\left(\sqrt{\frac g\ell}\,t\right)$, période $2\pi\sqrt{\frac\ell g}$.
+- Barre articulée comprimée : $v(x)=f\sin\frac{\pi x}L$, pour $P_{cr}=\frac{\pi^2EI}{L^2}$.
+:end
+:stop Dans l'examen 2023-2024, l'énoncé note $f$ la flèche maximale, au milieu. Comment l'utiliser ?
+$v\left(\frac L2\right)=\mu\sin\frac\pi2=\mu$, donc $\mu=f$ : $v(x)=f\sin\frac{\pi x}L$. L'équation linéaire seule ne donne pas la valeur de $f$.
+:end
+:mem Applications d'ingénieur
+
+# 10. Autres types d'équations d'ordre 1 (examen 2015-2016)
+Ces trois types ne sont pas dans les diapos de 2024, mais l'examen 2015-2016 de ton dossier les demande.
+:thm Variables séparables {separables}
+$y'=g(x)\,h(y)$ : on sépare, $\dfrac{dy}{h(y)}=g(x)\,dx$, et on intègre chaque côté. Exemple : $y'=xy$ donne $\ln|y|=\frac{x^2}2+c$, soit $y=ke^{x^2/2}$.
+:end
+:thm Équation homogène en $x$ et $y$ {homogene}
+$y'=\phi(x,y)$ où $\phi(tx,ty)=\phi(x,y)$ pour tout $t\neq0$ (degré 0). On pose $y=x\,z(x)$, donc $y'=z+xz'$ : l'équation en $z$ est à variables séparables. Test : $\frac{xy}{x^2+y^2}$ est homogène (les $t^2$ se simplifient) ; $\frac{x+y}{xy}$ ne l'est pas (il reste $\frac1t$).
+:end
+:thm Équation de Bernoulli {bernoulli}
+$y'+a(x)y=b(x)y^m$ avec $m\neq0,1$. On divise par $y^m$ et on pose $z=y^{1-m}$ : l'équation devient linéaire, $\frac{z'}{1-m}+a(x)z=b(x)$.
+:end
+:stop De quel type est $y'+\frac12y=\frac12(x-1)y^3$ ? Quel changement de fonction ?
+Bernoulli avec $m=3$. On pose $z=y^{-2}$, donc $z'=-2y^{-3}y'$ ; en divisant par $y^3$ : $-\frac12z'+\frac12z=\frac12(x-1)$, soit $z'-z=1-x$, linéaire. Solution : $z=x+ke^{x}$, donc $y^2=\frac1{x+ke^x}$.
+:end
+:mem Autres types d'ordre 1
+
+# 11. Systèmes différentiels (annoncés au plan, sans support)
+Le plan du Dr Fall annonce un chapitre 5 « Systèmes différentiels », mais aucun document de ton dossier ne le traite et aucune épreuve ne le demande. Voici le strict nécessaire, à compléter si ton prof l'aborde.
+:thm Résoudre $X'=AX$ en dimension 2
+Méthode 1, par **élimination** : on tire $y$ de la première équation, on reporte dans la seconde ; il reste une équation d'ordre 2 en $x$.
+Méthode 2, par les **valeurs propres** : si $A$ a deux valeurs propres $\lambda_1\neq\lambda_2$ de vecteurs propres $V_1,V_2$, alors $X(t)=\alpha e^{\lambda_1t}V_1+\beta e^{\lambda_2t}V_2$.
+:end
+:ex $x'=x+2y$, $y'=2x+y$
+Élimination : $y=\frac{x'-x}2$, donc $y'=\frac{x''-x'}2=2x+\frac{x'-x}2$, soit $x''-2x'-3x=0$. $r^2-2r-3=0$ : $r=3$ ou $r=-1$. $x=\alpha e^{3t}+\beta e^{-t}$, et $y=\frac{x'-x}2=\alpha e^{3t}-\beta e^{-t}$.
+Avec les valeurs propres : $\det(A-\lambda I)=(1-\lambda)^2-4=0$ donne $3$ et $-1$, vecteurs $(1,1)$ et $(1,-1)$. Même résultat.
+:end
+:mem Systèmes différentiels

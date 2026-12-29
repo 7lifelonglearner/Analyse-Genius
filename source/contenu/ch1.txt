@@ -1,0 +1,226 @@
+Ce chapitre suit les diapos du Dr H. Fall. Le fil rouge : **remplacer, près d'un point, une fonction difficile par un polynôme**, et savoir ce qu'on néglige. Les diapos donnent les formules ; les démonstrations et les explications sont ajoutées ici.
+
+:pre p1 p3 p5 p6
+
+:def Développement limité, en une phrase (diapo 3)
+Un développement limité (DL) d'une fonction $f$, continue au voisinage d'un point $a$, est une **approximation polynomiale** de cette fonction en ce point : $f$ = une fonction polynôme + un reste négligeable quand $x$ est proche de $a$. À l'ordre 1, on parle d'**approximation linéaire**.
+:end
+:fig zoom | L'idée en trois temps : plus on s'approche du point, plus la courbe ressemble à sa tangente. Un DL d'ordre 2 épouse aussi la courbure.
+
+# 1. Pourquoi approcher une fonction (diapos 3 à 7)
+:intu Un polynôme, c'est ce qu'on sait calculer
+Additionner, multiplier, dériver, intégrer : un polynôme se laisse faire à la main. $\sin x$, $e^x$ ou $\sqrt{1+x}$, non. Près d'un point, on échange donc la fonction contre un polynôme qui a **la même valeur, la même pente, la même courbure**… En physique, cela remplace une expression exacte mais malcommode par une expression simple (diapo 5 : barre en traction, mouvement harmonique).
+:end
+:def Négligeable : la notation $o$ et la notation $\varepsilon$ {petit-o}
+Près de 0, $g(x)=o(x^n)$ signifie $\frac{g(x)}{x^n}\to0$ : $g$ est minuscule **par rapport à** $x^n$. Le Dr Fall écrit la même chose $x^n\varepsilon(x)$, avec $\varepsilon(x)\to0$. Les deux écritures sont acceptées : $x^n\varepsilon(x)=o(x^n)$.
+:end
+:thm Calculer avec les $o$, près de 0
+- $x^m=o(x^n)$ dès que $m>n$ : près de 0, ce sont les petites puissances qui dominent ;
+- $o(x^n)+o(x^n)=o(x^n)$, et $3\,o(x^n)=o(x^n)$ : les $o$ ne se compensent jamais ;
+- $x^p\times o(x^n)=o(x^{n+p})$, et $\dfrac{o(x^n)}{x^p}=o(x^{n-p})$ : **diviser fait perdre des ordres**.
+:end
+
+## D'où vient l'ordre 1
+Si $f$ est [[deriv-regles|dérivable]] en $a$, alors $\lim_{h\to0}\frac{f(a+h)-f(a)}h=f'(a)$. Dire que ce quotient tend vers $f'(a)$, c'est dire qu'il vaut $f'(a)+\varepsilon(h)$ avec $\varepsilon(h)\to0$. On multiplie par $h$ :
+$$f(a+h)=f(a)+h\,f'(a)+h\,\varepsilon(h)$$
+C'est déjà un DL, à l'ordre 1. Avec $a=0$ : $f(x)=f(0)+xf'(0)+x\varepsilon(x)$.
+:ex Les deux exemples de la diapo 7
+$\sin x=\sin0+x\cos0+x\varepsilon(x)$, donc $\sin x\approx x$. Et $e^x=e^0+xe^0+x\varepsilon(x)$, donc $e^x\approx1+x$. La diapo écrit « $\sin x=x$ » : lis « $\approx$ », l'égalité n'est vraie qu'avec le reste.
+:end
+:stop Près de 0, lequel est négligeable devant l'autre : $x^2$ ou $x^3$ ? Et $x\,o(x)$, c'est un $o$ de quoi ?
+$\frac{x^3}{x^2}=x\to0$ : $x^3$ est négligeable devant $x^2$, on écrit $x^3=o(x^2)$. Près de 0, ce sont les **petites** puissances qui dominent, à l'inverse de l'infini. Et $x\,o(x)=o(x^2)$.
+:end
+:mem Pourquoi approcher une fonction
+
+# 2. La formule de Taylor (diapos 8 et 12)
+:thm La formule de Taylor en 0 et en $x_0$ {taylor}
+Au voisinage de 0, $f$ étant dérivable $n$ fois :
+$$f(x)=f(0)+x\frac{f'(0)}{1!}+x^2\frac{f''(0)}{2!}+x^3\frac{f^{(3)}(0)}{3!}+\dots+x^n\frac{f^{(n)}(0)}{n!}+x^n\varepsilon(x)$$
+Au voisinage de $x_0$ :
+$$f(x)=f(x_0)+f'(x_0)(x-x_0)+\frac{f''(x_0)}{2!}(x-x_0)^2+\dots+\frac{f^{(n)}(x_0)}{n!}(x-x_0)^n+(x-x_0)^n\varepsilon(x)$$
+:end
+:intu D'où sortent les factorielles
+On cherche $P(x)=c_0+c_1x+c_2x^2+c_3x^3+\dots$ qui a les mêmes dérivées que $f$ en 0. On dérive $c_3x^3$ trois fois : $3c_3x^2$, puis $6c_3x$, puis $6c_3$. Pour que ce soit $f^{(3)}(0)$, il faut $c_3=\frac{f^{(3)}(0)}{6}=\frac{f^{(3)}(0)}{3!}$. Dériver $x^k$ exactement $k$ fois donne $k!$ : c'est ce $k!$ qu'on divise.
+:end
+:demo la formule, par intégrations successives
+On suppose les dérivées continues, ce qui est le cas de toutes les fonctions du cours. On suppose aussi le résultat vrai à l'ordre $n-1$, et on l'applique à $f'$ : $f'(t)=f'(0)+tf''(0)+\dots+\frac{t^{n-1}}{(n-1)!}f^{(n)}(0)+t^{n-1}\varepsilon(t)$.
+On intègre de 0 à $x$. À gauche, $f(x)-f(0)$. À droite, chaque $\frac{t^{k-1}}{(k-1)!}$ devient $\frac{x^k}{k!}$ : on retrouve la formule à l'ordre $n$.
+Reste le dernier morceau : $\left|\int_0^xt^{n-1}\varepsilon(t)\,dt\right|\le\max_{[0,x]}|\varepsilon|\times\frac{|x|^n}n$, donc il est bien de la forme $x^n\varepsilon_1(x)$. Et l'ordre 1 vient d'être démontré à la partie 1 : la formule est vraie pour tout $n$.
+:end
+:fig taylor_sin | sin x en bleu et ses polynômes de Taylor en 0 aux ordres 1, 3, 5 et 7 : chaque ordre ajouté colle à la courbe un peu plus loin. Loin de 0, tous s'échappent.
+:ex Construire un DL par Taylor : $\frac1{1-x}$ à l'ordre 3 (diapo 14)
+$h(x)=(1-x)^{-1}$, $h'=(1-x)^{-2}$, $h''=2(1-x)^{-3}$, $h^{(3)}=6(1-x)^{-4}$. En 0 : $1,\ 1,\ 2,\ 6$. On divise par $0!,\ 1!,\ 2!,\ 3!$ : tous les coefficients valent 1.
+$$\frac1{1-x}=1+x+x^2+x^3+o(x^3)$$
+:end
+:att Local, et seulement local
+Le DL de $\sin x$ à l'ordre 3 donne $0{,}479$ en $x=0{,}5$ (valeur exacte $0{,}4794$), mais $-1{,}5$ en $x=3$ (valeur exacte $0{,}14$). Un DL ne dit rien loin du point.
+:end
+:stop Avec $f(0)=2$, $f'(0)=-1$, $f''(0)=6$ et $f^{(3)}(0)=12$, écris le DL de $f$ en 0 à l'ordre 3.
+$f(x)=2-x+\frac62x^2+\frac{12}6x^3+o(x^3)=2-x+3x^2+2x^3+o(x^3)$. Le piège est d'oublier les [[factorielle|factorielles]].
+:end
+:lab taylor?f=exp(x)&a=0&n=3 | Voir le polynôme se coller à la courbe
+:mem La formule de Taylor
+
+# 3. Les DL à connaître, et le changement de variable (diapos 8 à 10)
+:thm Les huit DL de base en 0 {dl-usuels}
+| Fonction | Développement en 0 |
+| $e^x$ | $1+x+\frac{x^2}{2!}+\frac{x^3}{3!}+\dots+\frac{x^n}{n!}+o(x^n)$ |
+| $\sin x$ | $x-\frac{x^3}{3!}+\frac{x^5}{5!}-\dots+(-1)^p\frac{x^{2p+1}}{(2p+1)!}+o(x^{2p+2})$ |
+| $\cos x$ | $1-\frac{x^2}{2!}+\frac{x^4}{4!}-\dots+(-1)^p\frac{x^{2p}}{(2p)!}+o(x^{2p+1})$ |
+| $\operatorname{sh}x$ | $x+\frac{x^3}{3!}+\frac{x^5}{5!}+\dots$ : le sinus sans les signes moins |
+| $\operatorname{ch}x$ | $1+\frac{x^2}{2!}+\frac{x^4}{4!}+\dots$ : le cosinus sans les signes moins |
+| $\frac1{1-x}$ | $1+x+x^2+\dots+x^n+o(x^n)$ |
+| $\ln(1+x)$ | $x-\frac{x^2}2+\frac{x^3}3-\dots+(-1)^{n-1}\frac{x^n}n+o(x^n)$ |
+| $(1+x)^\alpha$ | $1+\alpha x+\frac{\alpha(\alpha-1)}{2!}x^2+\frac{\alpha(\alpha-1)(\alpha-2)}{3!}x^3+\dots+o(x^n)$ |
+:end
+**Pour ne pas tout apprendre.** Retiens cinq lignes : $e^x$, $\sin x$, $\cos x$, $\frac1{1-x}$, $(1+x)^\alpha$. Tout le reste s'en déduit : $\ln(1+x)$ et $\arctan x$ en intégrant une série géométrique, $\operatorname{ch}$ et $\operatorname{sh}$ en prenant les parties paire et impaire de $e^x$, $\sqrt{1+x}$ avec $\alpha=\frac12$.
+:thm Les autres DL de tes feuilles
+| Fonction | Développement en 0 |
+| $\tan x$ | $x+\frac{x^3}3+\frac{2x^5}{15}+\frac{17x^7}{315}+o(x^8)$ |
+| $\operatorname{th}x$ | $x-\frac{x^3}3+\frac{2x^5}{15}-\frac{17x^7}{315}+o(x^8)$ |
+| $\arctan x$ | $x-\frac{x^3}3+\frac{x^5}5-\dots+(-1)^n\frac{x^{2n+1}}{2n+1}+o(x^{2n+2})$ |
+| $\operatorname{argth}x$ | $x+\frac{x^3}3+\frac{x^5}5+\dots+\frac{x^{2n+1}}{2n+1}+o(x^{2n+2})$ |
+| $\arcsin x$ | $x+\frac{x^3}6+\frac{3x^5}{40}+o(x^6)$ |
+| $\operatorname{argsh}x$ | $x-\frac{x^3}6+\frac{3x^5}{40}+o(x^6)$ |
+| $\ln(1-x)$ | $-x-\frac{x^2}2-\frac{x^3}3-\dots-\frac{x^n}n+o(x^n)$ |
+| $e^{ax}$ | $1+ax+\frac{(ax)^2}2+\dots+\frac{(ax)^n}{n!}+o(x^n)$ |
+:end
+:demo le DL de $\ln(1+x)$ et celui de $\sin x$
+$\left(\ln(1+x)\right)'=\frac1{1+x}=1-x+x^2-x^3+\dots$ (série géométrique avec $-x$). On intègre terme à terme, avec $\ln1=0$ : $\ln(1+x)=x-\frac{x^2}2+\frac{x^3}3-\frac{x^4}4+\dots$
+Pour $\sin x$, les dérivées tournent : $\sin,\cos,-\sin,-\cos,\sin$… En 0 : $0,1,0,-1,0,1$… On divise par $k!$ : $x-\frac{x^3}{3!}+\frac{x^5}{5!}-\dots$
+:end
+:thm Deux contrôles gratuits {dl-parite}
+- **Unicité** : une fonction a un seul DL d'ordre $n$ en un point. Quelle que soit la méthode (Taylor, produit, changement de variable), le résultat est le même.
+- **[[parite|Parité]]** : fonction paire, uniquement des puissances paires ; fonction impaire, uniquement des puissances impaires.
+:end
+:demo l'unicité
+Si $f=P+o(x^n)=Q+o(x^n)$ avec $P$ et $Q$ de degré $\le n$, alors $D=P-Q=o(x^n)$. Soit $d_kx^k$ le premier terme non nul de $D$ : $\frac{D(x)}{x^k}\to d_k$. Mais $k\le n$, donc $\frac{D(x)}{x^k}\to0$ : $d_k=0$, contradiction. Donc $P=Q$. La parité suit : si $f(-x)=f(x)$, alors $P(-x)$ est aussi un DL de $f$, donc $P(-x)=P(x)$.
+:end
+
+:ex Changer de variable, la méthode du cours (diapos 9 et 10) : $e^x$ près de 2, ordre 1
+1. On pose $x=2+u$, donc $u=x-2$ : quand $x$ est proche de 2, $u$ est proche de 0.
+2. $e^x=e^{2+u}=e^2\,e^u$ ([[ln-exp|règle des exposants]]).
+3. $e^u=1+u+u\varepsilon(u)$, donc $e^x=e^2+u\,e^2+e^2u\varepsilon(u)$.
+4. On revient à $x$ : $e^x=e^2+(x-2)e^2+(x-2)\varepsilon(x-2)$.
+:end
+:stop Pourquoi ne peut-on pas remplacer directement $x$ par $x-2$ dans $1+x$ pour avoir le DL de $e^x$ en 2 ?
+Parce que $1+(x-2)$ est le DL de $e^{x-2}$, pas de $e^x$. On a $e^x=e^2\cdot e^{x-2}$ : il manque le facteur $e^2$. Le changement de variable sert justement à ne pas l'oublier.
+:end
+
+:mem DL usuels et changement de variable
+
+# 4. À quoi ça sert : deux linéarisations d'ingénieur (diapo 5)
+:ex Barre en traction : la dilatation $\lambda=\sqrt{1+2\varepsilon}$ (examen 2023-2024)
+Le tenseur des déformations donne une dilatation exacte $\lambda=\sqrt{1+2\varepsilon}$. Pour une déformation petite, $(1+u)^{1/2}=1+\frac u2+o(u)$ avec $u=2\varepsilon$ : $\lambda\approx1+\varepsilon$. L'allongement relatif $\lambda-1$ est donc simplement $\varepsilon$ : c'est l'hypothèse des petites déformations de toute la résistance des matériaux.
+:end
+:ex Mouvement harmonique : le pendule (examen 2022-2023)
+L'équation exacte $\theta''=-\frac g\ell\sin\theta$ ne se résout pas avec les fonctions usuelles. Aux petits angles, $\sin\theta=\theta+o(\theta^2)$, et elle devient $\theta''+\frac g\ell\theta=0$, qu'on résout au [[ch4|chapitre 4]]. Sans ce DL d'ordre 1, il n'y a pas de formule $T=2\pi\sqrt{\frac\ell g}$.
+:end
+:thm Linéariser : remplacer par l'ordre 1 {lineariser}
+Quand $u$ est petit devant 1 : $\sin u\approx u$, $\tan u\approx u$, $e^u\approx1+u$, $\ln(1+u)\approx u$, $(1+u)^\alpha\approx1+\alpha u$. On dit toujours **quel terme on néglige** : c'est le premier terme laissé de côté dans le DL.
+:end
+Jusqu'où peut-on aller ? Le premier terme négligé donne l'ordre de grandeur de l'erreur : $\frac{\theta^3}6$ pour $\sin\theta\approx\theta$. À $10°=0{,}1745$ rad, l'erreur relative vaut environ $\frac{\theta^2}6=0{,}5\,\%$. À $30°$, elle monte à $4{,}7\,\%$.
+:stop Dans l'examen 2023-2024, $\lambda=\sqrt{1+2\varepsilon}$ devient $1+\varepsilon$. Quelle erreur pour $\varepsilon=0{,}01$ ?
+Le terme suivant est $-\frac{u^2}8=-\frac{\varepsilon^2}2=-5\times10^{-5}$ : l'erreur est de l'ordre de $0{,}005\,\%$.
+:end
+:mem Linéariser
+
+# 5. Opérations sur les développements limités (diapos 13 à 23)
+:thm Somme, produit {dl-operations}
+Si $f=P+o(x^n)$ et $g=Q+o(x^n)$ :
+- $f+g=P+Q+o(x^n)$ et $kf=kP+o(x^n)$ ;
+- $fg=(PQ\text{ tronqué au degré }n)+o(x^n)$ : on développe $PQ$ et on **jette** tout ce qui dépasse $x^n$.
+:end
+**Pourquoi jeter.** Un terme en $x^{n+1}$ est déjà un $o(x^n)$ : il est noyé dans le reste. Le garder ne donne pas plus de précision, seulement l'illusion d'en avoir.
+:thm Composée, dérivée, intégrale {dl-composee}
+- **Composer** : pour $g(f(x))$, il faut que $f(x)\to0$. On remplace $u$ par le DL de $f$ dans celui de $g(u)$ et on tronque.
+- **Intégrer** : le DL de $F$ s'obtient en intégrant celui de $f=F'$ et en ajoutant $F(0)$ ; on **gagne** un ordre.
+- **Dériver** : on perd un ordre (et il faut que $f'$ ait elle-même un DL).
+:end
+:ex Composer : $e^{\sin x}$ à l'ordre 3
+$u=\sin x=x-\frac{x^3}6+o(x^3)\to0$. Puissances : $u^2=x^2+o(x^3)$, $u^3=x^3+o(x^3)$.
+$e^u=1+u+\frac{u^2}2+\frac{u^3}6$, donc $1+x+\frac{x^2}2+\left(-\frac16+\frac16\right)x^3=1+x+\frac{x^2}2+o(x^3)$.
+:end
+:att La composée interdite
+$e^{\cos x}$ : $\cos x\to1$, pas 0. On écrit $e^{\cos x}=e\cdot e^{\cos x-1}$, et là $u=\cos x-1\to0$ : $e^{\cos x}=e\left(1-\frac{x^2}2\right)+o(x^2)$.
+:end
+
+## Le quotient par la division selon les puissances croissantes (diapos 17 à 23)
+:thm Quotient $f/g$ : trois cas {quotient-dl}
+- $g(0)\neq0$ : $\frac fg$ a un DL d'ordre $n$, obtenu en divisant les parties régulières selon les **puissances croissantes** ;
+- $g(0)=0$ et $f(0)\neq0$ : pas de DL, $\frac fg\to\pm\infty$ ;
+- $g(0)=0$ et $f(0)=0$ : on écrit $f=a_px^p+\dots$ et $g=b_qx^q+\dots$ avec $a_p\neq0$, $b_q\neq0$. Si $p<q$, pas de DL. Si $p\ge q$, on développe $f$ et $g$ **à l'ordre $n+q$**, on simplifie par $x^q$, puis on divise.
+:end
+**Pourquoi $n+q$.** Simplifier par $x^q$ fait perdre $q$ ordres : $o(x^{n+q})$ devient $o(x^n)$. Partir trop bas est l'erreur classique.
+:ex Exemple du cours 1 : $\tan x=\frac{\sin x}{\cos x}$ à l'ordre 3 (division posée)
+On ordonne du plus petit au plus grand degré et on divise toujours par le premier terme de $1-\frac{x^2}2$.
+1. $x\div1=x$. On retranche $x\left(1-\frac{x^2}2\right)=x-\frac{x^3}2$ de $x-\frac{x^3}6$ : reste $\frac{x^3}3$.
+2. $\frac{x^3}3\div1=\frac{x^3}3$. Le reste suivant est de degré 5 : on s'arrête.
+Donc $\tan x=x+\frac{x^3}3+o(x^3)$.
+:end
+:ex Exemple du cours 2 : $\frac{\ln(1+x)}{\sin x}$ à l'ordre 3 (diapos 20 à 23, fait en entier)
+1. $\ln(1+x)=x-\dots$ donc $p=1$ ; $\sin x=x-\dots$ donc $q=1$. $p\ge q$ : il y a un DL, et on développe à l'ordre $3+1=4$.
+2. $\ln(1+x)=x-\frac{x^2}2+\frac{x^3}3-\frac{x^4}4+o(x^4)$ et $\sin x=x-\frac{x^3}6+o(x^4)$.
+3. On simplifie par $x$ : $\dfrac{1-\frac x2+\frac{x^2}3-\frac{x^3}4+o(x^3)}{1-\frac{x^2}6+o(x^3)}$.
+4. On multiplie par $\frac1{1-u}=1+u+\dots$ avec $u=\frac{x^2}6$ : $\left(1-\frac x2+\frac{x^2}3-\frac{x^3}4\right)\left(1+\frac{x^2}6\right)$.
+5. Degré 2 : $\frac13+\frac16=\frac12$. Degré 3 : $-\frac14-\frac1{12}=-\frac13$.
+$$\frac{\ln(1+x)}{\sin x}=1-\frac x2+\frac{x^2}2-\frac{x^3}3+o(x^3)$$
+:end
+:ex Sommes et produits du cours, vérifiés
+- $e^x+\cos x=2+x+\frac{x^3}6+o(x^3)$ et $e^x+2\cos x=3+x-\frac{x^2}2+\frac{x^3}6+o(x^3)$ ;
+- $\frac1{1-x}-e^x=\frac{x^2}2+\frac{5x^3}6+o(x^3)$ ;
+- $\sin x\sqrt{1+x}=x+\frac{x^2}2-\frac{7x^3}{24}+o(x^3)$ ;
+- $\cos x\,\ln(1+x)=x-\frac{x^2}2-\frac{x^3}6+0\cdot x^4+o(x^4)$ : le terme en $x^4$ est nul ($-\frac14+\frac14$).
+:end
+:stop Tu veux le DL de $\dfrac{1-\cos x}{x^2}$ à l'ordre 2. À quel ordre développes-tu $\cos x$ ? Donne le résultat.
+On divise par $x^2$ : $q=2$, il faut l'ordre $2+2=4$. $1-\cos x=\frac{x^2}2-\frac{x^4}{24}+o(x^4)$, d'où $\frac12-\frac{x^2}{24}+o(x^2)$.
+:end
+:mem Opérations sur les DL
+
+# 6. Calculer des limites (diapos 11 et 24)
+:thm La méthode {limites-dl}
+Devant $\frac00$ en 0 : on développe le haut et le bas jusqu'à leur **premier terme non nul**, $a_px^p$ et $b_qx^q$.
+- $p=q$ : la limite est $\frac{a_p}{b_q}$ ;
+- $p>q$ : la limite est 0 ;
+- $p<q$ : la limite est infinie (étudie le signe à gauche et à droite).
+Si tout s'annule à l'ordre choisi, on monte d'un ordre.
+:end
+:ex L'exemple du cours : $\lim_{x\to0}\frac{\sin x}{e^x-1}$
+Forme [[fi|$\frac00$]]. $\sin x=x+o(x)$ et $e^x-1=x+o(x)$, donc $\frac{\sin x}{e^x-1}=\frac{1+o(1)}{1+o(1)}\to1$. Le cours pousse à l'ordre 2 par prudence ; ici l'ordre 1 suffit, car les deux premiers termes ne s'annulent pas.
+:end
+:ex Le rattrapage 2023-2024 : $\lim_{x\to0}\frac{e^{x^2}-\cos x}{x^2}$
+$e^{x^2}=1+x^2+o(x^2)$ et $\cos x=1-\frac{x^2}2+o(x^2)$. Le haut vaut $\frac32x^2+o(x^2)$ : la limite est $\frac32$.
+:end
+:lab taylor?f=(exp(x^2)-cos(x))/x^2&a=0&n=2 | Voir la courbe passer par 3/2
+:ex Exposant variable : $\lim_{x\to0}(1+x)^{1/x}$
+[[ln-exp|$(1+x)^{1/x}=e^{\frac{\ln(1+x)}x}$]], et $\frac{\ln(1+x)}x=1+o(1)$ : la limite est $e$.
+:end
+:thm À l'infini : $u=\frac1x$ {dl-infini}
+Quand $x\to+\infty$, on pose $u=\frac1x\to0^+$, on fait un DL en $u$, puis on revient à $x$. Exemple : $\sqrt{\frac{x+1}{x+2}}=\sqrt{\frac{1+u}{1+2u}}=1-\frac u2+o(u)=1-\frac1{2x}+o\left(\frac1x\right)$ (devoir manuscrit de ton dossier).
+:end
+:stop À quel ordre faut-il développer pour $\lim_{x\to0}\dfrac{e^x-\cos x-x}{\ln(1+\sin x)-x}$ ?
+À l'ordre 1, tout s'annule en haut comme en bas : on ne conclut rien. À l'ordre 2 : le haut vaut $x^2+o(x^2)$, le bas $-\frac{x^2}2+o(x^2)$ : la limite est $-2$. Règle : on monte d'un ordre tant que tout s'annule.
+:end
+:mem Calculer des limites
+
+# 7. Sur la copie : la méthode d'examen
+:thm Rédiger un DL en cinq lignes
+1. **Annoncer** le point et l'ordre demandés. Si le point n'est pas 0, poser $x=a+u$.
+2. **Choisir** l'ordre des morceaux : $n$ pour une somme ou un produit, $n+q$ si on divise par $x^q$.
+3. **Écrire** chaque DL usuel avec son $o(\dots)$.
+4. **Calculer** en jetant tout ce qui dépasse l'ordre.
+5. **Contrôler** : parité, valeur en 0, puis un essai numérique à la calculatrice.
+:end
+:thm Reconnaître la question
+| L'énoncé dit | Tu fais |
+| « DL de $f+g$, $f\cdot g$ » | somme ou produit tronqué |
+| « DL de $\frac{\dots}{x}$, $\frac{\dots}{\sin x}$ » | quotient : compte $p$ et $q$, développe à $n+q$ |
+| « au voisinage de $\frac\pi4$, de 1, de $e$ » | changement de variable $x=a+u$ |
+| « en déduire la limite » | premier terme non nul en haut et en bas |
+| « $f(x)^{g(x)}$ » | passer à $e^{g\ln f}$ |
+| « montrer que … peut s'écrire $1+\varepsilon$ » | DL d'ordre 1, dire quel terme est négligé |
+:end
+:stop Contrôle éclair : on te propose $\sin x\cos x=x-\frac{x^2}2-\frac{2x^3}3+o(x^3)$. Vrai ou faux, sans calculer ?
+Faux : $\sin x\cos x$ est impaire (impaire × paire), donc aucun terme en $x^2$. Le bon DL est $x-\frac{2x^3}3+o(x^4)$.
+:end
+:mem Méthode d'examen pour les DL

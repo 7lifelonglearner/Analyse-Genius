@@ -1,0 +1,95 @@
+Quand le calcul exact est impossible ou trop long, on approche, et on contrôle l'erreur. Ce chapitre rassemble ce que demandent le **projet d'analyse numérique 2025-2026** (interpolation de Lagrange et de Newton, rectangles, trapèzes, Simpson) et l'épreuve d'analyse numérique de ton dossier (Gauss, Jacobi, Gauss-Seidel, Cholesky). Le projet renvoie à un « chapitre 5 » du cours qui n'est pas dans ton dossier : le cours est donc rédigé ici.
+
+:pre p6 p7 p11
+
+# 1. Interpolation polynomiale : Lagrange et Newton
+:thm Existence et unicité
+Par $n+1$ points d'abscisses distinctes $x_0,\dots,x_n$ passe **un seul** polynôme de degré au plus $n$.
+:end
+:demo l'unicité
+Si $P$ et $Q$ conviennent, $P-Q$ est de degré au plus $n$ et s'annule en $n+1$ points : c'est le polynôme nul. Conséquence pratique : Lagrange et Newton donnent **le même** polynôme, écrit de deux façons.
+:end
+:thm Forme de Lagrange {lagrange}
+$$P(x)=\sum_{i=0}^ny_i\,L_i(x)\qquad L_i(x)=\prod_{j\neq i}\frac{x-x_j}{x_i-x_j}$$
+$L_i$ vaut 1 en $x_i$ et 0 aux autres nœuds : c'est ce qui fait passer $P$ par tous les points.
+:end
+:att Une coquille à ne pas recopier
+Dans le rapport de DM de ton dossier, le numérateur est écrit $x-x_i$. C'est bien $x-x_j$ : avec $x-x_i$, $L_i$ s'annulerait en son propre nœud.
+:end
+:thm Forme de Newton, différences divisées {newton-interp}
+$$P(x)=f[x_0]+f[x_0,x_1](x-x_0)+f[x_0,x_1,x_2](x-x_0)(x-x_1)+\dots$$
+$$f[x_i]=y_i\qquad f[x_i,\dots,x_{i+k}]=\frac{f[x_{i+1},\dots,x_{i+k}]-f[x_i,\dots,x_{i+k-1}]}{x_{i+k}-x_i}$$
+Avantage : ajouter un point ajoute un terme, sans rien recalculer.
+:end
+:ex Un exemple complet, à la main : points $(0,1)$, $(1,3)$, $(3,2)$
+**Lagrange.** $L_0=\frac{(x-1)(x-3)}3$, $L_1=\frac{x(x-3)}{-2}$, $L_2=\frac{x(x-1)}6$. $P=L_0+3L_1+2L_2=\frac{x^2-4x+3}3-\frac{3x^2-9x}2+\frac{x^2-x}3=-\frac56x^2+\frac{17}6x+1$.
+**Newton.** $f[0,1]=2$ ; $f[1,3]=\frac{2-3}2=-\frac12$ ; $f[0,1,3]=\frac{-\frac12-2}3=-\frac56$. $P=1+2x-\frac56x(x-1)$ : le même polynôme.
+**Contrôle** : $P(3)=1-\frac{45}6+\frac{51}6=2$.
+:end
+:thm Erreur d'interpolation {erreur-interp}
+Si $f$ est de classe $C^{n+1}$ : $f(x)-P(x)=\dfrac{f^{(n+1)}(c)}{(n+1)!}(x-x_0)(x-x_1)\cdots(x-x_n)$ pour un $c$ de l'intervalle.
+:end
+L'erreur est nulle aux nœuds, grande au milieu des grands trous, et explose **hors** de l'intervalle : on n'extrapole pas.
+:lab interpolation?c=nq | Placer les nœuds et regarder l'erreur
+:stop Un polynôme de degré 4 passe par 5 points de $\cos$ sur $[0,2\pi]$. Vaut-il $\cos\frac\pi4$ en $\frac\pi4$ ?
+Non : il n'est exact qu'aux nœuds. Ici $P\left(\frac\pi4\right)=0{,}781$ contre $0{,}707$, soit 10 % d'erreur. C'est la conclusion du DM : intervalle trop large pour un si petit degré.
+:end
+:mem Interpolation
+
+# 2. Intégration numérique : rectangles, trapèzes, Simpson
+On coupe $[a,b]$ en $n$ morceaux de largeur $h=\frac{b-a}n$, avec $x_i=a+ih$, et on remplace $f$ sur chaque morceau par un polynôme simple.
+:def Ordre d'une méthode {ordre}
+Si l'erreur se comporte comme $C\,h^p$ quand le pas $h$ devient petit, la méthode est **d'ordre $p$**. Diviser $h$ par 2 divise alors l'erreur par $2^p$ : c'est ainsi qu'on mesure l'ordre sur un tableur.
+:end
+:thm Les quatre formules {quadrature}
+| Méthode | On remplace $f$ par | Formule | Ordre |
+| Rectangles à gauche | une constante | $h\sum_{i=0}^{n-1}f(x_i)$ | 1 |
+| Point milieu | une constante prise au milieu | $h\sum_{i=0}^{n-1}f(m_i)$, $m_i=\frac{x_i+x_{i+1}}2$ | 2 |
+| Trapèzes | une droite | $h\left[\frac{f(x_0)+f(x_n)}2+\sum_{i=1}^{n-1}f(x_i)\right]$ | 2 |
+| Simpson | une parabole | $\frac h6\sum_{i=0}^{n-1}\left[f(x_i)+4f(m_i)+f(x_{i+1})\right]$ | 4 |
+:end
+:demo la formule de Simpson
+Sur un morceau centré en 0, de $-\frac h2$ à $\frac h2$, la parabole $P(x)=\alpha+\beta x+\gamma x^2$ a pour intégrale $\alpha h+\gamma\frac{h^3}{12}$ (le terme en $\beta$ est impair). Or $P(0)=\alpha$ et $P\left(-\frac h2\right)+P\left(\frac h2\right)=2\alpha+\frac{\gamma h^2}2$. On cherche $h\left[pP(0)+q\left(P\left(-\frac h2\right)+P\left(\frac h2\right)\right)\right]$ : il faut $p+2q=1$ et $\frac q2=\frac1{12}$, donc $q=\frac16$ et $p=\frac46$. C'est bien $\frac h6[1,4,1]$. Par symétrie, le terme en $x^3$ est aussi intégré exactement : **Simpson est exacte jusqu'au degré 3**.
+:end
+:thm Majorations de l'erreur {erreur-quad}
+$$|E_{\text{rect}}|\le\frac{(b-a)h}2\max|f'|\qquad |E_{\text{trap}}|\le\frac{(b-a)h^2}{12}\max|f''|\qquad |E_{\text{Simpson}}|\le\frac{(b-a)h^4}{2880}\max|f^{(4)}|$$
+:end
+:ex $\int_0^1e^xdx=e-1=1{,}7182818$
+| $n$ | rectangles à gauche | trapèzes | Simpson |
+| 2 | erreur $-0{,}394$ | erreur $+0{,}0356$ | erreur $+3{,}7\times10^{-5}$ |
+| 4 | $-0{,}206$ | $+0{,}00894$ | $+2{,}3\times10^{-6}$ |
+| 8 | $-0{,}105$ | $+0{,}00224$ | $+1{,}5\times10^{-7}$ |
+Quand $n$ double, l'erreur est divisée par 2, par 4, par 16 : ce sont les ordres 1, 2 et 4.
+:end
+:att Deux façons d'écrire Simpson
+Ici, chaque morceau utilise ses deux bouts **et son milieu** : $\frac h6$. D'autres cours comptent les milieux comme des nœuds, avec un pas deux fois plus petit, $n$ pair, et les poids $\frac h3[1,4,2,4,\dots,4,1]$. C'est la même formule : regarde comment ton énoncé définit $h$.
+:end
+:lab quadrature?f=21-24*x+15*x^2-2*x^3&a=1&b=4&n=10 | Refaire l'exercice 3 du DM
+:stop Combien de morceaux faut-il à Simpson pour intégrer exactement $21-24x+15x^2-2x^3$ ?
+Un seul : c'est un polynôme de degré 3, et Simpson est exacte jusqu'au degré 3. $n=10$ ou $n=20$ donnent la même valeur.
+:end
+:mem Intégration numérique
+
+# 3. Systèmes linéaires : Gauss, Jacobi, Gauss-Seidel, Cholesky
+Au programme de l'analyse numérique de 2015-2016 (feuille « ANA NUM » et exercice 3 de l'examen).
+:thm Méthode directe : le pivot de Gauss
+On triangularise ([[gauss|rappel]]), puis on remonte. Coût de l'ordre de $\frac{n^3}3$ multiplications. Si un pivot est nul, on échange deux lignes.
+:end
+:thm Méthodes itératives {jacobi}
+On écrit $A=D+L+U$ : diagonale, partie strictement inférieure, partie strictement supérieure.
+- **Jacobi** : chaque inconnue est tirée de son équation avec les **anciennes** valeurs. Matrice d'itération $J=-D^{-1}(L+U)$.
+- **Gauss-Seidel** : on réutilise tout de suite les valeurs **déjà recalculées**. Matrice $GS=-(D+L)^{-1}U$.
+La méthode converge pour tout départ si et seulement si le **rayon spectral** $\rho$ (plus grand module des valeurs propres de la matrice d'itération) est $<1$. Plus $\rho$ est petit, plus c'est rapide.
+:end
+:thm Quand est-on sûr de la convergence ?
+Si $A$ est à **diagonale strictement dominante** ($|a_{ii}|>\sum_{j\neq i}|a_{ij}|$), les deux convergent. Si $A$ est symétrique définie positive, Gauss-Seidel converge. Ce sont des conditions suffisantes.
+:end
+:thm Cholesky (annexe de la feuille ANA NUM)
+Si $A$ est symétrique définie positive, $A=LL^{T}$ avec $L$ triangulaire inférieure :
+$$l_{ij}=\frac{a_{ij}-\sum_{k=1}^{j-1}l_{ik}l_{jk}}{l_{jj}}\ (j<i)\qquad l_{ii}=\sqrt{a_{ii}-\sum_{k=1}^{i-1}l_{ik}^2}$$
+Deux fois moins de calculs que Gauss.
+:end
+:stop La matrice $\begin{pmatrix}4&3&0\\3&4&-1\\0&-1&4\end{pmatrix}$ est-elle à diagonale strictement dominante ?
+Non : à la deuxième ligne, $3+1=4$, qui n'est pas strictement inférieur à 4. Le critère ne permet pas de conclure ; il faut calculer $\rho(J)$ et $\rho(GS)$. On trouve $0{,}79$ et $0{,}625$ : les deux convergent, Gauss-Seidel plus vite.
+:end
+:mem Systèmes linéaires

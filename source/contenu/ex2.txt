@@ -1,0 +1,439 @@
+=== td2-1 | $\frac{x+y}{\sqrt x+\sqrt y}$ : domaine et dérivées | td | UFR SI | 2 | 20
+src: TD Fonctions à plusieurs variables (L3 GC/Géotechnique), exercice 1
+lab: relief?f=(x+y)/(sqrt(x)+sqrt(y))&r=4&p=1,1 | Voir la surface
+en:
+On pose $f(x,y)=\dfrac{x+y}{\sqrt x+\sqrt y}$. 1) Déterminer l'ensemble de définition $D_f$. 2) Calculer $\dfrac{\partial f}{\partial x}(x,y)$ et $\dfrac{\partial f}{\partial y}(x,y)$.
+me:
+1. Lister ce qui peut gêner : deux racines, un dénominateur.
+2. Dériver le quotient en gardant l'autre variable constante, puis échanger $x$ et $y$ par symétrie.
+q: 1) Ensemble de définition
+s: Les racines
+Il faut $x\ge0$ et $y\ge0$.
+s: Le dénominateur
+$\sqrt x+\sqrt y=0$ seulement si $x=0$ **et** $y=0$ (somme de deux nombres positifs). On retire donc l'origine.
+$$D_f=\left(\mathbb R_+\times\mathbb R_+\right)\setminus\{(0,0)\}$$
+at: Ne pas retirer tout l'axe $x=0$ : en $(0,1)$, $f=1$, tout va bien.
+q: 2) Dérivées partielles
+s: En $x$, avec $y$ constant et $x>0$
+$u=x+y$, $u'=1$ ; $v=\sqrt x+\sqrt y$, $v'=\frac1{2\sqrt x}$.
+$$\frac{\partial f}{\partial x}=\frac{(\sqrt x+\sqrt y)-\frac{x+y}{2\sqrt x}}{(\sqrt x+\sqrt y)^2}=\frac{x+2\sqrt{xy}-y}{2\sqrt x\,(\sqrt x+\sqrt y)^2}$$
+s: En $y$, par symétrie
+$f(x,y)=f(y,x)$ : on échange les lettres.
+$$\frac{\partial f}{\partial y}=\frac{y+2\sqrt{xy}-x}{2\sqrt y\,(\sqrt x+\sqrt y)^2}$$
+co: En $(1,1)$ : $\frac{2}{2\times4}=\frac14$. Vérification : $f(1{,}01;1)\approx1{,}0025$, donc $\frac{0{,}0025}{0{,}01}=0{,}25$.
+at: Les dérivées exigent $x>0$ et $y>0$ : la racine n'est pas dérivable en 0.
+ar:
+- Fonction symétrique en $x$ et $y$ : une dérivée calculée, l'autre s'écrit en échangeant les lettres.
+ca: Domaine de $\frac{x+y}{\sqrt x+\sqrt y}$ ? || $x\ge0$, $y\ge0$, privé de l'origine.
+df: Le domaine de $\frac{x+y}{\sqrt x+\sqrt y}$ exclut || l'axe $x=0$ || l'axe $y=0$ || les deux axes || seulement l'origine parmi les points à coordonnées positives ou nulles || 3 || $\sqrt x+\sqrt y=0$ impose $x=0$ et $y=0$ en même temps.
+
+=== td2-2 | $\frac{x^6+y^5}{x^4+y^4}$ : dérivées d'ordre 1 et 2 | td | UFR SI | 2 | 35
+src: TD Fonctions à plusieurs variables, exercice 2
+en:
+On considère $f(x,y)=\dfrac{x^6+y^5}{x^4+y^4}$. 1) Ensemble de définition. 2) Calculer $\dfrac{\partial f}{\partial x}$, $\dfrac{\partial f}{\partial y}$, $\dfrac{\partial^2f}{\partial x^2}$, $\dfrac{\partial^2f}{\partial y^2}$.
+me:
+1. Un seul risque : $x^4+y^4=0$.
+2. Appliquer $\left(\frac uv\right)'=\frac{u'v-uv'}{v^2}$ et **factoriser** avant de dériver une seconde fois.
+q: 1) Ensemble de définition
+s: Dénominateur nul ?
+$x^4+y^4=0$ seulement si $x=y=0$. Donc $D_f=\mathbb R^2\setminus\{(0,0)\}$.
+q: 2) Ordre 1
+s: En $x$
+$$\frac{\partial f}{\partial x}=\frac{6x^5(x^4+y^4)-4x^3(x^6+y^5)}{(x^4+y^4)^2}=\frac{2x^3\left(x^6+3x^2y^4-2y^5\right)}{(x^4+y^4)^2}$$
+s: En $y$
+$$\frac{\partial f}{\partial y}=\frac{5y^4(x^4+y^4)-4y^3(x^6+y^5)}{(x^4+y^4)^2}=\frac{y^3\left(y^5+5x^4y-4x^6\right)}{(x^4+y^4)^2}$$
+q: 2) Ordre 2
+s: Méthode pour $\frac{\partial^2f}{\partial x^2}$
+On écrit $\frac{\partial f}{\partial x}=\frac N{D^2}$ avec $N=2x^9+6x^5y^4-4x^3y^5$ et $D=x^4+y^4$. Alors $\left(\frac N{D^2}\right)'=\frac{N'D-2ND'}{D^3}$ : un facteur $D$ se simplifie tout de suite.
+$N'=18x^8+30x^4y^4-12x^2y^5$, $D'=4x^3$.
+$$\frac{\partial^2f}{\partial x^2}=\frac{2x^2\left(x^{10}+15x^2y^8+10x^4y^5-6y^9\right)}{(x^4+y^4)^3}$$
+s: Même méthode en $y$
+$N=y^8+5x^4y^4-4x^6y^3$, $N'=8y^7+20x^4y^3-12x^6y^2$, $D'=4y^3$.
+$$\frac{\partial^2f}{\partial y^2}=\frac{4x^4y^2\left(5x^4y+5x^2y^4-3x^6-3y^5\right)}{(x^4+y^4)^3}$$
+co: En $(1,1)$ : $\frac{\partial f}{\partial x}=\frac{2\times2}{4}=1$, $\frac{\partial f}{\partial y}=\frac24=\frac12$, $\frac{\partial^2f}{\partial x^2}=\frac{2\times20}8=5$, $\frac{\partial^2f}{\partial y^2}=\frac{4\times4}8=2$.
+at: Dériver $\frac1{(x^4+y^4)^2}$ en développant le carré : c'est possible, mais les calculs triplent.
+ar:
+- $\left(\frac N{D^2}\right)'=\frac{N'D-2ND'}{D^3}$ : la formule qui sauve les dérivées secondes de quotients.
+ca: Formule pour dériver $\frac N{D^2}$ ? || $\frac{N'D-2ND'}{D^3}$
+df: Le domaine de $\frac{x^6+y^5}{x^4+y^4}$ est || $\mathbb R^2$ || $\mathbb R^2$ privé de l'origine || $\mathbb R^2$ privé des axes || $x>0$ et $y>0$ || 1 || $x^4+y^4=0$ uniquement en $(0,0)$.
+
+=== td2-3 | Un polynôme et le théorème de Schwarz | td | UFR SI | 2 | 10
+src: TD Fonctions à plusieurs variables, exercice 3
+lab: relief?f=-4.5*y^2+4*y+x*y-4.5*x^2+4*x-4&r=2&p=0.5,0.5 | Voir le sommet
+en:
+On donne $f(x,y)=-\frac92y^2+4y+xy-\frac92x^2+4x-4$. 1) Ensemble de définition. 2) Calculer $\dfrac{\partial^2f}{\partial x\partial y}$ et $\dfrac{\partial^2f}{\partial y\partial x}$.
+q: 1) Ensemble de définition
+s: Polynôme
+Aucune division, racine ni logarithme : $D_f=\mathbb R^2$.
+q: 2) Dérivées croisées
+s: Ordre 1
+$\frac{\partial f}{\partial x}=y-9x+4$ et $\frac{\partial f}{\partial y}=-9y+4+x$.
+s: Ordre 2 croisé
+$\frac{\partial^2f}{\partial x\partial y}=\frac\partial{\partial x}(-9y+4+x)=1$ et $\frac{\partial^2f}{\partial y\partial x}=\frac\partial{\partial y}(y-9x+4)=1$.
+s: Commentaire
+Elles sont égales : c'est le théorème de Schwarz, valable car les dérivées secondes sont continues.
+co: Bonus : les dérivées premières s'annulent en $x=y=\frac12$ ; $r=t=-9$, $s=1$, $rt-s^2=80>0$ et $r<0$ : maximum, $f=-2$.
+ar:
+- Seul le terme $xy$ contribue à la dérivée croisée d'un polynôme de degré 2.
+ca: Énonce le théorème de Schwarz. || Si les dérivées secondes croisées sont continues au voisinage du point, $f''_{xy}=f''_{yx}$.
+df: Pour $f=-\frac92y^2+4y+xy-\frac92x^2+4x-4$, $\frac{\partial^2f}{\partial x\partial y}$ vaut || $-9$ || $0$ || $1$ || $4$ || 2 || Seul $xy$ survit à une dérivation en $x$ puis en $y$.
+
+=== td2-4 | Étude de $z=y-x^2$ : courbes de niveau, coupe, différentielle | td | UFR SI | 2 | 20
+src: TD Fonctions à plusieurs variables, exercice 4
+lab: relief?f=y-x^2&r=3&p=1,2 | Tracer les courbes de niveau
+en:
+Étudier $f(x,y)=y-x^2$ : 1) ensemble de définition ; 2) $f(1,2)$ et $f(2,5)$ ; 3) tracer les courbes de niveau $z=0$, $z=1$, $z=2$ ; 4) tracer l'intersection de $S_f$ avec le plan d'équation $x=0$ ; 5) calculer la différentielle $df$.
+me:
+1. Courbe de niveau : écrire $f(x,y)=k$ et isoler $y$.
+2. Intersection avec $x=0$ : remplacer $x$ par 0 dans $z=f(x,y)$.
+q: 1) et 2) Domaine et valeurs
+s: Domaine et calcul
+$D_f=\mathbb R^2$ (polynôme). $f(1,2)=2-1=1$ ; $f(2,5)=5-4=1$.
+co: Les deux points ont la même cote 1 : ils sont sur la même courbe de niveau $y=x^2+1$.
+q: 3) Courbes de niveau
+s: $f(x,y)=k$
+$y-x^2=k$, soit $y=x^2+k$ : des [[courbes-plan|paraboles]] toutes identiques, décalées vers le haut.
+- $z=0$ : $y=x^2$, sommet $(0,0)$
+- $z=1$ : $y=x^2+1$, sommet $(0,1)$
+- $z=2$ : $y=x^2+2$, sommet $(0,2)$
+s: Le tracé
+Points à placer pour $z=0$ : $(-2,4)$, $(-1,1)$, $(0,0)$, $(1,1)$, $(2,4)$. Pour $z=1$ et $z=2$, on ajoute 1 puis 2 aux ordonnées.
+q: 4) Intersection avec le plan $x=0$
+s: On remplace
+$z=y-0^2=y$ : dans le plan $(yOz)$, c'est la droite $z=y$, la première bissectrice.
+q: 5) Différentielle
+s: Formule de l'énoncé
+$\frac{\partial f}{\partial x}=-2x$, $\frac{\partial f}{\partial y}=1$, donc $df=-2x\,dx+dy$.
+cp: $D_f=\mathbb R^2$. Courbes de niveau : $y=x^2+k$, paraboles de sommet $(0,k)$. Coupe par $x=0$ : droite $z=y$. $df=-2x\,dx+dy$.
+ar:
+- Courbe de niveau = une équation en $x$ et $y$, tracée **dans le plan** $(xOy)$.
+- Coupe par $x=0$ = une courbe dans le plan $(yOz)$.
+ca: Courbes de niveau de $z=y-x^2$ ? || Paraboles $y=x^2+k$, de sommet $(0,k)$.
+ca: Que vaut $df$ pour $f=y-x^2$ ? || $df=-2x\,dx+dy$
+df: La courbe de niveau $z=2$ de $f(x,y)=y-x^2$ est || la droite $y=2$ || la parabole $y=x^2+2$ || la parabole $y=2x^2$ || le cercle de rayon 2 || 1 || $y-x^2=2$ donne $y=x^2+2$.
+
+=== ex2122-1 | $(x^2+y^2)e^{-x}$ : dérivées et points critiques | examen | UFR SI | 2 | 35
+src: Examen 2021-2022, exercice 1 ; identique au TD, exercice 5
+lab: relief?f=(x^2+y^2)*exp(-x)&r=3&p=2,0 | Voir le minimum et le col
+en:
+On considère la fonction $f(x,y)=(x^2+y^2)e^{-x}$.
+- 1.1 Déterminer le domaine de définition $D_f$.
+- 1.2 Déterminer les dérivées partielles de $f$ d'ordre 1, puis d'ordre 2.
+- 1.3 Déterminer les solutions de $\frac{\partial f}{\partial y}(x,y)=0$, puis en déduire la solution de $\frac{\partial f}{\partial x}(x,y)=0$.
+- 1.4 Calculer les dérivées d'ordre 2 aux points $(0,0)$ puis $(2,0)$.
+q: 1.1 Domaine
+s: Rien ne gêne
+Un polynôme multiplié par une exponentielle, définie partout : $D_f=\mathbb R^2$.
+at: $e^{-x}$ n'impose pas $x>0$ : c'est le logarithme qui impose cela.
+q: 1.2 Dérivées partielles
+s: Ordre 1
+En $x$, c'est un produit : $\frac{\partial f}{\partial x}=2xe^{-x}-(x^2+y^2)e^{-x}=(2x-x^2-y^2)e^{-x}$.
+En $y$, $e^{-x}$ est une constante : $\frac{\partial f}{\partial y}=2ye^{-x}$.
+s: Ordre 2
+$\frac{\partial^2f}{\partial x^2}=(2-2x)e^{-x}-(2x-x^2-y^2)e^{-x}=(x^2+y^2-4x+2)e^{-x}$.
+$\frac{\partial^2f}{\partial y^2}=2e^{-x}$ ; $\frac{\partial^2f}{\partial x\partial y}=\frac{\partial^2f}{\partial y\partial x}=-2ye^{-x}$.
+q: 1.3 Points où les dérivées s'annulent
+s: L'équation la plus simple d'abord
+$2ye^{-x}=0$. Une exponentielle n'est jamais nulle, donc $y=0$ ([[produit-nul|produit nul]]).
+s: On reporte $y=0$ dans l'autre
+$(2x-x^2)e^{-x}=0$, soit $x(2-x)=0$ : $x=0$ ou $x=2$.
+s: Conclusion
+Deux points critiques : $(0,0)$ et $(2,0)$.
+q: 1.4 Dérivées secondes en ces points
+s: En $(0,0)$
+$r=2$, $s=0$, $t=2$.
+s: En $(2,0)$
+$r=(4-8+2)e^{-2}=-2e^{-2}\approx-0{,}271$ ; $s=0$ ; $t=2e^{-2}\approx0{,}271$.
+s: Nature (complément, non demandé)
+En $(0,0)$ : $rt-s^2=4>0$ et $r>0$, minimum. En $(2,0)$ : $rt-s^2=-4e^{-4}<0$, point col.
+co: $f\ge0$ partout et $f(0,0)=0$ : le minimum est même global.
+cp: $\frac{\partial f}{\partial y}=2ye^{-x}=0\iff y=0$. On reporte : $\frac{\partial f}{\partial x}(x,0)=x(2-x)e^{-x}=0\iff x=0$ ou $x=2$. Points $(0,0)$ et $(2,0)$.
+ar:
+- Système $f'_x=f'_y=0$ : on résout la plus simple, on reporte dans l'autre.
+ca: Points critiques de $(x^2+y^2)e^{-x}$ ? || $(0,0)$, minimum, et $(2,0)$, col.
+df: Au point $(2,0)$, $f(x,y)=(x^2+y^2)e^{-x}$ a || un minimum || un maximum || un point col || aucun point critique || 2 || $r=-2e^{-2}$ et $t=2e^{-2}$ sont de signes opposés : $rt-s^2<0$.
+
+=== ex2223-1 | $x^3+3xy^2-15x-12y$ : les questions 1.1 à 1.6 | examen | UFR SI | 2 | 40
+src: Examen 2022-2023, exercice 1 ; même calcul que l'exercice 1.2 de l'examen 2024-2025, traité plus bas
+lab: relief?f=x^3+3*x*y^2-15*x-12*y&r=3&p=2,1 | Voir les quatre points
+en:
+On considère $f(x,y)=x^3+3xy^2-15x-12y$.
+- 1.1 Domaine de définition $D_f$. 1.2 Dérivées partielles d'ordre 1, puis d'ordre 2. 1.3 Différentielle $df$.
+- 1.4 Déterminer les solutions de $\frac{\partial f}{\partial y}(x,y)=0$, en exprimant $y$ en fonction de $x$.
+- 1.5 En déduire les solutions de $\frac{\partial f}{\partial x}(x,y)=0$.
+- 1.6 Calculer les dérivées d'ordre 2 aux points trouvés (l'énoncé écrit « à la question 1.4 » ; les points sortent en 1.5).
+q: 1.1 à 1.3
+s: Domaine
+Polynôme : $D_f=\mathbb R^2$.
+s: Ordre 1
+$\frac{\partial f}{\partial x}=3x^2+3y^2-15$ ; $\frac{\partial f}{\partial y}=6xy-12$.
+s: Ordre 2
+$\frac{\partial^2f}{\partial x^2}=6x$ ; $\frac{\partial^2f}{\partial y^2}=6x$ ; $\frac{\partial^2f}{\partial x\partial y}=\frac{\partial^2f}{\partial y\partial x}=6y$.
+s: Différentielle
+$df=(3x^2+3y^2-15)\,dx+(6xy-12)\,dy$.
+q: 1.4 $\frac{\partial f}{\partial y}=0$
+s: On isole $y$
+$6xy=12$. Si $x=0$, on aurait $0=12$, impossible : donc $x\neq0$ et $y=\frac2x$.
+at: Diviser par $x$ sans dire $x\neq0$ coûte des points : il faut écarter ce cas d'une phrase.
+q: 1.5 $\frac{\partial f}{\partial x}=0$
+s: On remplace $y$ par $\frac2x$
+$x^2+\frac4{x^2}-5=0$. On multiplie par $x^2$ : $x^4-5x^2+4=0$.
+s: [[second-degre|Équation bicarrée]] : $X=x^2$
+$X^2-5X+4=0$ : $X=1$ ou $X=4$, donc $x=\pm1$ ou $x=\pm2$.
+s: On revient à $y=\frac2x$
+Quatre points : $(1,2)$, $(-1,-2)$, $(2,1)$, $(-2,-1)$.
+q: 1.6 Dérivées secondes
+s: On remplit un tableau
+| Point | $r=6x$ | $s=6y$ | $t=6x$ | $rt-s^2$ | Nature |
+| $(1,2)$ | 6 | 12 | 6 | $-108$ | col |
+| $(-1,-2)$ | $-6$ | $-12$ | $-6$ | $-108$ | col |
+| $(2,1)$ | 12 | 6 | 12 | $108$ | minimum, $f=-28$ |
+| $(-2,-1)$ | $-12$ | $-6$ | $-12$ | $108$ | maximum, $f=28$ |
+co: $f(-x,-y)=-f(x,y)$ : le maximum et le minimum sont opposés, et les points vont par paires.
+cp: $\frac{\partial f}{\partial y}=0\iff xy=2$, donc $x\neq0$ et $y=\frac2x$. En reportant : $x^4-5x^2+4=0$, $x^2=1$ ou $x^2=4$. Points $(1,2)$, $(-1,-2)$, $(2,1)$, $(-2,-1)$.
+ar:
+- $xy=k$ se traite toujours par $y=\frac kx$, en écartant $x=0$ d'abord.
+- La nature (col, min, max) n'est pas dans l'énoncé, mais le tableau $r,s,t$ la donne sans effort.
+ca: Points critiques de $x^3+3xy^2-15x-12y$ ? || $(1,2)$, $(-1,-2)$ : cols ; $(2,1)$ : minimum ; $(-2,-1)$ : maximum.
+df: Combien de points critiques a $x^3+3xy^2-15x-12y$ ? || 1 || 2 || 3 || 4 || 3 || $x^4-5x^2+4=0$ a quatre racines : $\pm1$, $\pm2$.
+
+=== ex2324-1 | $z=y\,e^{2xy}$ : ordre 2, différentielle, niveau 0 | examen | UFR SI | 2 | 20
+src: Examen 2023-2024 (1 h), exercice 1
+lab: relief?f=y*exp(2*x*y)&r=1.5&p=0.5,0.5 | Voir la surface
+en:
+On considère $z=f(x,y)=y\,e^{2xy}$. Déterminer le domaine de définition, les dérivées partielles d'ordre 1 puis d'ordre 2, la différentielle $df$, et la courbe de niveau $z=0$.
+q: Domaine et ordre 1
+s: Domaine
+$D_f=\mathbb R^2$.
+s: En $x$ : $y$ est une constante
+$\frac{\partial f}{\partial x}=y\cdot2y\,e^{2xy}=2y^2e^{2xy}$.
+s: En $y$ : c'est un produit
+$\frac{\partial f}{\partial y}=1\cdot e^{2xy}+y\cdot2x\,e^{2xy}=(1+2xy)e^{2xy}$.
+q: Ordre 2
+s: Les trois dérivées
+$\frac{\partial^2f}{\partial x^2}=4y^3e^{2xy}$.
+$\frac{\partial^2f}{\partial y^2}=2x\,e^{2xy}+(1+2xy)2x\,e^{2xy}=4x(1+xy)e^{2xy}$.
+$\frac{\partial^2f}{\partial x\partial y}=2y\,e^{2xy}+(1+2xy)2y\,e^{2xy}=4y(1+xy)e^{2xy}$.
+co: En dérivant $2y^2e^{2xy}$ par rapport à $y$ : $4ye^{2xy}+4xy^2e^{2xy}=4y(1+xy)e^{2xy}$. Schwarz est vérifié.
+q: Différentielle et niveau 0
+s: Différentielle
+$df=2y^2e^{2xy}\,dx+(1+2xy)e^{2xy}\,dy$.
+s: Niveau $z=0$
+$ye^{2xy}=0\iff y=0$, car l'exponentielle n'est jamais nulle : c'est l'axe des abscisses.
+at: En $y$, oublier que $y$ apparaît deux fois (devant **et** dans l'exponentielle).
+ar:
+- Avant de dériver, compte combien de fois la variable apparaît : deux fois dans un produit, il faut $(uv)'$.
+ca: $\frac{\partial}{\partial y}\left(y\,e^{2xy}\right)$ ? || $(1+2xy)e^{2xy}$
+df: La courbe de niveau $z=0$ de $z=ye^{2xy}$ est || l'axe des abscisses || l'axe des ordonnées || l'hyperbole $xy=1$ || vide || 0 || $e^{2xy}\neq0$, donc $y=0$.
+
+=== ctrl-fpv | $\ln\frac{xy-1}x$ et $\ln\frac{1-xy}y$ : domaine, ordre 2, niveau 0 | devoir | UFR SI | 2 | 40
+src: « Contrôle L3 Analyse 2024-2025 », sujets 1 et 2, exercice 1 ; et rattrapage 2023-2024 (1 h 15), exercice 1 (questions d'ordre 1)
+lab: relief?f=ln((x*y-1)/x)&r=5&p=2,2 | Voir le sujet 1
+en:
+Sujet 1 : $z=f(x,y)=\ln\left(\dfrac{xy-1}x\right)$. Sujet 2 : $z=g(x,y)=\ln\left(\dfrac{1-xy}y\right)$.
+Pour chacune : domaine de définition, dérivées partielles d'ordre 1 puis d'ordre 2, différentielle, et tracé de la courbe de niveau $z=0$ (sujet 1 : sur $[2,5]$, avec un pas de 1).
+me:
+1. [[domaine|Domaine d'un logarithme]] : l'intérieur strictement positif, dénominateur non nul. Un quotient est positif si haut et bas ont le même signe.
+2. Simplifier avant de dériver : $\frac{xy-1}x=y-\frac1x$.
+q: Sujet 1 : domaine
+s: Condition
+$x\neq0$ et $\frac{xy-1}x>0$, c'est-à-dire $y-\frac1x>0$, soit $y>\frac1x$.
+$$D_f=\left\{(x,y)\in\mathbb R^2\ :\ x\neq0\ \text{et}\ y>\tfrac1x\right\}$$
+s: Le dessin
+La région située strictement **au-dessus** de l'hyperbole $y=\frac1x$, de chaque côté de l'axe $x=0$.
+at: Écrire $\ln(xy-1)-\ln x$ : ce n'est permis que si $xy-1>0$ **et** $x>0$. Pour $x<0$, la région $y>\frac1x$ existe aussi, et cette écriture la perd.
+q: Sujet 1 : dérivées
+s: On part de $f=\ln\left(y-\frac1x\right)$
+$\frac{\partial f}{\partial x}=\frac{1/x^2}{y-1/x}=\frac1{x(xy-1)}$ ; $\frac{\partial f}{\partial y}=\frac1{y-1/x}=\frac x{xy-1}$.
+s: Ordre 2
+$\frac{\partial^2f}{\partial x^2}=-\frac{(x^2y-x)'}{x^2(xy-1)^2}=-\frac{2xy-1}{x^2(xy-1)^2}$.
+$\frac{\partial^2f}{\partial y^2}=-\frac{x^2}{(xy-1)^2}$.
+$\frac{\partial^2f}{\partial x\partial y}=\frac{(xy-1)-xy}{(xy-1)^2}=-\frac1{(xy-1)^2}$, et $\frac\partial{\partial y}\left(\frac1{x(xy-1)}\right)=-\frac1{(xy-1)^2}$ : égales.
+s: Différentielle
+$df=\frac{dx}{x(xy-1)}+\frac{x\,dy}{xy-1}$.
+q: Sujet 1 : courbe de niveau $z=0$ sur $[2,5]$
+s: $\ln(\dots)=0$ quand l'intérieur vaut 1
+$y-\frac1x=1$, soit $y=1+\frac1x$.
+s: Tableau de valeurs, pas de 1
+| $x$ | 2 | 3 | 4 | 5 |
+| $y=1+\frac1x$ | 1,5 | 1,333 | 1,25 | 1,2 |
+On place les quatre points et on les relie : une branche d'hyperbole décroissante, qui s'approche de $y=1$.
+q: Sujet 2 : domaine et dérivées
+s: Domaine
+$y\neq0$ et $\frac{1-xy}y=\frac1y-x>0$, soit $x<\frac1y$.
+s: Ordre 1, avec $g=\ln\left(\frac1y-x\right)$
+$\frac{\partial g}{\partial x}=\frac{-1}{1/y-x}=-\frac y{1-xy}$ ; $\frac{\partial g}{\partial y}=\frac{-1/y^2}{1/y-x}=-\frac1{y(1-xy)}$.
+s: Ordre 2
+$\frac{\partial^2g}{\partial x^2}=-\frac{y^2}{(1-xy)^2}$ ; $\frac{\partial^2g}{\partial y^2}=\frac{1-2xy}{y^2(1-xy)^2}$ ; $\frac{\partial^2g}{\partial x\partial y}=-\frac1{(1-xy)^2}$.
+s: Différentielle et niveau 0
+$dg=-\frac{y\,dx}{1-xy}-\frac{dy}{y(1-xy)}$. Niveau 0 : $\frac1y-x=1$, soit $y=\frac1{1+x}$ (avec $x\neq-1$).
+co: Les deux sujets sont liés : $g(x,y)=f(-y,-x)$.
+cp: $D_f=\{x\neq0,\ y>\frac1x\}$ et $f=\ln\left(y-\frac1x\right)$. $\frac{\partial f}{\partial x}=\frac1{x(xy-1)}$, $\frac{\partial f}{\partial y}=\frac x{xy-1}$, $df=\frac{dx}{x(xy-1)}+\frac{x\,dy}{xy-1}$. $z=0\iff y=1+\frac1x$.
+ar:
+- Simplifie l'intérieur du logarithme **avant** de chercher le domaine et de dériver.
+- $\ln A=0\iff A=1$.
+ca: Domaine de $\ln\left(\frac{xy-1}x\right)$ ? || $x\neq0$ et $y>\frac1x$ : au-dessus de l'hyperbole.
+ca: $\frac{\partial}{\partial x}\ln\left(y-\frac1x\right)$ ? || $\frac1{x(xy-1)}$
+df: La courbe de niveau $z=0$ de $z=\ln\left(\frac{xy-1}x\right)$ est || $y=\frac1x$ || $y=1+\frac1x$ || $xy=2$ || $y=1$ || 1 || $\ln A=0$ donne $A=1$ : $y-\frac1x=1$.
+
+=== ex2425-1 | Examen 2024-2025 : deux séries de dérivées secondes, un système | examen | UFR SI | 2 | 45
+src: Examen 2024-2025 (2 h 45), exercice 1
+lab: relief?f=2*y^3+6*y*x^2-30*y-24*x&r=3&p=1,2 | Voir le 1.2
+en:
+1.1 Calculer les dérivées partielles secondes de $f(x,y)=\sin(x^3y^2)$ et de $g(x,y)=\dfrac{xy}{y^2-2x}$.
+1.2 Soit $z=2y^3+6yx^2-30y-24x$. Trouver les points où $\frac{\partial z}{\partial x}=0$ et $\frac{\partial z}{\partial y}=0$.
+me:
+1. 1.1 : dériver une fois, **factoriser**, puis dériver encore.
+2. 1.2 : [[deriv-table|dériver]], obtenir $xy=2$, remplacer dans l'autre équation.
+q: 1.1 $f(x,y)=\sin(x^3y^2)$
+s: Ordre 1
+$\frac{\partial f}{\partial x}=3x^2y^2\cos(x^3y^2)$ ; $\frac{\partial f}{\partial y}=2x^3y\cos(x^3y^2)$.
+s: Ordre 2
+$\frac{\partial^2f}{\partial x^2}=6xy^2\cos(x^3y^2)-9x^4y^4\sin(x^3y^2)$.
+$\frac{\partial^2f}{\partial y^2}=2x^3\cos(x^3y^2)-4x^6y^2\sin(x^3y^2)$.
+$\frac{\partial^2f}{\partial x\partial y}=\frac{\partial^2f}{\partial y\partial x}=6x^2y\cos(x^3y^2)-6x^5y^3\sin(x^3y^2)$.
+at: La dérivée de $\cos(x^3y^2)$ en $x$ est $-3x^2y^2\sin(x^3y^2)$ : ne pas oublier la dérivée intérieure à la seconde dérivation.
+q: 1.1 $g(x,y)=\frac{xy}{y^2-2x}$
+s: Ordre 1
+$\frac{\partial g}{\partial x}=\frac{y(y^2-2x)+2xy}{(y^2-2x)^2}=\frac{y^3}{(y^2-2x)^2}$.
+$\frac{\partial g}{\partial y}=\frac{x(y^2-2x)-2xy^2}{(y^2-2x)^2}=-\frac{x(y^2+2x)}{(y^2-2x)^2}$.
+s: Ordre 2, avec $\left(\frac N{D^2}\right)'=\frac{N'D-2ND'}{D^3}$ et $D=y^2-2x$
+$\frac{\partial^2g}{\partial x^2}=\frac{4y^3}{(y^2-2x)^3}$.
+$\frac{\partial^2g}{\partial y^2}=\frac{2xy(y^2+6x)}{(y^2-2x)^3}$.
+$\frac{\partial^2g}{\partial x\partial y}=\frac{3y^2(y^2-2x)-4y^4}{(y^2-2x)^3}=-\frac{y^2(y^2+6x)}{(y^2-2x)^3}$.
+s: Domaine à écrire
+Tout ceci vaut pour $y^2\neq2x$ (hors de la parabole).
+co: En $(1,2)$ : $D=2$, $\frac{\partial^2g}{\partial x^2}=\frac{32}8=4$, $\frac{\partial^2g}{\partial y^2}=\frac{4\times10}8=5$, $\frac{\partial^2g}{\partial x\partial y}=-\frac{4\times10}8=-5$.
+q: 1.2 Points où les deux dérivées s'annulent
+s: Les deux équations
+$\frac{\partial z}{\partial x}=12xy-24=0$, soit $xy=2$. $\frac{\partial z}{\partial y}=6y^2+6x^2-30=0$, soit $x^2+y^2=5$.
+s: Résolution
+$x\neq0$, $y=\frac2x$ : $x^2+\frac4{x^2}=5$, $x^4-5x^2+4=0$, $x^2=1$ ou $4$.
+s: Les quatre points
+$(1,2)$, $(-1,-2)$, $(2,1)$, $(-2,-1)$.
+co: Autre voie : $(x+y)^2=5+4=9$ et $(x-y)^2=5-4=1$, donc $x+y=\pm3$, $x-y=\pm1$.
+cp: $\frac{\partial z}{\partial x}=0\iff xy=2$ et $\frac{\partial z}{\partial y}=0\iff x^2+y^2=5$. Avec $y=\frac2x$ : $x^4-5x^2+4=0$, d'où $(1,2)$, $(-1,-2)$, $(2,1)$, $(-2,-1)$.
+ar:
+- Ce système $xy=2$, $x^2+y^2=5$ est tombé en 2023 et en 2025 : apprends-le par cœur.
+ca: Résous $xy=2$ et $x^2+y^2=5$. || $(1,2)$, $(2,1)$, $(-1,-2)$, $(-2,-1)$
+ca: $\frac{\partial^2}{\partial x^2}\sin(x^3y^2)$ ? || $6xy^2\cos(x^3y^2)-9x^4y^4\sin(x^3y^2)$
+df: $\frac{\partial}{\partial x}\left(\frac{xy}{y^2-2x}\right)$ vaut || $\frac{y^3}{(y^2-2x)^2}$ || $\frac{y^3-4xy}{(y^2-2x)^2}$ || $\frac{y}{-2}$ || $\frac{y}{y^2-2x}$ || 0 || $y(y^2-2x)-xy(-2)=y^3$ : les deux termes en $xy$ se compensent.
+
+=== dm2324-4 | $x\,e^{-(x-y)^2}$ : dérivées et allure de la surface | devoir | UFR SI | 2 | 30
+src: DM 2023-2024, exercice 4
+lab: relief?f=x*exp(-(x-y)^2)&r=4&p=1,1 | Voir la crête
+en:
+On considère $f(x,y)=x\,e^{-(x-y)^2}$ : domaine de définition, dérivées partielles d'ordre 1 et 2, puis tracé du graphe sur $[-10,10]\times[-10,10]$.
+me:
+1. Poser $u=x-y$ : $\frac{\partial u}{\partial x}=1$, $\frac{\partial u}{\partial y}=-1$, et $E=e^{-u^2}$.
+q: Domaine et ordre 1
+s: Domaine
+$D_f=\mathbb R^2$.
+s: Ordre 1
+$\frac{\partial E}{\partial x}=-2uE$ et $\frac{\partial E}{\partial y}=2uE$, donc
+$\frac{\partial f}{\partial x}=(1-2xu)E$ et $\frac{\partial f}{\partial y}=2xuE$, avec $u=x-y$.
+q: Ordre 2
+s: Les trois dérivées
+$\frac{\partial^2f}{\partial x^2}=(4xu^2-4u-2x)E$ ; $\frac{\partial^2f}{\partial y^2}=2x(2u^2-1)E$ ; $\frac{\partial^2f}{\partial x\partial y}=(2u+2x-4xu^2)E$.
+co: En $(1,1)$ : $u=0$, $E=1$, donc $1,\ 0$ pour l'ordre 1 et $-2,\ -2,\ 2$ pour l'ordre 2.
+q: Graphe
+s: Lire la formule avant de tracer
+Sur la diagonale $y=x$, $f=x$ : une crête qui monte de $-10$ à $10$. Dès que $|x-y|>2$, $e^{-(x-y)^2}<0{,}02$ : la surface est presque plate.
+s: Méthode du cours
+Tableau de valeurs sur une grille de pas 1, puis courbe « Surface » du tableur.
+at: Le signe de $\frac{\partial u}{\partial y}=-1$ : l'oublier inverse $\frac{\partial f}{\partial y}$.
+ar:
+- Un groupe $x-y$ qui revient : pose-le, tout se raccourcit.
+ca: $\frac{\partial}{\partial y}e^{-(x-y)^2}$ ? || $2(x-y)e^{-(x-y)^2}$
+df: Pour $f=xe^{-(x-y)^2}$, $\frac{\partial f}{\partial y}(1,1)$ vaut || $1$ || $0$ || $2$ || $-2$ || 1 || $2xu\,E$ avec $u=0$.
+
+=== dev13-3 | Deux équations aux dérivées partielles (devoir 2013) | devoir | UFR SI | 2 | 35
+src: Devoir d'Analyse du 5 décembre 2013 (M. Tall), exercice 3
+en:
+Intégrer : 3.a) $2\dfrac{\partial f}{\partial x}-\dfrac{\partial f}{\partial y}=0$ avec $u=x+y$, $v=x+2y$ ; 3.b) $x\dfrac{\partial f}{\partial x}+y\dfrac{\partial f}{\partial y}=\sqrt{x^2+y^2}$ en passant aux [[polaires|coordonnées polaires]].
+me:
+1. Écrire $f(x,y)=F(u,v)$ et la règle de la chaîne.
+2. Reporter : il ne doit rester qu'**une** dérivée partielle de $F$.
+3. Intégrer : la « constante » est une fonction de l'autre variable.
+q: 3.a) Changement linéaire
+s: Règle de la chaîne
+$\frac{\partial f}{\partial x}=\frac{\partial F}{\partial u}+\frac{\partial F}{\partial v}$ ; $\frac{\partial f}{\partial y}=\frac{\partial F}{\partial u}+2\frac{\partial F}{\partial v}$.
+s: On reporte
+$2F'_u+2F'_v-F'_u-2F'_v=F'_u=0$ : $F$ ne dépend pas de $u$.
+s: Solution
+$f(x,y)=\varphi(x+2y)$, où $\varphi$ est une fonction dérivable quelconque.
+co: $\frac{\partial f}{\partial x}=\varphi'$, $\frac{\partial f}{\partial y}=2\varphi'$ : $2\varphi'-2\varphi'=0$.
+q: 3.b) En polaires
+s: Reconnaître $r\frac{\partial F}{\partial r}$
+$x=r\cos\theta$, $y=r\sin\theta$ : $\frac{\partial F}{\partial r}=\cos\theta\frac{\partial f}{\partial x}+\sin\theta\frac{\partial f}{\partial y}$, donc $r\frac{\partial F}{\partial r}=x\frac{\partial f}{\partial x}+y\frac{\partial f}{\partial y}$.
+s: L'équation devient
+$r\frac{\partial F}{\partial r}=r$, donc $\frac{\partial F}{\partial r}=1$ pour $r>0$, et $F=r+\varphi(\theta)$.
+s: Solution
+$f(x,y)=\sqrt{x^2+y^2}+\varphi(\theta)$. Sur le demi-plan $x>0$, $\theta=\arctan\frac yx$ : $f=\sqrt{x^2+y^2}+\psi\left(\frac yx\right)$.
+at: En intégrant par rapport à $r$, la constante dépend de $\theta$. Écrire « $+c$ » fait perdre presque toutes les solutions.
+ar:
+- $x f'_x+yf'_y=r\,F'_r$ et $xf'_y-yf'_x=F'_\theta$ : les deux formules à savoir.
+ca: $x\frac{\partial f}{\partial x}+y\frac{\partial f}{\partial y}$ en polaires ? || $r\frac{\partial F}{\partial r}$
+ca: Si $\frac{\partial F}{\partial u}=0$, que vaut $F(u,v)$ ? || $\varphi(v)$, une fonction quelconque de $v$ seul.
+df: Les solutions de $\frac{\partial F}{\partial r}(r,\theta)=1$ sont || $r+c$ || $r+\varphi(\theta)$ || $r+\varphi(r)$ || $\theta+c$ || 1 || La constante d'intégration peut dépendre de l'autre variable.
+
+=== tda-3 | EDP : rotation et ordre 2 | td | UFR SI | 2 | 35
+src: Ancien TD d'analyse (photo « ANALYSE (3) »), exercice 3
+en:
+Résoudre : a) $x\dfrac{\partial f}{\partial y}-y\dfrac{\partial f}{\partial x}=x$ (coordonnées polaires) ; b) $\dfrac{\partial^2f}{\partial x^2}-2\dfrac{\partial^2f}{\partial x\partial y}+\dfrac{\partial^2f}{\partial y^2}=0$ avec $u=x$, $v=x+y$.
+q: a) En polaires
+s: Reconnaître la dérivée en $\theta$
+$\frac{\partial F}{\partial\theta}=-r\sin\theta\,f'_x+r\cos\theta\,f'_y=xf'_y-yf'_x$.
+s: On intègre
+$\frac{\partial F}{\partial\theta}=x=r\cos\theta$, donc $F=r\sin\theta+\varphi(r)$.
+s: Solution
+$f(x,y)=y+\varphi\left(\sqrt{x^2+y^2}\right)$.
+co: Avec $f=y$ : $x\times1-y\times0=x$.
+q: b) Ordre 2
+s: Ordre 1
+$u=x$, $v=x+y$ : $f'_x=F'_u+F'_v$, $f'_y=F'_v$.
+s: Ordre 2, en appliquant deux fois la même règle
+$f''_{xx}=F''_{uu}+2F''_{uv}+F''_{vv}$ ; $f''_{xy}=F''_{uv}+F''_{vv}$ ; $f''_{yy}=F''_{vv}$.
+s: On reporte
+$F''_{uu}+2F''_{uv}+F''_{vv}-2F''_{uv}-2F''_{vv}+F''_{vv}=F''_{uu}=0$.
+s: On intègre deux fois en $u$
+$F'_u=\varphi(v)$, puis $F=u\,\varphi(v)+\psi(v)$ : $f(x,y)=x\,\varphi(x+y)+\psi(x+y)$.
+ar:
+- Dériver en $x$, c'est appliquer l'opérateur $\left(\partial_u+\partial_v\right)$ ; dériver deux fois, c'est l'appliquer deux fois.
+ca: $x\frac{\partial f}{\partial y}-y\frac{\partial f}{\partial x}$ en polaires ? || $\frac{\partial F}{\partial\theta}$
+df: Si $F''_{uu}(u,v)=0$, alors $F=$ || $c_1u+c_2$ || $u\varphi(v)+\psi(v)$ || $\varphi(u)+\psi(v)$ || $\varphi(v)$ || 1 || On intègre deux fois en $u$ ; les constantes sont des fonctions de $v$.
+
+=== tdb-23 | Dérivées de trois fonctions et une EDP | td | UFR SI | 2 | 35
+src: Ancien TD d'analyse (photo « ANALYSE (4) »), exercices 2 et 3
+en:
+2) Calculer $\dfrac{\partial f}{\partial x}$ et $\dfrac{\partial f}{\partial y}$ pour : a) $\tan(xy)+y$ ; b) $\dfrac{x+y}{1+x^2y}$ ; c) $e^{x+y}\ln\dfrac xy$. (L'ordre 2, non demandé, est ajouté pour t'entraîner.)
+3) Résoudre $x\dfrac{\partial f}{\partial x}-y\dfrac{\partial f}{\partial y}=x-y$ avec $u=xy$, $v=x+y$.
+q: 2.a) $\tan(xy)+y$
+s: Ordre 1, avec $T=1+\tan^2(xy)$
+$f'_x=yT$ ; $f'_y=xT+1$.
+s: Ordre 2, car $T'_x=2y\tan(xy)\,T$
+$f''_{xx}=2y^2\tan(xy)\,T$ ; $f''_{yy}=2x^2\tan(xy)\,T$ ; $f''_{xy}=T\left(1+2xy\tan(xy)\right)$.
+q: 2.b) $\frac{x+y}{1+x^2y}$
+s: Ordre 1, avec $D=1+x^2y$
+$f'_x=\frac{1-x^2y-2xy^2}{D^2}$ ; $f'_y=\frac{1-x^3}{D^2}$.
+s: Ordre 2
+$f''_{xx}=\frac{2y\left(x^3y+3x^2y^2-3x-y\right)}{D^3}$ ; $f''_{yy}=\frac{2x^2(x^3-1)}{D^3}$ ; $f''_{xy}=\frac{x\left(x^3y-3x-4y\right)}{D^3}$.
+q: 2.c) $e^{x+y}\ln\frac xy$
+s: Domaine
+$\frac xy>0$ : $x$ et $y$ non nuls et de même signe.
+s: Ordre 1, avec $L=\ln\frac xy$, $L'_x=\frac1x$, $L'_y=-\frac1y$
+$f'_x=e^{x+y}\left(L+\frac1x\right)$ ; $f'_y=e^{x+y}\left(L-\frac1y\right)$.
+s: Ordre 2
+$f''_{xx}=e^{x+y}\left(L+\frac2x-\frac1{x^2}\right)$ ; $f''_{yy}=e^{x+y}\left(L-\frac2y+\frac1{y^2}\right)$ ; $f''_{xy}=e^{x+y}\left(L+\frac1x-\frac1y\right)$.
+q: 3) L'équation aux dérivées partielles
+s: Règle de la chaîne
+$f'_x=yF'_u+F'_v$ ; $f'_y=xF'_u+F'_v$.
+s: On reporte
+$xyF'_u+xF'_v-xyF'_u-yF'_v=(x-y)F'_v=x-y$ : pour $x\neq y$, $F'_v=1$.
+s: Solution
+$F=v+\varphi(u)$ : $f(x,y)=x+y+\varphi(xy)$.
+co: $x(1+y\varphi')-y(1+x\varphi')=x-y$.
+ar:
+- $\ln\frac xy$ : $\frac{\partial}{\partial x}=\frac1x$, $\frac{\partial}{\partial y}=-\frac1y$, quel que soit le signe commun.
+ca: $\frac{\partial}{\partial y}\ln\frac xy$ ? || $-\frac1y$
+df: Les solutions de $xf'_x-yf'_y=x-y$ sont $f=$ || $x-y+\varphi(xy)$ || $x+y+\varphi(xy)$ || $xy+\varphi(x+y)$ || $x+y+c$ || 1 || Avec $u=xy$ et $v=x+y$, il reste $F'_v=1$.

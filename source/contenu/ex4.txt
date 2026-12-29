@@ -1,0 +1,283 @@
+=== td3-1 | Cinq équations linéaires d'ordre 1 | td | UFR SI | 4 | 45
+src: TD Équations différentielles (série 3, Dr H. Fall), exercice 1
+lab: champ?f=2*exp(x)-y&x=0&y=2&xmin=-2&xmax=2&ymin=-1&ymax=8 | Tracer le b)
+en:
+Résoudre : a) $y'-4y=3$ ; b) $y'+y=2e^x$ ; c) $y'-\tan(x)\,y=\sin x$ sur $\left]-\frac\pi2,\frac\pi2\right[$ ; d) $y'=\frac yx+x$ sur $\mathbb R_+^*$ ; e) $(x^2+1)y'+xy=0$.
+me:
+1. Mettre sous la forme $y'+a(x)y=b(x)$.
+2. Sans second membre : $y_0=ke^{-A(x)}$ avec $A$ [[prim-table|primitive]] de $a$.
+3. Particulière : une forme devinée, sinon la variation de la constante. Générale : $y_0+y_p$.
+q: a) $y'-4y=3$
+s: Sans second membre
+$y'=4y$ : $y_0=ke^{4x}$.
+s: Particulière constante
+$-4A=3$ : $A=-\frac34$. Donc $y=ke^{4x}-\frac34$.
+q: b) $y'+y=2e^x$
+s: Sans second membre
+$y_0=ke^{-x}$.
+s: Particulière en $Ae^x$
+L'exposant 1 n'est pas racine ($r=-1$) : $Ae^x+Ae^x=2e^x$, $A=1$. Donc $y=ke^{-x}+e^x$.
+q: c) $y'-\tan(x)y=\sin x$
+s: Sans second membre
+$a(x)=-\tan x$, de primitive $A(x)=\ln(\cos x)$ ($\cos x>0$ sur l'intervalle). $y_0=ke^{-\ln\cos x}=\frac k{\cos x}$.
+s: Variation de la constante
+$y=\frac{k(x)}{\cos x}$ : il reste $\frac{k'(x)}{\cos x}=\sin x$, $k'(x)=\sin x\cos x$, $k(x)=-\frac12\cos^2x$.
+s: Générale
+$y=\frac k{\cos x}-\frac{\cos x}2$.
+at: La primitive de $\tan x$ est $-\ln|\cos x|$ : le signe se perd facilement.
+q: d) $y'=\frac yx+x$, $x>0$
+s: Forme standard
+$y'-\frac1xy=x$. $y_0=ke^{\ln x}=kx$.
+s: Variation de la constante
+$k'(x)\,x=x$, $k'=1$, $k(x)=x$ : $y_p=x^2$. Donc $y=kx+x^2$.
+q: e) $(x^2+1)y'+xy=0$
+s: Forme standard
+$y'+\frac x{x^2+1}y=0$, $A(x)=\frac12\ln(x^2+1)$. Donc $y=\frac k{\sqrt{x^2+1}}$.
+co: Pour chaque équation, on dérive la solution et on reporte. Exemple d) : $y'=k+2x$ et $\frac yx+x=k+x+x$.
+ar:
+- $e^{-\ln u}=\frac1u$ et $e^{-\frac12\ln u}=\frac1{\sqrt u}$ : à simplifier tout de suite.
+ca: Solution générale de $y'+a(x)y=0$ ? || $y=ke^{-A(x)}$, avec $A$ une primitive de $a$.
+ca: Solution générale de $y'-4y=3$ ? || $ke^{4x}-\frac34$
+df: Les solutions de $(x^2+1)y'+xy=0$ sont || $\frac k{x^2+1}$ || $\frac k{\sqrt{x^2+1}}$ || $k\sqrt{x^2+1}$ || $ke^{-x^2/2}$ || 1 || $\int\frac x{x^2+1}dx=\frac12\ln(x^2+1)$, et $e^{-\frac12\ln u}=\frac1{\sqrt u}$.
+
+=== td3-2 | Cinq problèmes avec condition initiale | td | UFR SI | 4 | 50
+src: TD Équations différentielles (série 3), exercice 2
+lab: champ?f=2*x+2*y&x=0&y=0.25&xmin=-2&xmax=1&ymin=-2&ymax=4 | Tracer le c)
+en:
+Résoudre : a) $y'-2y=4$, $y(0)=0$ ; b) $y'=\frac{y+1}x$, $y(1)=0$ ; c) $y'-2y=2x$, $y(0)=\frac14$ ; d) $x^2y'-(2x-1)y=x^2$, $y(1)=1$ ; e) $(x+1)y'-xy+1=0$, $y(0)=2$.
+me:
+1. Solution **générale** d'abord, condition initiale **à la fin**.
+q: a) $y'-2y=4$, $y(0)=0$
+s: Générale puis condition
+$y=ke^{2x}-2$ ; $y(0)=k-2=0$, $k=2$. Donc $y=2(e^{2x}-1)$.
+q: b) $y'=\frac{y+1}x$, $y(1)=0$
+s: Générale
+$y'-\frac1xy=\frac1x$ : $y_0=kx$ et $y_p=-1$ (constante). $y=kx-1$.
+s: Condition
+$k-1=0$ : $y=x-1$, sur $]0,+\infty[$.
+q: c) $y'-2y=2x$, $y(0)=\frac14$
+s: Particulière affine
+$y_p=Ax+B$ : $A-2Ax-2B=2x$, donc $A=-1$, $B=-\frac12$.
+s: Condition
+$y=ke^{2x}-x-\frac12$ ; $k-\frac12=\frac14$, $k=\frac34$. Donc $y=\frac34e^{2x}-x-\frac12$.
+q: d) $x^2y'-(2x-1)y=x^2$, $y(1)=1$
+s: Forme standard sur $]0,+\infty[$
+$y'-\left(\frac2x-\frac1{x^2}\right)y=1$. Une primitive de $a(x)=-\frac2x+\frac1{x^2}$ est $A=-2\ln x-\frac1x$, donc $y_0=kx^2e^{1/x}$.
+s: Variation de la constante
+$k'(x)\,x^2e^{1/x}=1$, $k'(x)=\frac1{x^2}e^{-1/x}$, forme $u'e^u$ avec $u=-\frac1x$ : $k(x)=e^{-1/x}$. Donc $y_p=x^2$.
+s: Condition
+$y=x^2+kx^2e^{1/x}$ ; $y(1)=1+ke=1$, $k=0$. Donc $y=x^2$.
+co: $x^2\times2x-(2x-1)x^2=x^2$.
+q: e) $(x+1)y'-xy+1=0$, $y(0)=2$
+s: Forme standard sur $]-1,+\infty[$
+$y'-\frac x{x+1}y=-\frac1{x+1}$. $\frac x{x+1}=1-\frac1{x+1}$ a pour primitive $x-\ln(x+1)$, donc $y_0=\frac{ke^x}{x+1}$.
+s: Variation de la constante
+$\frac{k'(x)e^x}{x+1}=-\frac1{x+1}$, $k'(x)=-e^{-x}$, $k(x)=e^{-x}$ : $y_p=\frac1{x+1}$.
+s: Condition
+$y=\frac{ke^x+1}{x+1}$ ; $k+1=2$, $k=1$. Donc $y=\frac{e^x+1}{x+1}$.
+at: Appliquer la condition initiale à $y_0$ seule est l'erreur classique : on l'applique à $y_0+y_p$.
+ar:
+- $\frac x{x+1}=1-\frac1{x+1}$ : l'astuce « j'ajoute et je retire 1 ».
+ca: À quoi applique-t-on la condition initiale ? || À la solution **générale** complète $y_0+y_p$.
+df: La solution de $y'-2y=4$, $y(0)=0$ est || $2e^{2x}$ || $2(e^{2x}-1)$ || $-2$ || $4e^{2x}-4$ || 1 || $ke^{2x}-2$ avec $k=2$.
+
+=== td3-3 | Quatre équations d'ordre 2 sans second membre | td | UFR SI | 4 | 20
+src: TD Équations différentielles (série 3), exercice 3. Le d) est imprimé $y''+4y+13y=0$ : le prime de $4y'$ manque très probablement. Les deux lectures sont résolues.
+lab: oscillateur?a=1&b=4&c=13 | Voir le d)
+en:
+Résoudre : a) $y''-5y'+6y=0$ ; b) $y''-y'=0$ ; c) $y''+4y'+4y=0$ ; d) $y''+4y'+13y=0$.
+me:
+1. Écrire $ar^2+br+c=0$ et calculer $\Delta$ ([[second-degre|rappel]]).
+2. $\Delta>0$ : deux exponentielles. $\Delta=0$ : $(\lambda x+\mu)e^{rx}$. $\Delta<0$ : exponentielle $\times$ (cos, sin).
+q: a) et b) Deux racines réelles
+s: a)
+$r^2-5r+6=(r-2)(r-3)$ : $y=\lambda e^{2x}+\mu e^{3x}$.
+s: b)
+$r^2-r=r(r-1)$ : $y=\lambda+\mu e^x$ (la racine 0 donne $e^{0x}=1$).
+q: c) Racine double
+s: Discriminant nul
+$r^2+4r+4=(r+2)^2$ : $y=(\lambda x+\mu)e^{-2x}$.
+q: d) Racines complexes
+s: Avec $4y'$
+$\Delta=16-52=-36=(6i)^2$ : $r=-2\pm3i$. $y=e^{-2x}(\lambda\cos3x+\mu\sin3x)$.
+s: Telle qu'imprimée
+$y''+4y+13y=y''+17y=0$ : $r=\pm i\sqrt{17}$, $y=\lambda\cos(\sqrt{17}x)+\mu\sin(\sqrt{17}x)$.
+at: $\Delta=-36$ donne $\sqrt{|\Delta|}=6$, puis on **divise par $2a$** : partie imaginaire 3, pas 6.
+ar:
+- Racine double : le facteur $x$ est obligatoire, sinon il manque une constante.
+ca: Forme des solutions si $\Delta=0$, racine $r$ ? || $(\lambda x+\mu)e^{rx}$
+ca: Forme des solutions si $r=\alpha\pm i\beta$ ? || $e^{\alpha x}(\lambda\cos\beta x+\mu\sin\beta x)$
+df: $y''+4y'+13y=0$ a pour solutions || $\lambda e^{-2x}+\mu e^{3x}$ || $e^{-2x}(\lambda\cos3x+\mu\sin3x)$ || $e^{-2x}(\lambda\cos6x+\mu\sin6x)$ || $(\lambda x+\mu)e^{-2x}$ || 1 || $r=\frac{-4\pm6i}2=-2\pm3i$.
+
+=== td3-4 | Quatre problèmes d'ordre 2 avec conditions | td | UFR SI | 4 | 35
+src: TD Équations différentielles (série 3), exercice 4 ; le d) est aussi la question 2.3 de l'examen 2021-2022
+lab: oscillateur?a=1&b=2&c=1 | Voir le c)
+en:
+Résoudre : a) $y''-5y'+4y=0$, $y(0)=5$, $y'(0)=8$ ; b) $y''+4y=0$, $y(0)=0$, $y'(0)=2$ ; c) $y''+2y'+y=0$, $y(0)=1$, $y'(0)=0$ ; d) $y''+3y'=0$, $y(0)=0$, $y(1)=1$.
+me:
+1. Solution générale, puis **dériver**, puis écrire les deux conditions : un [[cramer|système]] de deux équations.
+q: a)
+s: Générale
+$r^2-5r+4=(r-1)(r-4)$ : $y=\lambda e^x+\mu e^{4x}$, $y'=\lambda e^x+4\mu e^{4x}$.
+s: Conditions
+$\lambda+\mu=5$ et $\lambda+4\mu=8$ : $3\mu=3$, $\mu=1$, $\lambda=4$. Donc $y=4e^x+e^{4x}$.
+q: b)
+s: Générale et conditions
+$r=\pm2i$ : $y=\lambda\cos2x+\mu\sin2x$ ; $\lambda=0$ ; $y'(0)=2\mu=2$. Donc $y=\sin2x$.
+q: c)
+s: Générale
+$(r+1)^2=0$ : $y=(\lambda x+\mu)e^{-x}$, $y'=(\lambda-\lambda x-\mu)e^{-x}$.
+s: Conditions
+$\mu=1$ ; $\lambda-\mu=0$, $\lambda=1$. Donc $y=(x+1)e^{-x}$.
+q: d) Conditions en deux points
+s: Générale
+$r(r+3)=0$ : $y=\lambda+\mu e^{-3x}$.
+s: Conditions
+$y(0)=\lambda+\mu=0$ ; $y(1)=\lambda+\mu e^{-3}=1$. Donc $\lambda(1-e^{-3})=1$ :
+$$y=\frac{1-e^{-3x}}{1-e^{-3}}$$
+co: $y(0)=0$ et $y(1)=1$ se lisent directement sur la formule.
+at: Dans c), dériver $(\lambda x+\mu)e^{-x}$ est un produit : $y'(0)=\lambda-\mu$, pas $\lambda$.
+cp: d) $r^2+3r=0$ : $r=0$ ou $r=-3$, $y=\lambda+\mu e^{-3x}$. $y(0)=0\Rightarrow\mu=-\lambda$ ; $y(1)=1\Rightarrow\lambda=\frac1{1-e^{-3}}$. $y=\frac{1-e^{-3x}}{1-e^{-3}}$.
+ar:
+- Deux constantes, deux conditions. On écrit $y'$ **avant** de remplacer $x$ par 0.
+ca: Solution de $y''+3y'=0$, $y(0)=0$, $y(1)=1$ ? || $\frac{1-e^{-3x}}{1-e^{-3}}$
+df: La solution de $y''+4y=0$, $y(0)=0$, $y'(0)=2$ est || $2\sin2x$ || $\sin2x$ || $\cos2x$ || $2\sin x$ || 1 || $y'=2\mu\cos2x$, donc $2\mu=2$.
+
+=== ex2122-2 | $(x+1)y'+y=6x(x+1)$, circuit RL, $y''+3y'=0$ | examen | UFR SI | 4 | 45
+src: Examen 2021-2022, exercice 2 ; la première équation est aussi l'exercice 2 du rattrapage 2023-2024 (1 h 15)
+lab: champ?f=6*x-y/(x+1)&x=1&y=0&xmin=-0.9&xmax=3&ymin=-6&ymax=12 | Tracer la solution du 2.1
+en:
+2.1 Sur $I=\,]-1,+\infty[$ : $(x+1)y'(x)+y(x)=6x(x+1)$. (a) Solution de l'équation homogène. (b) Solution particulière. (c) Solution générale telle que $y(1)=0$.
+2.2 Circuit comprenant une bobine $L$, une résistance $R$ et une f.é.m. constante $E$ : résoudre $Li'(t)+Ri(t)=E$, $i(0)=0$.
+2.3 Résoudre $y''(x)+3y'(x)=0$ avec $y(0)=0$ et $y(1)=1$.
+q: 2.1 (a) Équation homogène
+s: Forme standard
+Sur $I$, $x+1>0$ : $y'+\frac1{x+1}y=6x$. $A(x)=\ln(x+1)$, donc $y_0=\frac k{x+1}$.
+q: 2.1 (b) Particulière
+s: Variation de la constante
+$y_p=\frac{k(x)}{x+1}$ : $\frac{k'(x)}{x+1}=6x$, $k'(x)=6x^2+6x$, $k(x)=2x^3+3x^2$.
+$$y_p=\frac{2x^3+3x^2}{x+1}$$
+q: 2.1 (c) Condition $y(1)=0$
+s: On remplace
+$y=\frac{2x^3+3x^2+k}{x+1}$ ; $y(1)=\frac{5+k}2=0$, $k=-5$.
+$$y(x)=\frac{2x^3+3x^2-5}{x+1}$$
+co: Raccourci : $(x+1)y'+y=\left[(x+1)y\right]'$. On intègre directement $6x^2+6x$ : $(x+1)y=2x^3+3x^2+k$.
+q: 2.2 Circuit RL
+s: Homogène et particulière
+$i_0=ke^{-\frac RLt}$ ; $i_p$ constante : $Ri_p=E$, $i_p=\frac ER$.
+s: Condition initiale
+$k+\frac ER=0$ : $i(t)=\frac ER\left(1-e^{-\frac RLt}\right)$.
+co: $\frac LR$ est un temps, et $i\to\frac ER$ : la loi d'Ohm quand la bobine ne joue plus.
+q: 2.3 $y''+3y'=0$
+s: Caractéristique et conditions
+$r=0$ ou $r=-3$ : $y=\lambda+\mu e^{-3x}$, puis $y=\frac{1-e^{-3x}}{1-e^{-3}}$ (détail : TD, exercice 4 d).
+cp: 2.1 : $\left[(x+1)y\right]'=6x^2+6x$, donc $(x+1)y=2x^3+3x^2+k$, et $y(1)=0$ donne $k=-5$. $y=\frac{2x^3+3x^2-5}{x+1}$ sur $]-1,+\infty[$.
+at: Oublier de diviser par $x+1$ avant d'identifier $a(x)$.
+ar:
+- $(x+1)y'+y$ est la dérivée de $(x+1)y$ : repère $uy'+u'y$ avant toute méthode.
+ca: Solution de $(x+1)y'+y=6x(x+1)$, $y(1)=0$ ? || $\frac{2x^3+3x^2-5}{x+1}$
+ca: Courant $i(t)$ d'un circuit RL, $i(0)=0$ ? || $\frac ER\left(1-e^{-Rt/L}\right)$
+df: $(x+1)y'+y$ est la dérivée de || $xy$ || $(x+1)y$ || $\frac y{x+1}$ || $(x+1)^2y$ || 1 || $(uy)'=uy'+u'y$ avec $u=x+1$.
+
+=== ex2223-2 | $y'+\frac12y=1$ et le pendule simple | examen | UFR SI | 4 | 25
+src: Examen 2022-2023, exercice 2
+lab: oscillateur?a=1&b=0&c=9.81 | Pendule de 1 m, sans frottement
+en:
+2.1 Résoudre sur $\mathbb R$ : $y'+\frac12y=1$, $y(0)=3$.
+2.2 Pendule simple de longueur $\ell$ : résoudre $\theta''+\frac g\ell\theta=0$ avec $\theta(0)=\theta_0$ et $\theta'(0)=0$.
+q: 2.1
+s: Générale
+$y_0=ke^{-x/2}$, $y_p=2$ (constante : $\frac12A=1$).
+s: Condition
+$k+2=3$, $k=1$ : $y(x)=2+e^{-x/2}$.
+q: 2.2 Pendule
+s: Équation caractéristique
+$r^2+\frac g\ell=0$ ; $\frac g\ell>0$, on pose $\omega=\sqrt{\frac g\ell}$ : $r=\pm i\omega$.
+s: Générale
+$\theta(t)=\lambda\cos\omega t+\mu\sin\omega t$, $\theta'(t)=-\lambda\omega\sin\omega t+\mu\omega\cos\omega t$.
+s: Conditions
+$\theta(0)=\lambda=\theta_0$ ; $\theta'(0)=\mu\omega=0$, $\mu=0$.
+$$\theta(t)=\theta_0\cos\left(\sqrt{\tfrac g\ell}\;t\right)$$
+co: Période $T=2\pi\sqrt{\frac\ell g}$ : environ 2 s pour 1 m, un ordre de grandeur connu.
+at: L'énoncé passe de $\sin\theta$ à $\theta$ : c'est le DL $\sin\theta=\theta+o(\theta^2)$, valable aux petits angles seulement.
+cp: $r^2+\frac g\ell=0$, $r=\pm i\omega$ avec $\omega=\sqrt{g/\ell}$. $\theta=\lambda\cos\omega t+\mu\sin\omega t$ ; $\theta(0)=\theta_0$ donne $\lambda=\theta_0$ ; $\theta'(0)=0$ donne $\mu=0$. $\theta(t)=\theta_0\cos\omega t$.
+ar:
+- $y''+\omega^2y=0$ : cosinus et sinus de pulsation $\omega$, sans calcul de $\Delta$.
+ca: Solution générale de $y''+\omega^2y=0$ ? || $\lambda\cos\omega x+\mu\sin\omega x$
+df: La période du pendule $\theta''+\frac g\ell\theta=0$ est || $2\pi\sqrt{\frac g\ell}$ || $2\pi\sqrt{\frac\ell g}$ || $\frac{2\pi g}\ell$ || $\sqrt{\frac\ell g}$ || 1 || $T=\frac{2\pi}\omega$ avec $\omega=\sqrt{\frac g\ell}$.
+
+=== ex2324-2 | Flambement : la flèche $v(x)$ d'une barre comprimée | examen | UFR SI | 4 | 20
+src: Examen 2023-2024 (1 h), exercice 2
+en:
+On veut déterminer la flèche $v(x)$ d'une barre de longueur $L$ et de section $S$, articulée à ses extrémités et soumise à un effort de compression $P$. Pour cela il faut résoudre $EIv''(x)+Pv(x)=0$. Déterminer $v(x)$. (Sur la figure 2.1, $f$ est la flèche au milieu.)
+me:
+1. Diviser par $EI$ : c'est $v''+\omega^2v=0$.
+2. Traduire « articulée » : $v(0)=0$ et $v(L)=0$.
+q: Déterminer $v(x)$
+s: Forme réduite
+$v''+\omega^2v=0$ avec $\omega=\sqrt{\frac P{EI}}$, donc $v(x)=\lambda\cos\omega x+\mu\sin\omega x$.
+s: Articulation en $x=0$
+$v(0)=\lambda=0$.
+s: Articulation en $x=L$
+$\mu\sin\omega L=0$. Pour une barre fléchie ($\mu\neq0$), $\omega L=n\pi$, $n\ge1$. Le premier mode est $\omega=\frac\pi L$.
+s: Flèche au milieu
+$v\left(\frac L2\right)=\mu\sin\frac\pi2=\mu=f$.
+$$v(x)=f\sin\frac{\pi x}L,\qquad P_{cr}=\frac{\pi^2EI}{L^2}$$
+co: $v''=-\frac{\pi^2}{L^2}v$, donc $EIv''+P_{cr}v=0$. Et $P_{cr}$ s'exprime bien en newtons.
+at: Répondre « $v=\lambda\cos+\mu\sin$ » sans utiliser les articulations laisse la question ouverte.
+cp: $v''+\omega^2v=0$, $\omega^2=\frac P{EI}$. $v=\lambda\cos\omega x+\mu\sin\omega x$. $v(0)=0\Rightarrow\lambda=0$ ; $v(L)=0$ avec $\mu\neq0\Rightarrow\omega L=\pi$. Avec $v(L/2)=f$ : $v(x)=f\sin\frac{\pi x}L$, pour $P=\frac{\pi^2EI}{L^2}$.
+ar:
+- Des conditions en deux points différents peuvent donner une charge critique, pas seulement des constantes.
+ca: Charge critique d'Euler, barre bi-articulée ? || $P_{cr}=\frac{\pi^2EI}{L^2}$
+df: Pour une barre articulée en $0$ et $L$, la déformée du premier mode est || $f\cos\frac{\pi x}L$ || $f\sin\frac{\pi x}L$ || $f\sin\frac{2\pi x}L$ || $f\,x(L-x)$ || 1 || $v(0)=v(L)=0$ et maximum au milieu.
+
+=== ex2425-2 | $3y''+12y'+9y=9x-15$ | examen | UFR SI | 4 | 20
+src: Examen 2024-2025, exercice 2
+lab: oscillateur?a=3&b=12&c=9 | Voir le régime sans second membre
+en:
+On veut déterminer la solution générale $y_g(x)$ de (E1) : $3y''(x)+12y'(x)+9y(x)=9x-15$. 2.1 Peut-on considérer que $y(x)=x-3$ est une solution particulière de (E1) ? 2.2 Retrouver la solution générale $y_g(x)$.
+q: 2.1 Vérification
+s: On dérive et on reporte
+$y=x-3$, $y'=1$, $y''=0$ : $0+12+9x-27=9x-15$. C'est bien le second membre : **oui**.
+q: 2.2 Solution générale
+s: Sans second membre
+$3r^2+12r+9=0$, soit $r^2+4r+3=0$ : $\Delta=4$, $r=-1$ ou $r=-3$. $y_0=\lambda e^{-x}+\mu e^{-3x}$.
+s: Générale
+$$y_g(x)=\lambda e^{-x}+\mu e^{-3x}+x-3,\qquad\lambda,\mu\in\mathbb R$$
+co: Quand $x\to+\infty$, les exponentielles disparaissent : toutes les solutions rejoignent la droite $y=x-3$.
+at: Aucune condition initiale n'est donnée : les constantes **restent** dans la réponse.
+cp: $y=x-3$ : $3\times0+12\times1+9(x-3)=9x-15$, donc oui. $3r^2+12r+9=3(r+1)(r+3)$. $y_g=\lambda e^{-x}+\mu e^{-3x}+x-3$.
+ar:
+- Vérifier une solution : dériver, reporter, comparer. Pas besoin de résoudre.
+ca: Solution générale de $3y''+12y'+9y=9x-15$ ? || $\lambda e^{-x}+\mu e^{-3x}+x-3$
+df: Les racines de $3r^2+12r+9=0$ sont || $1$ et $3$ || $-1$ et $-3$ || $-1$ et $3$ || $-4$ et $0$ || 1 || $r^2+4r+3=(r+1)(r+3)$.
+
+=== ex1516-2 | Reconnaître le type d'une équation | examen | UFR SI | 4 | 35
+src: Examen 2015-2016, exercice 2 (photo « ANALYSE (1) »). L'énoncé écrit « équations aux dérivées partielles » : ce sont des équations différentielles ordinaires.
+en:
+2.1 Donner le type de ces équations et justifier : (a) $y'+\frac12y=\frac12(x-1)y^3$ ; (b) $y'=xy$.
+2.2 Résoudre : (a) $y'=3y$ ; (b) $y'-xy=x$ (attention, avec second membre).
+2.3 Ces fonctions sont-elles homogènes en $x$ et $y$ ? (a) $\phi(x,y)=\frac{xy}{x^2+y^2}$ ; (b) $\phi(x,y)=\frac{x+y}{xy}$.
+q: 2.1 Types
+s: (a)
+Forme $y'+a(x)y=b(x)y^m$ avec $m=3$ : équation de **Bernoulli**.
+s: (b)
+$y'=g(x)h(y)$ avec $g(x)=x$, $h(y)=y$ : **variables séparables** (et aussi linéaire homogène).
+s: Pour aller au bout du (a)
+On pose $z=y^{-2}$ : $z'-z=1-x$, $z=x+ke^x$, donc $y^2=\frac1{x+ke^x}$ (et $y=0$ est aussi solution).
+q: 2.2 Résolutions
+s: (a) $y'=3y$
+$y=ke^{3x}$.
+s: (b) $y'-xy=x$
+$y_0=ke^{x^2/2}$. Particulière constante : $-xA=x$, $A=-1$. Donc $y=ke^{x^2/2}-1$.
+co: $y'=kxe^{x^2/2}$ et $xy+x=kxe^{x^2/2}-x+x$.
+q: 2.3 Homogénéité
+s: Le test : remplacer $(x,y)$ par $(tx,ty)$
+(a) $\frac{t^2xy}{t^2(x^2+y^2)}=\phi(x,y)$ : **homogène** de degré 0.
+(b) $\frac{t(x+y)}{t^2xy}=\frac1t\phi(x,y)$ : pas de degré 0. L'équation $y'=\phi(x,y)$ n'est donc **pas** du type homogène.
+at: « Homogène » a deux sens : sans second membre (équation linéaire), ou $\phi(tx,ty)=\phi(x,y)$. Ici c'est le second.
+ar:
+- Avant de résoudre, nomme le type à voix haute : séparable, linéaire, Bernoulli, homogène.
+ca: Changement de fonction pour Bernoulli d'exposant $m$ ? || $z=y^{1-m}$
+ca: Comment tester l'homogénéité de $\phi(x,y)$ ? || Vérifier que $\phi(tx,ty)=\phi(x,y)$ pour tout $t\neq0$.
+df: $y'+\frac12y=\frac12(x-1)y^3$ est une équation || linéaire || à variables séparables || de Bernoulli || homogène || 2 || $y'+a(x)y=b(x)y^m$ avec $m=3$.

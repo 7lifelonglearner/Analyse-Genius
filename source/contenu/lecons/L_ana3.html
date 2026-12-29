@@ -1,0 +1,88 @@
+
+<h3>1. Intégrale simple : une aire, calculée par une primitive</h3>
+<div class="def"><b>Définition (cours).</b> Si $f$ est continue et positive sur $[a,b]$, l’<b>intégrale</b> de $f$ sur $[a,b]$, notée $\int_a^b f(t)\,dt$, est l’<b>aire</b> du domaine délimité par le graphe de $f$, l’axe des abscisses et les droites $x=a$ et $x=b$. Convention : $\int_b^a f(t)\,dt=-\int_a^b f(t)\,dt$.</div>
+[[F:hfana_int_aire|Figure du cours : l’intégrale est l’aire colorée sous la courbe $C_f$, entre $a$ et $b$]]
+<p><b>Lecture de la notation.</b> $\int$ est un S allongé (« somme ») ; $f(t)\,dt$ est l’aire d’une bande verticale très fine de hauteur $f(t)$ et de largeur $dt$. L’intégrale <b>additionne</b> une infinité de ces bandes. La variable $t$ est « muette » : $\int_a^b f(t)dt=\int_a^b f(x)dx$.</p>
+<div class="def"><b>Primitive (cours).</b> Une primitive de $f$ sur $[a,b]$ est une fonction $F$ dérivable telle que $F'(x)=f(x)$ pour tout $x\in[a,b]$. On note $F(x)=\int f(x)\,dx$. Alors
+$$\int_a^b f(x)\,dx=\big[F(x)\big]_a^b=F(b)-F(a).$$</div>
+<div class="warn">La diapo du cours écrit « $F(a)-F(b)$ » : c’est une coquille. C’est bien $F(b)-F(a)$ (borne du haut moins borne du bas). Exemple : $\int_0^1x\,dx=\frac{1^2}{2}-\frac{0^2}{2}=\frac12$, positif comme une aire doit l’être.</div>
+<p><b>Pourquoi une primitive donne l’aire ?</b> Notons $\mathcal A(x)$ l’aire sous la courbe entre $a$ et $x$. Quand $x$ augmente de $h$, l’aire augmente d’une bande presque rectangulaire de hauteur $\approx f(x)$ et de largeur $h$ : $\mathcal A(x+h)-\mathcal A(x)\approx f(x)\,h$. Donc $\frac{\mathcal A(x+h)-\mathcal A(x)}{h}\to f(x)$ : $\mathcal A'=f$, $\mathcal A$ est une primitive de $f$, nulle en $a$. Deux primitives diffèrent d’une constante, donc $\mathcal A(x)=F(x)-F(a)$ et l’aire totale vaut $\mathcal A(b)=F(b)-F(a)$.</p>
+<div class="ex"><b>Exemple chiffré.</b> Charge triangulaire sur une poutre : $q(x)=6\,\frac{x}{3}$ kN/m pour $x\in[0,3]$ m. La force équivalente (force totale) est l’aire sous $q$ : $\int_0^3 2x\,dx=[x^2]_0^3=9$ kN (c’est bien l’aire du triangle $\frac12\times3\times6$).</div>
+
+<h3>2. Changement de variable dans une intégrale simple</h3>
+<div class="key"><b>Formule (cours).</b> Soit $\varphi$ dérivable sur $[\alpha,\beta]$ et $f$ continue sur $[a,b]$, avec $a=\varphi(\alpha)$ et $b=\varphi(\beta)$. En posant $x=\varphi(t)$ :
+$$\int_a^b f(x)\,dx=\int_\alpha^\beta f(\varphi(t))\,\varphi'(t)\,dt.$$</div>
+<p>Un <b>changement de variable</b> consiste à exprimer $x$ à l’aide d’une nouvelle variable $t$ pour simplifier l’intégrale. <b>Mode d’emploi.</b> On remplace trois choses : ① $x$ par $\varphi(t)$ dans $f$ ; ② $dx$ par $\varphi'(t)\,dt$ (car $\frac{dx}{dt}=\varphi'(t)$) ; ③ les bornes $a,b$ par $\alpha,\beta$ (les valeurs de $t$ qui donnent $x=a$ et $x=b$).</p>
+<p><b>Démonstration.</b> Soit $F$ une primitive de $f$. Posons $H(t)=F(\varphi(t))$. Par la dérivée d’une composée, $H'(t)=F'(\varphi(t))\,\varphi'(t)=f(\varphi(t))\,\varphi'(t)$. Donc $H$ est une primitive de l’intégrande de droite, et
+$$\int_\alpha^\beta f(\varphi(t))\varphi'(t)\,dt=H(\beta)-H(\alpha)=F(\varphi(\beta))-F(\varphi(\alpha))=F(b)-F(a)=\int_a^b f(x)\,dx.$$</p>
+<div class="ex"><b>Exemple 1 du cours : $\int_1^2\frac{dx}{4x^2+4x+2}$.</b><br>
+On remarque $4x^2+4x+2=(2x+1)^2+1$. On pose $t=2x+1$, c’est-à-dire $x=\varphi(t)=\frac{t-1}{2}$, d’où $dx=\frac12dt$. Bornes : $x=1\Rightarrow t=3$ ; $x=2\Rightarrow t=5$.
+$$\int_1^2\frac{dx}{4x^2+4x+2}=\int_3^5\frac{1}{t^2+1}\cdot\frac12\,dt=\frac12\big[\arctan t\big]_3^5=\frac12(\arctan5-\arctan3)\approx0{,}0622.$$
+(On utilise $(\arctan t)'=\frac{1}{1+t^2}$.)</div>
+<div class="warn">Sur la diapo, l’énoncé est écrit avec $x^2+4x+2$ puis le calcul avec $4x^2+4x+2$. Le calcul (et le résultat) correspond à $4x^2+4x+2$ : c’est la bonne lecture.</div>
+<div class="ex"><b>Exemple 2 du cours : $\int_0^1\sqrt{1-x^2}\,dx$</b> (aire d’un quart de disque de rayon 1).<br>
+On pose $x=\sin t$, $dx=\cos t\,dt$ ; $x=0\Rightarrow t=0$, $x=1\Rightarrow t=\frac\pi2$. Sur $[0,\frac\pi2]$, $\cos t\ge0$, donc $\sqrt{1-\sin^2t}=\sqrt{\cos^2t}=\cos t$ (on utilise $\sin^2+\cos^2=1$).
+$$\int_0^1\sqrt{1-x^2}\,dx=\int_0^{\pi/2}\cos^2t\,dt=\frac12\int_0^{\pi/2}(1+\cos2t)\,dt=\frac12\Big[t+\frac{\sin2t}{2}\Big]_0^{\pi/2}=\frac\pi4.$$
+(On utilise $\cos2t=2\cos^2t-1$, donc $\cos^2t=\frac{1+\cos2t}{2}$.) On retrouve bien l’aire d’un quart de disque : $\frac{\pi\times1^2}{4}\approx0{,}785$.</div>
+
+<h3>3. Intégrale double sur un rectangle : le théorème de Fubini</h3>
+<p>L’intégrale double généralise l’intégrale simple : au lieu d’additionner des bandes $f(t)\,dt$, on additionne de petits pavés de base $dx\,dy$ (une petite surface) et de hauteur $f(x,y)$.</p>
+<div class="def"><b>Sens géométrique.</b> Si $f\ge0$ sur le rectangle $D=[a,b]\times[c,d]$, $\iint_D f(x,y)\,dx\,dy$ est le <b>volume</b> compris entre le rectangle $D$ (dans le plan horizontal) et la surface $z=f(x,y)$. Avec $f=1$, on obtient l’<b>aire</b> de $D$.</div>
+<div class="key"><b>Théorème de Fubini sur un rectangle (cours).</b> Si $f$ est continue sur $D=[a,b]\times[c,d]$ :
+$$\iint_D f(x,y)\,dx\,dy=\int_a^b\Big(\int_c^d f(x,y)\,dy\Big)dx=\int_c^d\Big(\int_a^b f(x,y)\,dx\Big)dy.$$
+On calcule <b>deux intégrales simples emboîtées</b>, dans l’ordre que l’on veut.</div>
+<p><b>Pourquoi ? (méthode des tranches)</b> Coupons le volume par un plan vertical $x=$ constante. La tranche a pour aire $S(x)=\int_c^d f(x,y)\,dy$ (aire sous la courbe $y\mapsto f(x,y)$) et pour épaisseur $dx$ : son volume est $S(x)\,dx$. En additionnant toutes les tranches : $V=\int_a^b S(x)\,dx$. Si on coupe plutôt par des plans $y=$ constante, on obtient l’autre ordre. C’est le même volume, donc les deux ordres donnent le même résultat.</p>
+<div class="ex"><b>Exemple du cours : $\int_0^1\int_3^5 xy\,dx\,dy$</b> sur $[0,1]\times[3,5]$ (x dans [0,1], y dans [3,5]).<br>
+<b>Ordre 1</b> (d’abord $y$, $x$ constant) : $\int_3^5xy\,dy=x\Big[\frac{y^2}{2}\Big]_3^5=x\Big(\frac{25}{2}-\frac92\Big)=8x$, puis $\int_0^18x\,dx=8\times\frac12=4$.<br>
+<b>Ordre 2</b> (d’abord $x$) : $\int_0^1xy\,dx=y\Big[\frac{x^2}{2}\Big]_0^1=\frac y2$, puis $\int_3^5\frac y2\,dy=\frac12\Big(\frac{25}{2}-\frac92\Big)=4$. ✔ Même résultat.</div>
+<div class="ex"><b>Exemple du cours : $\int_0^{\pi/2}\int_0^{\pi/3}\cos(x+y)\,dx\,dy$.</b><br>
+Intégrale intérieure (en $x$) : $\int_0^{\pi/3}\cos(x+y)\,dx=\big[\sin(x+y)\big]_{x=0}^{x=\pi/3}=\sin(\tfrac\pi3+y)-\sin y$.<br>
+Intégrale extérieure : $\int_0^{\pi/2}\big[\sin(\tfrac\pi3+y)-\sin y\big]dy=\big[-\cos(\tfrac\pi3+y)+\cos y\big]_0^{\pi/2}$<br>
+$=\big(-\cos\tfrac{5\pi}{6}+\cos\tfrac\pi2\big)-\big(-\cos\tfrac\pi3+\cos0\big)=\frac{\sqrt3}{2}+0+\frac12-1=\frac{\sqrt3-1}{2}\approx0{,}366.$</div>
+<div class="warn">Les bornes doivent suivre la variable : $\int_0^{\pi/3}\dots dx$ signifie que <b>$x$</b> va de 0 à $\pi/3$. Écris toujours « $x=$ » dans les crochets quand il y a deux variables, pour ne pas remplacer la mauvaise.</div>
+
+<h3>4. Fonctions à variables séparées</h3>
+<p>Cas particulier très fréquent : $f(x,y)=g(x)\,h(y)$ (un morceau ne dépend que de $x$, l’autre que de $y$) sur un rectangle.</p>
+<div class="key">$$\iint_{[a,b]\times[c,d]}g(x)h(y)\,dx\,dy=\Big(\int_a^bg(x)\,dx\Big)\times\Big(\int_c^dh(y)\,dy\Big).$$</div>
+<p><b>Démonstration.</b> Par Fubini, $\int_a^b\Big(\int_c^dg(x)h(y)\,dy\Big)dx$. Dans l’intégrale intérieure, $x$ est fixé, donc $g(x)$ est une constante qu’on sort : $\int_c^dg(x)h(y)\,dy=g(x)\,K$ avec $K=\int_c^dh(y)\,dy$ (un nombre). Puis $\int_a^bg(x)K\,dx=K\int_a^bg(x)\,dx$.</p>
+<div class="ex"><b>Exemples du cours.</b><br>
+• $\int_0^1\int_0^{\pi/2}x\cos y\,dx\,dy=\Big(\int_0^1x\,dx\Big)\Big(\int_0^{\pi/2}\cos y\,dy\Big)=\frac12\times[\sin y]_0^{\pi/2}=\frac12\times1=\frac12$.<br>
+• $\int_0^1\int_3^5xy\,dx\,dy=\Big(\frac{1^2}{2}-\frac{0^2}{2}\Big)\Big(\frac{5^2}{2}-\frac{3^2}{2}\Big)=\frac12\times8=4$ : on retrouve le résultat de la partie 3 en une ligne.</div>
+<div class="warn">Ça ne marche que si le domaine est un <b>rectangle</b> (bornes constantes). Pour $\cos(x+y)$, la fonction n’est pas à variables séparées : on ne peut pas faire le produit.</div>
+
+<h3>5. Intégrale double sur un domaine borné quelconque</h3>
+<p>Souvent, le domaine n’est pas un rectangle (une section de poutre en T, un disque, un triangle…). Le cours le décrit ainsi : $U$ est une partie bornée de $\mathbb R^2$, incluse dans un rectangle $[a,b]\times[c,d]$, et $f$ est continue sur $U$.</p>
+[[F:hfana_int_domaine|Figure du cours : domaine $U$ inclus dans un rectangle et les deux façons de l’écrire]]
+<div class="key"><b>Théorème de Fubini sur un domaine (cours).</b><br>
+<b>Tranches verticales</b> : si $D=\{(x,y)\ |\ x\in[a,b],\ y\in[c(x),d(x)]\}$, alors $\displaystyle\iint_Df\,dx\,dy=\int_a^b\Big(\int_{c(x)}^{d(x)}f(x,y)\,dy\Big)dx$.<br>
+<b>Tranches horizontales</b> : si $D=\{(x,y)\ |\ y\in[c,d],\ x\in[a(y),b(y)]\}$, alors $\displaystyle\iint_Df\,dx\,dy=\int_c^d\Big(\int_{a(y)}^{b(y)}f(x,y)\,dx\Big)dy$.</div>
+[[F:hfana_int_fubini_x,hfana_int_fubini_y|Figures du cours : à gauche, pour chaque $x$ on monte de $c(x)$ à $d(x)$ ; à droite, pour chaque $y$ on va de $a(y)$ à $b(y)$]]
+<p><b>Méthode.</b> ① Dessiner le domaine. ② Choisir l’ordre. ③ Pour un $x$ fixé, tracer la droite verticale : elle entre dans $D$ en $y=c(x)$ et en sort en $y=d(x)$. ④ L’intégrale intérieure a des bornes qui <b>dépendent de $x$</b> ; l’extérieure a des bornes constantes. Le même argument des tranches qu’en partie 3 justifie la formule (la tranche à $x$ fixé va seulement de $c(x)$ à $d(x)$).</p>
+<div class="ex"><b>Exemple du cours : $D=\{x\in[-1,1],\ y\in[x^2,1]\}$</b> (entre la parabole $y=x^2$ et la droite $y=1$), $f=x^2y$.
+$$\iint_Dx^2y\,dx\,dy=\int_{-1}^1x^2\Big[\frac{y^2}{2}\Big]_{y=x^2}^{y=1}dx=\int_{-1}^1\frac{x^2(1-x^4)}{2}\,dx$$
+$$=\frac12\int_{-1}^1(x^2-x^6)\,dx=\frac12\Big[\frac{x^3}{3}-\frac{x^7}{7}\Big]_{-1}^1=\frac12\Big(\frac23-\frac27\Big)=\frac{4}{21}.$$</div>
+<div class="warn"><b>Erreur sur la diapo 14.</b> Le cours écrit $\frac12(x^2-x^4)$ et trouve $\frac{2}{15}$. Or $x^2\times(x^2)^2=x^2\times x^4=x^6$, pas $x^4$. Le bon résultat est $\frac{4}{21}\approx0{,}190$ (vérifié par calcul formel). Moralité : remplacer $y$ par $x^2$ <b>dans $y^2$</b> donne $x^4$, puis on multiplie encore par $x^2$.</div>
+<div class="ex"><b>Exemple du cours : $D=\{x\in[0,1],\ y\in[0,x]\}$</b> (triangle sous la diagonale), $f=e^{x^2}$.
+$$\iint_De^{x^2}dx\,dy=\int_0^1\Big(\int_0^xe^{x^2}dy\Big)dx=\int_0^1xe^{x^2}dx=\frac12\big[e^{x^2}\big]_0^1=\frac{e-1}{2}\approx0{,}859.$$
+<b>Pourquoi cet ordre ?</b> $e^{x^2}$ n’a pas de primitive exprimable : intégrer d’abord en $x$ serait impossible. En intégrant d’abord en $y$, $e^{x^2}$ est une constante, ce qui fait apparaître le facteur $x$, et $xe^{x^2}$ a pour primitive $\frac12e^{x^2}$ (dérive pour vérifier). <b>Le choix de l’ordre peut tout changer.</b></div>
+
+<h3>6. Changement de variables et jacobien</h3>
+<p>Comme en une variable, on peut changer de variables pour simplifier le domaine ou la fonction. On exprime $x$ et $y$ en fonction de deux nouvelles variables $u,v$ : $x=x(u,v)$, $y=y(u,v)$.</p>
+<div class="def"><b>Jacobien (cours).</b> Le jacobien du changement de variables $(x,y)\to(u,v)$ est le déterminant
+$$J(u,v)=\begin{vmatrix}\frac{\partial x}{\partial u}&\frac{\partial x}{\partial v}\\[2pt]\frac{\partial y}{\partial u}&\frac{\partial y}{\partial v}\end{vmatrix}=\frac{\partial x}{\partial u}\frac{\partial y}{\partial v}-\frac{\partial x}{\partial v}\frac{\partial y}{\partial u}$$
+et
+$$\iint_Df(x,y)\,dx\,dy=\iint_\Delta f\big(x(u,v),y(u,v)\big)\,|J(u,v)|\,du\,dv,$$
+où $\Delta$ est le domaine décrit en $(u,v)$ et $|J|$ la valeur absolue du jacobien.</div>
+<p><b>D’où vient $|J|$ ?</b> Un petit rectangle $du\times dv$ du plan $(u,v)$ est transformé, dans le plan $(x,y)$, en un petit parallélogramme engendré par les vecteurs $\vec a=\big(\frac{\partial x}{\partial u},\frac{\partial y}{\partial u}\big)du$ (on bouge $u$ seul, différentielle du chapitre 2) et $\vec b=\big(\frac{\partial x}{\partial v},\frac{\partial y}{\partial v}\big)dv$. L’aire d’un parallélogramme est la valeur absolue du déterminant de ses deux vecteurs : $dA=|J|\,du\,dv$. Le jacobien est donc le <b>facteur d’agrandissement des aires</b>.</p>
+<div class="ex"><b>Exemple simple (changement linéaire).</b> $x=2u$, $y=3v$ : $J=\begin{vmatrix}2&0\\0&3\end{vmatrix}=6$. Le carré $[0,1]^2$ en $(u,v)$ devient le rectangle $[0,2]\times[0,3]$, d’aire 6 : $\iint dx\,dy=\iint 6\,du\,dv=6$. ✔</div>
+
+<h3>7. Coordonnées polaires</h3>
+<p>Pour les disques, anneaux, secteurs (sections circulaires, tubes, puits), on utilise les coordonnées polaires : on repère un point par sa distance $r$ à l’origine et son angle $\theta$ avec l’axe $Ox$.</p>
+<div class="key"><b>Polaires (cours).</b> $x=r\cos\theta$, $y=r\sin\theta$ et
+$$J=\begin{vmatrix}\cos\theta&-r\sin\theta\\ \sin\theta&r\cos\theta\end{vmatrix}=r\cos^2\theta+r\sin^2\theta=r,\qquad dx\,dy=r\,dr\,d\theta.$$</div>
+<p><b>Détail du calcul.</b> $\frac{\partial x}{\partial r}=\cos\theta$, $\frac{\partial x}{\partial\theta}=-r\sin\theta$, $\frac{\partial y}{\partial r}=\sin\theta$, $\frac{\partial y}{\partial\theta}=r\cos\theta$ ; déterminant $=\cos\theta\cdot r\cos\theta-(-r\sin\theta)\sin\theta=r(\cos^2\theta+\sin^2\theta)=r$. <b>Sens géométrique</b> : le petit élément de surface est presque un rectangle de côtés $dr$ (radial) et $r\,d\theta$ (arc de cercle) : aire $r\,dr\,d\theta$.</p>
+<div class="ex"><b>Vérification : aire d’un disque de rayon $R$.</b> $\Delta=\{r\in[0,R],\ \theta\in[0,2\pi]\}$ : $\iint r\,dr\,d\theta=\Big(\int_0^{2\pi}d\theta\Big)\Big(\int_0^Rr\,dr\Big)=2\pi\cdot\frac{R^2}{2}=\pi R^2$. ✔</div>
+<div class="ex"><b>Exemple du cours.</b> $\iint\frac{dx\,dy}{1+x^2+y^2}$ sur le quart d’anneau $\Delta=\{r\in[2,3],\ \theta\in[0,\frac\pi2]\}$. Comme $x^2+y^2=r^2$ :
+$$\iint_\Delta\frac{r}{1+r^2}\,dr\,d\theta=\Big(\int_0^{\pi/2}d\theta\Big)\Big(\int_2^3\frac{r\,dr}{1+r^2}\Big)=\frac\pi2\cdot\frac12\big[\ln(1+r^2)\big]_2^3=\frac\pi4\ln\frac{10}{5}=\frac\pi4\ln2\approx0{,}544.$$</div>
+<div class="warn">Sur la diapo 18, le domaine $D$ est écrit comme le carré $[0,1]\times[0,1]$, mais le domaine polaire $\Delta$ ($2\le r\le3$, $0\le\theta\le\frac\pi2$) correspond au <b>quart d’anneau</b> $\{4\le x^2+y^2\le9,\ x\ge0,\ y\ge0\}$. Les deux ne coïncident pas : c’est $\Delta$ qui est le bon domaine pour ce calcul. Retiens qu’il faut <b>décrire le même domaine</b> dans les deux systèmes de coordonnées.</div>
+<div class="ex"><b>Application génie civil (DM 2023-2024) : moment d’inertie polaire d’un tube</b> de diamètres extérieur $D$ et intérieur $d$ : $I_p=\iint(x^2+y^2)\,dx\,dy=\int_0^{2\pi}\int_{d/2}^{D/2}r^2\cdot r\,dr\,d\theta=2\pi\Big[\frac{r^4}{4}\Big]_{d/2}^{D/2}=\frac{\pi(D^4-d^4)}{32}$. Pour $D=200$ mm, $d=160$ mm : $I_p=\frac{\pi(200^4-160^4)}{32}\approx9{,}27\times10^7$ mm⁴.</div>

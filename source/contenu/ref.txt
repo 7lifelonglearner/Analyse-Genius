@@ -1,0 +1,137 @@
+@0 Chapitre 0 : les bases à réactiver
+# Algèbre et fonctions
+| Formule | Détail |
+| $(a+b)^2=a^2+2ab+b^2$ | [[identites|identités]] |
+| $a^3-b^3=(a-b)(a^2+ab+b^2)$ | [[identites|identités]] |
+| $\sqrt a=a^{1/2}$, $\frac1{a^n}=a^{-n}$ | [[puissances|puissances]] |
+| $\ln(ab)=\ln a+\ln b$, $\ln(a^n)=n\ln a$ | [[ln-exp|ln et exp]] |
+| $u^v=e^{v\ln u}$, $e^{-\ln x}=\frac1x$ | [[ln-exp|ln et exp]] |
+| $ax^2+bx+c=0$ : $\Delta=b^2-4ac$, $x=\frac{-b\pm\sqrt\Delta}{2a}$ | [[second-degre|second degré]] |
+# Trigonométrie
+$$\cos(a+b)=\cos a\cos b-\sin a\sin b\qquad\sin(a+b)=\sin a\cos b+\cos a\sin b$$
+$$\cos^2x=\frac{1+\cos2x}2\qquad\sin^2x=\frac{1-\cos2x}2\qquad\sin x\cos x=\frac{\sin2x}2$$
+$$\cos2x=2\cos^2x-1=1-2\sin^2x\qquad1+\tan^2x=\frac1{\cos^2x}$$
+> Trigonométrie hyperbolique
+$$\operatorname{ch}^2x-\operatorname{sh}^2x=1\qquad\operatorname{ch}(a+b)=\operatorname{ch}a\operatorname{ch}b+\operatorname{sh}a\operatorname{sh}b$$
+$$\operatorname{sh}2x=2\operatorname{sh}x\operatorname{ch}x\qquad\operatorname{ch}^2x=\frac{\operatorname{ch}2x+1}2\qquad\operatorname{sh}^2x=\frac{\operatorname{ch}2x-1}2$$
+Page du formulaire photographié dans ton dossier (« ANALYSE (5) » et « ANALYSE (6) »).
+# Dérivées
+| $f$ | $f'$ | $f$ | $f'$ |
+| $x^\alpha$ | $\alpha x^{\alpha-1}$ | $e^u$ | $u'e^u$ |
+| $\sin u$ | $u'\cos u$ | $\ln u$ | $\frac{u'}u$ |
+| $\cos u$ | $-u'\sin u$ | $\sqrt u$ | $\frac{u'}{2\sqrt u}$ |
+| $\tan u$ | $\frac{u'}{\cos^2u}$ | $\arctan u$ | $\frac{u'}{1+u^2}$ |
+| $\arcsin u$ | $\frac{u'}{\sqrt{1-u^2}}$ | $u^n$ | $nu'u^{n-1}$ |
+$$(uv)'=u'v+uv'\qquad\left(\frac uv\right)'=\frac{u'v-uv'}{v^2}\qquad\left(\frac N{D^2}\right)'=\frac{N'D-2ND'}{D^3}$$
+# Primitives
+| $f$ | $F$ | $f$ | $F$ |
+| $x^\alpha$ | $\frac{x^{\alpha+1}}{\alpha+1}$ | $u'e^u$ | $e^u$ |
+| $\frac{u'}u$ | $\ln\lvert u\rvert$ | $\frac{u'}{\sqrt u}$ | $2\sqrt u$ |
+| $\frac{u'}{1+u^2}$ | $\arctan u$ | $u'u^n$ | $\frac{u^{n+1}}{n+1}$ |
+| $\ln x$ | $x\ln x-x$ | $\tan x$ | $-\ln\lvert\cos x\rvert$ |
+$$\int_a^buv'=\big[uv\big]_a^b-\int_a^bu'v$$
+
+@1 Chapitre 1 : développements limités
+# Formule de Taylor
+$$f(x)=\sum_{k=0}^n\frac{f^{(k)}(a)}{k!}(x-a)^k+o\big((x-a)^n\big)\quad\text{(Taylor-Young)}$$
+$$\text{En 0 : }f(x)=f(0)+xf'(0)+\frac{x^2}{2!}f''(0)+\dots+\frac{x^n}{n!}f^{(n)}(0)+x^n\varepsilon(x)$$
+# Développements limités usuels en 0
+$$e^x=1+x+\frac{x^2}{2!}+\dots+\frac{x^n}{n!}+o(x^n)$$
+$$\sin x=x-\frac{x^3}{3!}+\frac{x^5}{5!}-\dots+(-1)^p\frac{x^{2p+1}}{(2p+1)!}+o(x^{2p+2})$$
+$$\cos x=1-\frac{x^2}{2!}+\frac{x^4}{4!}-\dots+(-1)^p\frac{x^{2p}}{(2p)!}+o(x^{2p+1})$$
+$$\ln(1+x)=x-\frac{x^2}2+\frac{x^3}3-\dots+(-1)^{n-1}\frac{x^n}n+o(x^n)$$
+$$(1+x)^\alpha=1+\alpha x+\frac{\alpha(\alpha-1)}{2!}x^2+\dots+\frac{\alpha(\alpha-1)\cdots(\alpha-n+1)}{n!}x^n+o(x^n)$$
+$$\frac1{1-x}=1+x+x^2+\dots+x^n+o(x^n)\qquad\frac1{1+x}=1-x+x^2-\dots+(-1)^nx^n+o(x^n)$$
+$$\sqrt{1+x}=1+\frac x2-\frac{x^2}8+\frac{x^3}{16}+o(x^3)\qquad\frac1{\sqrt{1+x}}=1-\frac x2+\frac38x^2-\frac5{16}x^3+o(x^3)$$
+> Les autres : tan, th, arctan, arcsin, sh, ch
+$$\tan x=x+\frac{x^3}3+\frac{2x^5}{15}+o(x^6)\qquad\operatorname{th}x=x-\frac{x^3}3+\frac{2x^5}{15}+o(x^6)$$
+$$\arctan x=x-\frac{x^3}3+\frac{x^5}5+o(x^6)\qquad\arcsin x=x+\frac{x^3}6+\frac{3x^5}{40}+o(x^6)$$
+$$\operatorname{sh}x=x+\frac{x^3}{3!}+\frac{x^5}{5!}+o(x^6)\qquad\operatorname{ch}x=1+\frac{x^2}{2!}+\frac{x^4}{4!}+o(x^5)$$
+# Règles de l'ordre
+| Situation | Ordre à utiliser |
+| Somme, produit | $n$ partout |
+| Quotient par une fonction en $x^q$ | $n+q$ en haut et en bas |
+| Composée $g(f(x))$ | possible seulement si $f(x)\to0$ ; $n$ partout |
+| Dérivation | on perd un ordre |
+| Intégration | on gagne un ordre, et on ajoute $f(0)$ |
+| En $a$ | poser $x=a+u$ |
+| En $+\infty$ | poser $x=\frac1u$ |
+
+@2 Chapitre 2 : fonctions de plusieurs variables
+# Dérivées partielles et différentielle
+$$\frac{\partial f}{\partial x}(x_0,y_0)=\lim_{h\to0}\frac{f(x_0+h,y_0)-f(x_0,y_0)}h\qquad df=\frac{\partial f}{\partial x}dx+\frac{\partial f}{\partial y}dy$$
+$$\text{Schwarz : }\frac{\partial^2f}{\partial x\partial y}=\frac{\partial^2f}{\partial y\partial x}\ \text{si elles sont continues}$$
+# Approximation et gradient
+$$f(x_0+h,y_0+k)\approx f(x_0,y_0)+\frac{\partial f}{\partial x}(x_0,y_0)\,h+\frac{\partial f}{\partial y}(x_0,y_0)\,k$$
+$\vec\nabla f=\left(\frac{\partial f}{\partial x},\frac{\partial f}{\partial y}\right)$ est perpendiculaire aux courbes de niveau et pointe vers la plus forte montée.
+# Points critiques
+$r=f''_{xx}$, $s=f''_{xy}$, $t=f''_{yy}$ au point où $\vec\nabla f=\vec0$.
+| $rt-s^2$ | $r$ | Nature |
+| $>0$ | $>0$ | minimum local |
+| $>0$ | $<0$ | maximum local |
+| $<0$ | — | col (point selle) |
+| $=0$ | — | on ne peut pas conclure |
+# Règle de la chaîne et EDP
+$$\frac{\partial f}{\partial x}=\frac{\partial F}{\partial u}\frac{\partial u}{\partial x}+\frac{\partial F}{\partial v}\frac{\partial v}{\partial x}$$
+$$x\frac{\partial f}{\partial x}+y\frac{\partial f}{\partial y}=r\frac{\partial F}{\partial r}\qquad x\frac{\partial f}{\partial y}-y\frac{\partial f}{\partial x}=\frac{\partial F}{\partial\theta}$$
+> Taylor à l'ordre 2
+$$f(x_0+h,y_0+k)=f(x_0,y_0)+hf'_x+kf'_y+\frac12\left(rh^2+2shk+tk^2\right)+o(h^2+k^2)$$
+
+@3 Chapitre 3 : intégrales multiples
+# Intégrale double
+$$\iint_Df\,dx\,dy=\int_a^b\left(\int_{y_1(x)}^{y_2(x)}f(x,y)\,dy\right)dx\qquad\text{(Fubini)}$$
+$$\iint_{[a,b]\times[c,d]}g(x)h(y)\,dx\,dy=\int_a^bg\,dx\times\int_c^dh\,dy$$
+Bornes variables à l'intérieur, constantes à l'extérieur.
+# Changement de variables
+$$\iint_Df(x,y)\,dx\,dy=\iint_\Delta f\big(x(u,v),y(u,v)\big)\,|J|\,du\,dv\qquad J=\begin{vmatrix}\partial_ux&\partial_vx\\\partial_uy&\partial_vy\end{vmatrix}$$
+| Coordonnées | $dx\,dy$ ou $dx\,dy\,dz$ |
+| polaires $x=r\cos\theta$, $y=r\sin\theta$ | $r\,dr\,d\theta$ |
+| elliptiques $x=ar\cos\theta$, $y=br\sin\theta$ | $ab\,r\,dr\,d\theta$ |
+| cylindriques | $r\,dr\,d\theta\,dz$ |
+| sphériques ($\varphi$ depuis l'axe $z$) | $\rho^2\sin\varphi\,d\rho\,d\varphi\,d\theta$ |
+# Grandeurs des sections
+$$S=\iint_Sds\qquad y_G=\frac1S\iint_Sy\,ds\qquad I_y=\iint_Sz^2ds\qquad I_z=\iint_Sy^2ds\qquad I_p=I_y+I_z$$
+| Section | Moment d'inertie |
+| rectangle $b\times h$, axe central | $\frac{bh^3}{12}$ |
+| triangle $b\times h$, axe de la base | $\frac{bh^3}{12}$ |
+| triangle, axe du centre de gravité | $\frac{bh^3}{36}$ |
+| disque de diamètre $D$, polaire | $\frac{\pi D^4}{32}$ |
+| couronne $D$, $d$, polaire | $\frac{\pi(D^4-d^4)}{32}$ |
+
+@4 Chapitre 4 : équations différentielles
+# Ordre 1, linéaire
+$$y'+a(x)y=0\ \Rightarrow\ y=k\,e^{-A(x)},\quad A'=a\qquad ay'+by=0\ \Rightarrow\ y=k\,e^{-\frac bax}$$
+Avec second membre : $y=y_0+y_p$, puis la condition initiale sur la somme.
+| Second membre de $y'+ay=\dots$ | On essaie |
+| polynôme de degré $n$ ($a\neq0$) | polynôme de degré $n$ |
+| $Ce^{mx}$, $m\neq-a$ | $Ae^{mx}$ |
+| $Ce^{mx}$, $m=-a$ | $Axe^{mx}$ |
+| $\cos\omega x$ ou $\sin\omega x$ | $A\cos\omega x+B\sin\omega x$ |
+| autre | variation de la constante, $k'(x)=b(x)e^{A(x)}$ |
+# Ordre 2, coefficients constants
+$ay''+by'+cy=0$ : équation caractéristique $ar^2+br+c=0$.
+| $\Delta$ | Racines | Solutions |
+| $>0$ | $r_1\neq r_2$ | $\lambda e^{r_1x}+\mu e^{r_2x}$ |
+| $=0$ | $r$ double | $(\lambda x+\mu)e^{rx}$ |
+| $<0$ | $\alpha\pm i\beta$ | $e^{\alpha x}(\lambda\cos\beta x+\mu\sin\beta x)$ |
+# Trois résultats d'ingénieur
+| Problème | Solution |
+| $Li'+Ri=E$, $i(0)=0$ | $i=\frac ER\left(1-e^{-Rt/L}\right)$ |
+| $\theta''+\frac g\ell\theta=0$, $\theta(0)=\theta_0$, $\theta'(0)=0$ | $\theta=\theta_0\cos\left(\sqrt{\frac g\ell}\,t\right)$ |
+| $EIv''+Pv=0$, articulée aux deux bouts | $v=f\sin\frac{\pi x}L$, $P_{cr}=\frac{\pi^2EI}{L^2}$ |
+> Autres types d'ordre 1
+| Type | Geste |
+| $y'=g(x)h(y)$, séparables | $\int\frac{dy}{h(y)}=\int g(x)\,dx$ |
+| $y'=\phi(x,y)$ avec $\phi(tx,ty)=\phi(x,y)$, homogène | poser $y=x\,z(x)$ |
+| $y'+a(x)y=b(x)y^m$, Bernoulli | poser $z=y^{1-m}$ |
+
+@5 Chapitre 5 : méthodes numériques
+# Interpolation
+$$P(x)=\sum_{i=0}^ny_i\prod_{j\neq i}\frac{x-x_j}{x_i-x_j}\qquad f(x)-P(x)=\frac{f^{(n+1)}(\xi)}{(n+1)!}\prod_{i=0}^n(x-x_i)$$
+# Intégration, pas h = (b − a)/n
+| Méthode | Formule | Ordre | Exacte pour |
+| Rectangles à gauche | $h\sum_{i=0}^{n-1}f(x_i)$ | 1 | constantes |
+| Trapèzes | $\frac h2\left[f(a)+2\sum_{i=1}^{n-1}f(x_i)+f(b)\right]$ | 2 | degré 1 |
+| Simpson (milieux $m_i$) | $\frac h6\sum_{i=0}^{n-1}\left[f(x_i)+4f(m_i)+f(x_{i+1})\right]$ | 4 | degré 3 |
+# Systèmes linéaires
+$A=D+L+U$ : $J=-D^{-1}(L+U)$ et $GS=-(D+L)^{-1}U$. Convergence si et seulement si $\rho<1$. Matrice tridiagonale : $\rho(GS)=\rho(J)^2$.

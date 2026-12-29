@@ -1,0 +1,576 @@
+=== td1-1 | $\sqrt{1+x}$ : cinq dérivées, puis le DL jusqu'à l'ordre 4 | td | UFR SI | 1 | 20
+src: TD Série 1 (Dr H. Fall), exercice 1
+lab: taylor?f=sqrt(1+x)&a=0&n=4 | Voir les quatre polynômes
+en:
+On donne la fonction $f(x)=\sqrt{1+x}$.
+- a) Calculer $f^{(1)}(x)$, $f^{(2)}(x)$, $f^{(3)}(x)$, $f^{(4)}(x)$, $f^{(5)}(x)$.
+- b) Déterminer le développement limité au voisinage de 0 de $f$ à l'ordre 1, 2, 3 et 4.
+me:
+1. Écrire la racine comme une [[puissances|puissance]] : $f(x)=(1+x)^{1/2}$.
+2. Dériver mécaniquement : multiplier par l'exposant, puis retirer 1 à l'exposant.
+3. Calculer les dérivées en 0, puis diviser par les [[factorielle|factorielles]].
+q: a) Les cinq dérivées
+s: On écrit $f(x)=(1+x)^{1/2}$ et on dérive
+La dérivée intérieure de $1+x$ vaut 1 : aucun facteur ne s'ajoute.
+$$f^{(1)}(x)=\tfrac12(1+x)^{-1/2}\qquad f^{(2)}(x)=-\tfrac14(1+x)^{-3/2}\qquad f^{(3)}(x)=\tfrac38(1+x)^{-5/2}$$
+$$f^{(4)}(x)=-\tfrac{15}{16}(1+x)^{-7/2}\qquad f^{(5)}(x)=\tfrac{105}{32}(1+x)^{-9/2}$$
+s: Détail d'un passage
+De $f^{(2)}$ à $f^{(3)}$ : $-\frac14\times\left(-\frac32\right)=\frac38$, et l'exposant passe de $-\frac32$ à $-\frac52$.
+co: Les signes alternent à partir de $f^{(1)}$ : chaque nouvel exposant est négatif.
+q: b) Les développements limités
+s: Valeurs en 0
+$f(0)=1$, $f^{(1)}(0)=\frac12$, $f^{(2)}(0)=-\frac14$, $f^{(3)}(0)=\frac38$, $f^{(4)}(0)=-\frac{15}{16}$.
+s: On divise par $k!$
+$\frac{-1/4}{2}=-\frac18$ ; $\frac{3/8}{6}=\frac1{16}$ ; $\frac{-15/16}{24}=-\frac5{128}$.
+s: On écrit les quatre développements
+- Ordre 1 : $1+\frac x2+o(x)$
+- Ordre 2 : $1+\frac x2-\frac{x^2}8+o(x^2)$
+- Ordre 3 : $1+\frac x2-\frac{x^2}8+\frac{x^3}{16}+o(x^3)$
+- Ordre 4 : $1+\frac x2-\frac{x^2}8+\frac{x^3}{16}-\frac{5x^4}{128}+o(x^4)$
+cp: $f(x)=(1+x)^{1/2}$. D'après la formule de Taylor en 0, $\sqrt{1+x}=1+\frac x2-\frac{x^2}8+\frac{x^3}{16}-\frac{5x^4}{128}+o(x^4)$ ; les ordres 1, 2 et 3 s'obtiennent en tronquant.
+at: Oublier de diviser par $k!$ : on écrirait $-\frac14x^2$ au lieu de $-\frac18x^2$.
+ar:
+- $\sqrt{1+x}=(1+x)^{1/2}$ : c'est le cas $\alpha=\frac12$ de $(1+x)^\alpha$.
+- Tronquer un DL d'ordre 4 donne les DL d'ordre inférieur, sans nouveau calcul.
+ca: DL de $\sqrt{1+x}$ en 0 à l'ordre 3 ? || $1+\frac x2-\frac{x^2}8+\frac{x^3}{16}+o(x^3)$
+ca: DL de $(1+x)^\alpha$ à l'ordre 2 ? || $1+\alpha x+\frac{\alpha(\alpha-1)}2x^2+o(x^2)$
+df: Coefficient de $x^2$ dans le DL de $\sqrt{1+x}$ en 0 ? || $-\frac14$ || $-\frac18$ || $\frac18$ || $\frac12$ || 1 || $f''(0)=-\frac14$, et il faut diviser par $2!$ : $-\frac18$.
+
+=== td1-2 | Six développements limités à l'ordre 4 | td | UFR SI | 1 | 60
+src: TD Série 1 (Dr H. Fall), exercice 2
+lab: taylor?f=(exp(x)*sqrt(1+x)-1)/sin(x)&a=0&n=4 | Vérifier le d)
+en:
+Déterminer le développement limité au voisinage de 0, à l'ordre 4, de :
+- a) $f(x)=1+\sin x-e^x$ ; b) $g(x)=\ln(1+x)-x$ ; c) $h(x)=\sin x\cos x$ ;
+- d) $f(x)=\dfrac{e^x\sqrt{1+x}-1}{\sin x}$ ; e) $g(x)=\dfrac{\ln(1+x)-x}{x^2}$ ; f) $h(x)=\arctan(x)$.
+me:
+1. Somme, produit : développer chaque morceau à l'ordre 4.
+2. Quotient par une fonction en $x^q$ : développer à l'ordre $4+q$ ([[quotient-dl|règle du quotient]]).
+3. $\arctan$ : intégrer le DL de sa [[deriv-table|dérivée]].
+q: a) $f(x)=1+\sin x-e^x$
+s: DL usuels à l'ordre 4
+$\sin x=x-\frac{x^3}6+o(x^4)$ et $e^x=1+x+\frac{x^2}2+\frac{x^3}6+\frac{x^4}{24}+o(x^4)$.
+s: On soustrait degré par degré
+Degré 0 : $1-1=0$. Degré 1 : $1-1=0$. Degré 2 : $-\frac12$. Degré 3 : $-\frac16-\frac16=-\frac13$. Degré 4 : $-\frac1{24}$.
+$$f(x)=-\frac{x^2}2-\frac{x^3}3-\frac{x^4}{24}+o(x^4)$$
+at: Le signe moins devant $e^x$ s'applique à **tous** ses termes.
+q: b) $g(x)=\ln(1+x)-x$
+s: On retire $x$ au DL usuel
+$$g(x)=-\frac{x^2}2+\frac{x^3}3-\frac{x^4}4+o(x^4)$$
+q: c) $h(x)=\sin x\cos x$
+s: Le raccourci trigonométrique
+[[linearisation|$\sin x\cos x=\frac12\sin2x$]]. Avec $\sin u=u-\frac{u^3}6+o(u^4)$ et $u=2x$ :
+$$h(x)=\frac12\left(2x-\frac{8x^3}6\right)+o(x^4)=x-\frac23x^3+o(x^4)$$
+co: Par le produit : $-\frac12-\frac16=-\frac23$ pour $x^3$. Et $h$ est impaire : pas de $x^2$ ni de $x^4$.
+q: d) $f(x)=\dfrac{e^x\sqrt{1+x}-1}{\sin x}$
+s: Quel ordre ?
+Le numérateur commence par un terme en $x$ ($p=1$), $\sin x$ aussi ($q=1$). On développe tout à l'ordre $4+1=5$.
+s: Produit $e^x\sqrt{1+x}$ à l'ordre 5
+$e^x$ : coefficients $1,\,1,\,\frac12,\,\frac16,\,\frac1{24},\,\frac1{120}$. $\sqrt{1+x}$ : $1,\,\frac12,\,-\frac18,\,\frac1{16},\,-\frac5{128},\,\frac7{256}$.
+- Degré 1 : $\frac12+1=\frac32$
+- Degré 2 : $-\frac18+\frac12+\frac12=\frac78$
+- Degré 3 : $\frac1{16}-\frac18+\frac14+\frac16=\frac{17}{48}$
+- Degré 4 : $-\frac5{128}+\frac1{16}-\frac1{16}+\frac1{12}+\frac1{24}=\frac{11}{128}$
+- Degré 5 : $\frac7{256}-\frac5{128}+\frac1{32}-\frac1{48}+\frac1{48}+\frac1{120}=\frac{107}{3840}$
+s: On simplifie par $x$, puis on divise
+$$f(x)=\frac{\frac32+\frac78x+\frac{17}{48}x^2+\frac{11}{128}x^3+\frac{107}{3840}x^4+o(x^4)}{1-\frac{x^2}6+\frac{x^4}{120}+o(x^4)}$$
+Restes successifs de la division selon les puissances croissantes : $\frac32$, puis $\frac78x$, puis $\left(\frac{17}{48}+\frac14\right)x^2=\frac{29}{48}x^2$, puis $\left(\frac{11}{128}+\frac7{48}\right)x^3=\frac{89}{384}x^3$, puis $\frac{1337}{11520}x^4$.
+$$f(x)=\frac32+\frac78x+\frac{29}{48}x^2+\frac{89}{384}x^3+\frac{1337}{11520}x^4+o(x^4)$$
+at: S'arrêter à l'ordre 4 au numérateur ferait perdre le coefficient de $x^4$.
+co: En 0, $f\to\frac32$ ; à la calculatrice, $f(0{,}1)=1{,}5938$ et le DL donne $1{,}5938$.
+q: e) $g(x)=\dfrac{\ln(1+x)-x}{x^2}$
+s: On divise par $x^2$ : ordre $4+2=6$
+$\ln(1+x)-x=-\frac{x^2}2+\frac{x^3}3-\frac{x^4}4+\frac{x^5}5-\frac{x^6}6+o(x^6)$, donc
+$$g(x)=-\frac12+\frac x3-\frac{x^2}4+\frac{x^3}5-\frac{x^4}6+o(x^4)$$
+q: f) $h(x)=\arctan x$
+s: On passe par la dérivée
+$h'(x)=\frac1{1+x^2}=1-x^2+o(x^3)$. On intègre, avec $\arctan0=0$ :
+$$\arctan x=x-\frac{x^3}3+o(x^4)$$
+ar:
+- Une division par $x^q$ coûte $q$ ordres : pars de $n+q$.
+- $\sin x\cos x=\frac12\sin2x$ : pense à la trigonométrie avant de développer un produit.
+ca: À quel ordre développer pour avoir $\frac{\ln(1+x)-x}{x^2}$ à l'ordre 4 ? || À l'ordre 6 : on divise par $x^2$, donc on perd deux ordres.
+ca: DL de $\sin x\cos x$ à l'ordre 4 ? || $x-\frac23x^3+o(x^4)$, car $\sin x\cos x=\frac12\sin2x$.
+df: $1+\sin x-e^x$ est équivalent, en 0, à || $-\frac{x^2}2$ || $-\frac{x^3}3$ || $x$ || $\frac{x^2}2$ || 0 || Les termes constants et en $x$ s'annulent ; le premier terme non nul est $-\frac{x^2}2$.
+
+=== ex2122-3 | $\frac{e^{ax}-e^{bx}}x$ : DL à l'ordre 3 et limite | examen | UFR SI | 1 | 20
+src: Examen 2021-2022, exercice 3 ; identique à la Série 1, exercice 3
+lab: taylor?f=(exp(3*x)-exp(x))/x&a=0&n=3 | Le cas a = 3, b = 1
+en:
+On donne $g(x)=\dfrac{e^{ax}-e^{bx}}x$ avec $a,b\in\mathbb R^*$.
+- a) Écrire le développement limité à l'ordre 3 au voisinage de 0 de $g$.
+- b) Calculer $\lim_{x\to0}g(x)$.
+- c) Donner la valeur de cette limite lorsque $a=3b$.
+me:
+1. On divise par $x$ : développer les exponentielles à l'ordre $3+1=4$.
+2. Soustraire, simplifier par $x$, lire la limite sur le terme constant.
+q: a) DL à l'ordre 3
+s: Les deux exponentielles à l'ordre 4
+$e^{ax}=1+ax+\frac{a^2x^2}2+\frac{a^3x^3}6+\frac{a^4x^4}{24}+o(x^4)$, et de même avec $b$.
+s: Différence, puis division par $x$
+Les deux « 1 » s'annulent, et chaque terme contient au moins un $x$ :
+$$g(x)=(a-b)+\frac{a^2-b^2}2x+\frac{a^3-b^3}6x^2+\frac{a^4-b^4}{24}x^3+o(x^3)$$
+at: Développer à l'ordre 3 seulement donnerait $g$ à l'ordre 2 : le terme en $x^3$ manquerait.
+q: b) Limite en 0
+s: On lit le terme constant
+$g(x)\to a-b$.
+co: Autre lecture : $g(x)$ est le taux d'accroissement en 0 de $x\mapsto e^{ax}-e^{bx}$, dont la dérivée en 0 vaut $a-b$.
+q: c) Cas $a=3b$
+s: On remplace
+$a-b=3b-b=2b$.
+cp: $g(x)=(a-b)+\frac{a^2-b^2}2x+\frac{a^3-b^3}6x^2+\frac{a^4-b^4}{24}x^3+o(x^3)$, donc $\lim_{x\to0}g(x)=a-b$, soit $2b$ si $a=3b$.
+ar:
+- La limite d'une fonction qui a un DL est son terme constant.
+ca: $\lim_{x\to0}\frac{e^{ax}-e^{bx}}x$ ? || $a-b$
+df: Pour $a=3b$, $\lim_{x\to0}\frac{e^{ax}-e^{bx}}x$ vaut || $0$ || $2b$ || $3b$ || $+\infty$ || 1 || La limite est $a-b=3b-b=2b$.
+
+=== td1-4 | Quatre limites à lever par les DL | td | UFR SI | 1 | 25
+src: TD Série 1 (Dr H. Fall), exercice 4
+lab: taylor?f=(exp(x)-cos(x)-x)/(log(1+sin(x))-x)&a=0&n=1 | Regarder la courbe du d) près de 0
+en:
+Calculer, si elles existent, les limites suivantes :
+- a) $\displaystyle\lim_{x\to0}\frac{\sin(3x)}{\tan(2x)}$ ; b) $\displaystyle\lim_{x\to0}\frac{\sin(3x)}{x\tan(2x)}$ ;
+- c) $\displaystyle\lim_{x\to0}\frac{(1-e^x)\sin(x)}{x^2+x^3}$ ; d) $\displaystyle\lim_{x\to0}\frac{e^x-\cos(x)-x}{\ln(1+\sin(x))-x}$.
+me:
+1. Vérifier que c'est une [[fi|forme indéterminée]].
+2. Développer haut et bas jusqu'au **premier terme non nul**.
+3. Comparer les puissances : $p=q$ limite finie, $p>q$ limite 0, $p<q$ limite infinie.
+q: a) $\frac{\sin3x}{\tan2x}$
+s: Ordre 1
+$\sin3x=3x+o(x)$, $\tan2x=2x+o(x)$. Quotient : $\frac{3+o(1)}{2+o(1)}\to\frac32$.
+r: Limite a) | 3/2
+q: b) $\frac{\sin3x}{x\tan2x}$
+s: On compare les puissances
+$\sin3x\sim3x$ et $x\tan2x\sim2x^2$ : ici $p=1<q=2$. Le quotient équivaut à $\frac3{2x}$.
+s: Conclusion
+En $0^+$ la limite est $+\infty$, en $0^-$ elle est $-\infty$ : la limite en 0 **n'existe pas**.
+r: Limite b) | n'existe pas
+q: c) $\frac{(1-e^x)\sin x}{x^2+x^3}$
+s: Ordre 1 pour chaque facteur
+$1-e^x=-x+o(x)$ et $\sin x=x+o(x)$ : produit $-x^2+o(x^2)$. Dénominateur : $x^2(1+x)$. Limite $-1$.
+r: Limite c) | −1
+q: d) $\frac{e^x-\cos x-x}{\ln(1+\sin x)-x}$
+s: L'ordre 1 ne suffit pas
+Numérateur à l'ordre 1 : $1+x-1-x=0$. Tout s'annule, on monte à l'ordre 2.
+s: Numérateur à l'ordre 2
+$\left(1+x+\frac{x^2}2\right)-\left(1-\frac{x^2}2\right)-x=x^2+o(x^2)$.
+s: Dénominateur à l'ordre 2
+$\sin x=x+o(x^2)$, et $\ln(1+u)=u-\frac{u^2}2+o(u^2)$ avec $u=\sin x$ : $\ln(1+\sin x)-x=-\frac{x^2}2+o(x^2)$.
+s: Quotient
+$\frac{1}{-1/2}=-2$.
+r: Limite d) | −2
+cp: d) À l'ordre 2 : $e^x-\cos x-x=x^2+o(x^2)$ et $\ln(1+\sin x)-x=-\frac{x^2}2+o(x^2)$, donc la limite vaut $-2$.
+ar:
+- On pousse l'ordre jusqu'au premier terme non nul, en haut **et** en bas.
+- $\frac{x}{x^2}$ : penser à étudier $0^+$ et $0^-$ avant de dire « infini ».
+ca: $\lim_{x\to0}\frac{\sin3x}{\tan2x}$ ? || $\frac32$
+ca: Que conclure de $\frac{o(x)}{o(x)}$ ? || Rien : il faut développer à un ordre plus élevé.
+df: $\lim_{x\to0}\frac{(1-e^x)\sin x}{x^2+x^3}$ vaut || $1$ || $-1$ || $0$ || $-\infty$ || 1 || $(1-e^x)\sin x\sim-x^2$ et $x^2+x^3\sim x^2$.
+
+=== ex2223-3 | $e^{3x}\sin2x$ et $\frac{\sin x-x}{x^3}$ à l'ordre 4 | examen | UFR SI | 1 | 30
+src: Examen 2022-2023, exercice 3
+lab: taylor?f=(sin(x)-x)/x^3&a=0&n=4 | Voir le b)
+en:
+3.1) Écrire le développement limité à l'ordre 4 au voisinage de 0 de : a) $f(x)=e^{3x}\sin(2x)$ ; b) $g(x)=\dfrac{\sin(x)-x}{x^3}$.
+3.2) En déduire $\lim_{x\to0}g(x)$.
+me:
+1. a) Produit : chaque facteur à l'ordre 4, on jette ce qui dépasse.
+2. b) Division par $x^3$ : il faut $\sin x$ à l'ordre $4+3=7$.
+q: 3.1 a) $f(x)=e^{3x}\sin2x$
+s: Les deux facteurs
+$e^{3x}=1+3x+\frac{9x^2}2+\frac{27x^3}6+o(x^3)=1+3x+\frac92x^2+\frac92x^3+o(x^3)$.
+$\sin2x=2x-\frac{8x^3}6+o(x^4)=2x-\frac43x^3+o(x^4)$.
+Comme $\sin2x$ commence par $x$, l'ordre 3 suffit pour $e^{3x}$.
+s: Produit, degré par degré
+- Degré 1 : $2$
+- Degré 2 : $3\times2=6$
+- Degré 3 : $\frac92\times2-\frac43=9-\frac43=\frac{23}3$
+- Degré 4 : $\frac92\times2+3\times\left(-\frac43\right)=9-4=5$
+$$f(x)=2x+6x^2+\frac{23}3x^3+5x^4+o(x^4)$$
+at: Le terme croisé $3x\times\left(-\frac43x^3\right)$ est de degré 4 : il compte.
+q: 3.1 b) $g(x)=\frac{\sin x-x}{x^3}$
+s: Ordre 7 pour le sinus
+$\sin x-x=-\frac{x^3}6+\frac{x^5}{120}-\frac{x^7}{5040}+o(x^8)$.
+s: On divise par $x^3$
+$$g(x)=-\frac16+\frac{x^2}{120}-\frac{x^4}{5040}+o(x^4)$$
+co: $g$ est paire (quotient de deux fonctions impaires) : aucune puissance impaire.
+q: 3.2 Limite
+s: On lit le terme constant
+$\lim_{x\to0}g(x)=-\frac16$.
+cp: $\sin x$ à l'ordre 7 donne $g(x)=-\frac16+\frac{x^2}{120}-\frac{x^4}{5040}+o(x^4)$, d'où $\lim_{x\to0}g(x)=-\frac16$.
+ar:
+- « En déduire la limite » : c'est le terme constant du DL que tu viens d'écrire.
+ca: Ordre nécessaire de $\sin x$ pour $\frac{\sin x-x}{x^3}$ à l'ordre 4 ? || Ordre 7, car on divise par $x^3$.
+df: Coefficient de $x^4$ dans $e^{3x}\sin2x$ ? || $9$ || $\frac{23}3$ || $5$ || $-4$ || 2 || $\frac92\times2+3\times\left(-\frac43\right)=9-4=5$.
+
+=== ex2324-3 | La dilatation $\lambda=\sqrt{1+2\varepsilon}$ : montrer que $\lambda\approx1+\varepsilon$ | examen | UFR SI | 1 | 10
+src: Examen 2023-2024, exercice 3
+lab: taylor?f=sqrt(1+2*x)&a=0&n=1 | Comparer λ et 1 + ε
+en:
+On considère le tenseur des déformations $\bar{\bar\varepsilon}$. Montrer que pour $\varepsilon_{ii}$ très proche de 0, la dilatation selon une direction $e_i$, définie par $\lambda_i=\sqrt{1+2\varepsilon_{ii}}$, peut s'écrire $\lambda_i=1+\varepsilon_{ii}$.
+me:
+1. Reconnaître $(1+u)^{1/2}$ avec $u=2\varepsilon_{ii}\to0$.
+2. Écrire le DL d'ordre 1, puis dire quel terme on néglige.
+q: Montrer que $\lambda_i=1+\varepsilon_{ii}$
+s: On pose $u=2\varepsilon_{ii}$
+Quand $\varepsilon_{ii}\to0$, $u\to0$ : on peut utiliser le DL usuel $(1+u)^{1/2}=1+\frac u2+o(u)$.
+s: On remplace
+$$\lambda_i=1+\frac{2\varepsilon_{ii}}2+o(\varepsilon_{ii})=1+\varepsilon_{ii}+o(\varepsilon_{ii})$$
+s: Justifier qu'on néglige le reste
+Le terme suivant est $-\frac{u^2}8=-\frac{\varepsilon_{ii}^2}2$. Pour une déformation de $1\,\%$, il vaut $-5\times10^{-5}$, soit $0{,}5\,\%$ du terme $\varepsilon_{ii}$ : négligeable. Donc $\lambda_i\approx1+\varepsilon_{ii}$.
+cp: Pour $u=2\varepsilon_{ii}\to0$, $\sqrt{1+u}=1+\frac u2+o(u)$. Donc $\lambda_i=1+\varepsilon_{ii}+o(\varepsilon_{ii})$, et en négligeant le reste devant $\varepsilon_{ii}$, $\lambda_i\approx1+\varepsilon_{ii}$.
+co: C'est l'hypothèse des petites déformations de la MMC : $\lambda_i-1=\varepsilon_{ii}$ est l'allongement relatif.
+at: Ne pas élever $1+\varepsilon$ au carré « pour vérifier » sans rien dire : $(1+\varepsilon)^2=1+2\varepsilon+\varepsilon^2$ n'est égal à $1+2\varepsilon$ qu'au terme $\varepsilon^2$ près. C'est ce terme négligé qu'il faut nommer.
+ar:
+- « Très proche de 0 » dans un énoncé veut dire : fais un DL.
+ca: $\sqrt{1+2\varepsilon}$ pour $\varepsilon\to0$ ? || $1+\varepsilon+o(\varepsilon)$ ; terme négligé $-\frac{\varepsilon^2}2$.
+df: Dans $\sqrt{1+2\varepsilon}\approx1+\varepsilon$, le premier terme négligé est || $\varepsilon^2$ || $-\frac{\varepsilon^2}2$ || $-\frac{\varepsilon^2}8$ || $2\varepsilon$ || 1 || $-\frac{u^2}8$ avec $u=2\varepsilon$ donne $-\frac{4\varepsilon^2}8=-\frac{\varepsilon^2}2$.
+
+=== ctrl-dl | $e^{x^2}-\cos x$, puis $\sin x\cos x$ en $\frac\pi4$, $\frac\pi6$ et $\frac\pi3$ | devoir | UFR SI | 1 | 40
+src: « Contrôle L3 Analyse 2024-2025 », sujets 1 et 2, et la photo du même sujet (l'en-tête imprimé dit « Rattrapage 2023-2024 », 2 h), exercice 2 ; la limite est aussi l'exercice 3 du rattrapage d'1 h 15
+lab: taylor?f=sin(x)*cos(x)&a=pi/4&n=4 | Le DL en π/4
+en:
+1. Calculer le développement limité au voisinage de 0 à l'ordre 4 de $f(x)=e^{x^2}$ et $g(x)=\cos(x)$. En déduire $\displaystyle\lim_{x\to0}\frac{f(x)-g(x)}{x^2}$ (sujet 1) et $\displaystyle\lim_{x\to0}\frac{g(x)-f(x)}{x^2}$ (sujet 2).
+2. Calculer le développement limité de $h(x)=\sin(x)\cos(x)$ à l'ordre 4 au voisinage de $\frac\pi4$ (sujet 1), de $\frac\pi6$ (sujet 2), de $\frac\pi3$ (sujet sur la photo).
+me:
+1. Pour $e^{x^2}$ : remplacer $u$ par $x^2$ dans $e^u$, sans dériver quatre fois.
+2. Pour $h$ : [[linearisation|$\sin x\cos x=\frac12\sin2x$]], puis poser $x=a+u$ et utiliser la [[trig-formules|formule d'addition]].
+q: 1. Les deux DL à l'ordre 4
+s: $e^{x^2}$ par substitution
+$e^u=1+u+\frac{u^2}2+o(u^2)$ avec $u=x^2$ : $e^{x^2}=1+x^2+\frac{x^4}2+o(x^4)$.
+s: $\cos x$
+$\cos x=1-\frac{x^2}2+\frac{x^4}{24}+o(x^4)$.
+co: La méthode des dérivées successives marche aussi : $f(0)=1$, $f'(0)=0$, $f''(0)=2$, $f^{(3)}(0)=0$, $f^{(4)}(0)=12$, et $\frac{12}{24}=\frac12$. Elle est cinq fois plus longue et chaque dérivée est une occasion de se tromper.
+q: 1. La limite
+s: Différence
+$f(x)-g(x)=x^2+\frac{x^2}2+\left(\frac12-\frac1{24}\right)x^4+o(x^4)=\frac32x^2+\frac{11}{24}x^4+o(x^4)$.
+s: On divise par $x^2$
+$\frac{f(x)-g(x)}{x^2}=\frac32+\frac{11}{24}x^2+o(x^2)\to\frac32$. Au sujet 2, le signe change : $-\frac32$.
+r: Sujet 1 | 3/2
+r: Sujet 2 | −3/2
+q: 2. DL de $h$ en $\frac\pi4$
+s: On pose $x=\frac\pi4+u$
+$h(x)=\frac12\sin(2x)=\frac12\sin\left(\frac\pi2+2u\right)=\frac12\cos(2u)$.
+s: DL de $\cos(2u)$ à l'ordre 4
+$\cos2u=1-\frac{4u^2}2+\frac{16u^4}{24}+o(u^4)=1-2u^2+\frac23u^4+o(u^4)$.
+s: On revient à $x$
+$$h(x)=\frac12-\left(x-\frac\pi4\right)^2+\frac13\left(x-\frac\pi4\right)^4+o\left(\left(x-\tfrac\pi4\right)^4\right)$$
+co: Pas de terme d'ordre 1 : $h$ a un maximum en $\frac\pi4$, de valeur $\frac12$.
+q: 2. DL de $h$ en $\frac\pi6$
+s: On pose $x=\frac\pi6+u$ et on développe le sinus
+$h=\frac12\sin\left(\frac\pi3+2u\right)=\frac12\left[\frac{\sqrt3}2\cos2u+\frac12\sin2u\right]$.
+s: DL de $\cos2u$ et de $\sin2u$
+$\cos2u=1-2u^2+\frac23u^4+o(u^4)$ et $\sin2u=2u-\frac43u^3+o(u^4)$.
+s: On assemble, avec $u=x-\frac\pi6$
+$$h(x)=\frac{\sqrt3}4+\frac12u-\frac{\sqrt3}2u^2-\frac13u^3+\frac{\sqrt3}6u^4+o(u^4)$$
+q: 2. DL de $h$ en $\frac\pi3$
+s: Même méthode avec $x=\frac\pi3+u$
+$h=\frac12\sin\left(\frac{2\pi}3+2u\right)=\frac12\left[\frac{\sqrt3}2\cos2u-\frac12\sin2u\right]$, donc avec $u=x-\frac\pi3$ :
+$$h(x)=\frac{\sqrt3}4-\frac12u-\frac{\sqrt3}2u^2+\frac13u^3+\frac{\sqrt3}6u^4+o(u^4)$$
+co: $\frac\pi6$ et $\frac\pi3$ sont symétriques par rapport à $\frac\pi4$ : les termes pairs sont égaux, les impairs opposés.
+cp: Je pose $x=\frac\pi4+u$, avec $u\to0$. $\sin x\cos x=\frac12\sin2x=\frac12\cos2u=\frac12-u^2+\frac13u^4+o(u^4)$, avec $u=x-\frac\pi4$.
+at: Au voisinage de $\frac\pi4$, on développe en puissances de $\left(x-\frac\pi4\right)$, pas de $x$.
+ar:
+- $e^{x^2}$ : substitution $u=x^2$, jamais quatre dérivées.
+- Point différent de 0 : $x=a+u$, puis formules d'addition.
+ca: DL de $e^{x^2}$ en 0 à l'ordre 4 ? || $1+x^2+\frac{x^4}2+o(x^4)$
+ca: DL de $\sin x\cos x$ en $\frac\pi4$ à l'ordre 2 ? || $\frac12-\left(x-\frac\pi4\right)^2+o(\cdot)$
+df: $\lim_{x\to0}\frac{e^{x^2}-\cos x}{x^2}$ vaut || $\frac12$ || $1$ || $\frac32$ || $2$ || 2 || $e^{x^2}-\cos x=x^2+\frac{x^2}2+o(x^2)=\frac32x^2+o(x^2)$.
+
+=== ex2425-3 | $\sqrt x$ et $e^{\sqrt x}$ au voisinage de 1, à l'ordre 3 | examen | UFR SI | 1 | 30
+src: Examen 2024-2025, exercice 3
+lab: taylor?f=exp(sqrt(x))&a=1&n=3 | Voir le b)
+en:
+Donner un développement limité en 1 à l'ordre 3 des fonctions suivantes : a) $f(x)=\sqrt x$ ; b) $g(x)=e^{\sqrt x}$.
+me:
+1. Poser $x=1+u$ : on revient à 0.
+2. b) Composer : $e^{\sqrt x}=e\cdot e^{\sqrt{1+u}-1}$, car il faut une quantité qui **tend vers 0** dans l'exponentielle.
+q: a) $\sqrt x$ en 1
+s: $x=1+u$
+$\sqrt x=(1+u)^{1/2}=1+\frac u2-\frac{u^2}8+\frac{u^3}{16}+o(u^3)$.
+s: Retour à $x$
+$$\sqrt x=1+\frac{x-1}2-\frac{(x-1)^2}8+\frac{(x-1)^3}{16}+o\left((x-1)^3\right)$$
+q: b) $e^{\sqrt x}$ en 1
+s: On isole le facteur $e$
+$e^{\sqrt{1+u}}=e^{1+w}=e\cdot e^w$ avec $w=\frac u2-\frac{u^2}8+\frac{u^3}{16}+o(u^3)\to0$.
+s: Puissances de $w$ à l'ordre 3
+$w^2=\frac{u^2}4-\frac{u^3}8+o(u^3)$ et $w^3=\frac{u^3}8+o(u^3)$.
+s: $e^w=1+w+\frac{w^2}2+\frac{w^3}6+o(u^3)$
+- Degré 1 : $\frac12$
+- Degré 2 : $-\frac18+\frac18=0$
+- Degré 3 : $\frac1{16}-\frac1{16}+\frac1{48}=\frac1{48}$
+s: Conclusion
+$$e^{\sqrt x}=e+\frac e2(x-1)+\frac e{48}(x-1)^3+o\left((x-1)^3\right)$$
+co: Par Taylor : $g'(x)=\frac{e^{\sqrt x}}{2\sqrt x}$, donc $g'(1)=\frac e2$ ; et $g''(x)=\frac{e^{\sqrt x}(\sqrt x-1)}{4x\sqrt x}$, donc $g''(1)=0$. Le terme d'ordre 2 est bien nul.
+at: Écrire $e^{\sqrt{1+u}}=1+\sqrt{1+u}+\dots$ est faux : $\sqrt{1+u}$ tend vers 1, pas vers 0.
+cp: $x=1+u$, $\sqrt x=1+w$ avec $w=\frac u2-\frac{u^2}8+\frac{u^3}{16}+o(u^3)$. $e^{\sqrt x}=e\,e^w=e\left(1+\frac u2+\frac{u^3}{48}\right)+o(u^3)$, avec $u=x-1$.
+ar:
+- On ne compose que si la fonction intérieure tend vers 0 : sinon on factorise d'abord.
+ca: Comment préparer $e^{\sqrt{1+u}}$ pour un DL ? || $e\cdot e^{\sqrt{1+u}-1}$, car $\sqrt{1+u}-1\to0$.
+df: Le DL de $e^{\sqrt x}$ en 1 a pour terme d'ordre 2 || $\frac e8(x-1)^2$ || $0$ || $-\frac e8(x-1)^2$ || $\frac e4(x-1)^2$ || 1 || $-\frac18+\frac12\cdot\frac14=0$ : la dérivée seconde s'annule en 1.
+
+=== ex1516-4 | $(\ln(1+x))^2$ et $\frac{2x}{1-x^2}$ | examen | UFR SI | 1 | 15
+src: Examen 2015-2016, exercice 4 (photo « ANALYSE (1) »)
+en:
+Donner le développement limité en 0 des fonctions suivantes : 4.1) $(\ln(1+x))^2$ à l'ordre 4 ; 4.2) $\dfrac{2x}{1-x^2}$ à l'ordre 3.
+me:
+1. 4.1 : $\ln(1+x)$ commence par $x$ ; pour son carré à l'ordre 4, l'ordre 3 suffit.
+2. 4.2 : reconnaître $\frac1{1-u}$ avec $u=x^2$.
+q: 4.1 $(\ln(1+x))^2$ à l'ordre 4
+s: On élève au carré
+$\left(x-\frac{x^2}2+\frac{x^3}3\right)^2$ : carrés et doubles produits.
+- Degré 2 : $1$
+- Degré 3 : $2\times\left(-\frac12\right)=-1$
+- Degré 4 : $\frac14+2\times\frac13=\frac{11}{12}$
+$$(\ln(1+x))^2=x^2-x^3+\frac{11}{12}x^4+o(x^4)$$
+q: 4.2 $\frac{2x}{1-x^2}$ à l'ordre 3
+s: Série géométrique
+$\frac1{1-x^2}=1+x^2+o(x^3)$, donc $\frac{2x}{1-x^2}=2x+2x^3+o(x^3)$.
+co: $\frac{2x}{1-x^2}=\frac1{1-x}-\frac1{1+x}$ : les termes pairs s'annulent, les impairs doublent.
+at: Dans un carré, ne pas oublier les doubles produits : $2\times x\times\frac{x^3}3$ est de degré 4.
+ar:
+- Si $f$ commence par $x$, connaître $f$ à l'ordre $n-1$ suffit pour $f^2$ à l'ordre $n$.
+ca: DL de $(\ln(1+x))^2$ à l'ordre 3 ? || $x^2-x^3+o(x^3)$
+df: Coefficient de $x^4$ dans $(\ln(1+x))^2$ ? || $\frac14$ || $\frac23$ || $\frac{11}{12}$ || $1$ || 2 || $\left(-\frac12\right)^2+2\times1\times\frac13=\frac14+\frac23=\frac{11}{12}$.
+
+=== dev13-1 | Deux produits de DL (devoir 2013) | devoir | UFR SI | 1 | 30
+src: Devoir d'Analyse du 5 décembre 2013 (M. Tall), exercice 1, 5 points
+en:
+Calculer le développement limité en 0 de : 1.a) $f(x)=(1+2\cos(2x))(x-\ln(1+x))$ à l'ordre 5 ; 1.b) $f(x)=(1+\arctan(x))(e^x+2\sin(x))$ à l'ordre 3.
+me:
+1. Développer chaque parenthèse, simplifier, **puis** multiplier.
+2. 1.a : $x-\ln(1+x)$ commence par $x^2$ ; l'autre facteur n'est donc utile que jusqu'à l'ordre 3.
+q: 1.a) à l'ordre 5
+s: Premier facteur
+$\cos2x=1-2x^2+o(x^3)$, donc $1+2\cos2x=3-4x^2+o(x^3)$.
+s: Second facteur
+$x-\ln(1+x)=\frac{x^2}2-\frac{x^3}3+\frac{x^4}4-\frac{x^5}5+o(x^5)$.
+s: Produit
+- Degré 2 : $\frac32$ ; degré 3 : $-1$
+- Degré 4 : $\frac34-4\times\frac12=-\frac54$
+- Degré 5 : $-\frac35+\frac43=\frac{11}{15}$
+$$f(x)=\frac32x^2-x^3-\frac54x^4+\frac{11}{15}x^5+o(x^5)$$
+q: 1.b) à l'ordre 3
+s: Les deux facteurs
+$1+\arctan x=1+x-\frac{x^3}3+o(x^3)$.
+$e^x+2\sin x=1+3x+\frac{x^2}2+\left(\frac16-\frac13\right)x^3=1+3x+\frac{x^2}2-\frac{x^3}6+o(x^3)$.
+s: Produit
+- Degré 1 : $3+1=4$
+- Degré 2 : $\frac12+3=\frac72$
+- Degré 3 : $-\frac16+\frac12-\frac13=0$
+$$f(x)=1+4x+\frac72x^2+o(x^3)$$
+co: Le terme en $x^3$ est nul : on l'écrit quand même en gardant $o(x^3)$, pour montrer que l'ordre 3 est atteint.
+ar:
+- Un facteur qui commence par $x^k$ fait gagner $k$ ordres sur l'autre.
+ca: DL de $1+2\cos2x$ à l'ordre 2 ? || $3-4x^2+o(x^2)$
+df: Le DL de $(1+\arctan x)(e^x+2\sin x)$ commence par || $1+3x$ || $1+4x$ || $3+x$ || $1+x$ || 1 || $(1+x)(1+3x)=1+4x+\dots$
+
+=== dev13-2 | Limites avec arcsin, racine et logarithme | devoir | UFR SI | 1 | 30
+src: Devoir 2013, exercice 2, et ancien TD d'analyse (photo « ANALYSE (4) »), exercice 1
+lab: taylor?f=(sqrt(x)-sqrt(e))/(ln(x)-1)&a=3&n=2 | Regarder b) près de e
+en:
+Calculer : a) $\displaystyle\lim_{x\to0}\frac{x-\arcsin x}{\sin^3x}$ ; b) $\displaystyle\lim_{x\to e}\frac{\sqrt x-\sqrt e}{\ln x-1}$ ; d) $\displaystyle\lim_{x\to1}\frac{(2x-x^3)^{1/3}-\sqrt x}{1-x^{3/4}}$.
+me:
+1. a) $\arcsin x=x+\frac{x^3}6+o(x^3)$.
+2. b) et d) : poser $x=e+u$ ou $x=1+u$, factoriser pour faire apparaître $(1+\dots)^\alpha$.
+q: a) en 0
+s: Ordre 3 en haut et en bas
+$x-\arcsin x=-\frac{x^3}6+o(x^3)$ et $\sin^3x=x^3+o(x^3)$ : limite $-\frac16$.
+r: Limite a) | −1/6
+q: b) en $e$
+s: $x=e+u=e\left(1+\frac ue\right)$
+$\sqrt x=\sqrt e\left(1+\frac u{2e}+o(u)\right)$, donc $\sqrt x-\sqrt e=\frac{\sqrt e}{2e}u+o(u)=\frac u{2\sqrt e}+o(u)$.
+$\ln x-1=\ln\left(1+\frac ue\right)=\frac ue+o(u)$.
+s: Quotient
+$\frac{1/(2\sqrt e)}{1/e}=\frac e{2\sqrt e}=\frac{\sqrt e}2\approx0{,}824$.
+r: Limite b) | √e/2
+co: C'est un quotient de deux taux d'accroissement : $\frac{(\sqrt x)'}{(\ln x)'}$ en $e$ vaut $\frac{1/(2\sqrt e)}{1/e}$.
+q: d) en 1
+s: $x=1+u$
+$2x-x^3=2+2u-(1+3u+3u^2+u^3)=1-u+o(u)$, donc $(2x-x^3)^{1/3}=1-\frac u3+o(u)$. Et $\sqrt x=1+\frac u2+o(u)$.
+Numérateur : $-\frac u3-\frac u2=-\frac56u+o(u)$.
+s: Dénominateur et conclusion
+$1-(1+u)^{3/4}=-\frac34u+o(u)$. Limite $\frac{5/6}{3/4}=\frac{10}9$.
+r: Limite d) | 10/9
+ar:
+- En $a\neq0$ : $x=a+u$, puis factoriser $a$ pour retrouver $1+\text{petit}$.
+ca: DL de $\arcsin x$ à l'ordre 3 ? || $x+\frac{x^3}6+o(x^3)$
+df: $\lim_{x\to0}\frac{x-\arcsin x}{\sin^3x}$ vaut || $\frac16$ || $-\frac16$ || $0$ || $-\frac13$ || 1 || $\arcsin x=x+\frac{x^3}6$, donc $x-\arcsin x\sim-\frac{x^3}6$.
+
+=== tda-1 | $(1+x)^{1/\sin x}$ et $\ln\frac{\sin x}x$ | td | UFR SI | 1 | 35
+src: Ancien TD d'analyse (photo « ANALYSE (3) »), exercice 1
+lab: taylor?f=(1+x)^(1/sin(x))&a=0&n=3 | Voir le a)
+en:
+Calculer le développement limité en 0 de : a) $f(x)=(1+x)^{1/\sin x}$ à l'ordre 3 ; b) $f(x)=\ln\left(\dfrac{\sin x}x\right)$ à l'ordre 4.
+me:
+1. a) [[ln-exp|$u^v=e^{v\ln u}$]] : $f=e^{\frac{\ln(1+x)}{\sin x}}$, et le quotient a été calculé dans le cours.
+2. b) $\frac{\sin x}x=1+w$ avec $w\to0$, puis $\ln(1+w)$.
+q: a) à l'ordre 3
+s: L'exposant
+$\frac{\ln(1+x)}{\sin x}=1-\frac x2+\frac{x^2}2-\frac{x^3}3+o(x^3)$ (exemple 2 du cours, partie 5).
+s: On isole $e$
+$f=e\cdot e^w$ avec $w=-\frac x2+\frac{x^2}2-\frac{x^3}3+o(x^3)$.
+$w^2=\frac{x^2}4-\frac{x^3}2+o(x^3)$ ; $w^3=-\frac{x^3}8+o(x^3)$.
+s: $e^w$, degré par degré
+- Degré 1 : $-\frac12$
+- Degré 2 : $\frac12+\frac18=\frac58$
+- Degré 3 : $-\frac13-\frac14-\frac1{48}=-\frac{29}{48}$
+$$f(x)=e\left(1-\frac x2+\frac58x^2-\frac{29}{48}x^3\right)+o(x^3)$$
+q: b) à l'ordre 4
+s: On divise par $x$ : sinus à l'ordre 5
+$\frac{\sin x}x=1-\frac{x^2}6+\frac{x^4}{120}+o(x^4)=1+w$.
+s: $\ln(1+w)=w-\frac{w^2}2+o(w^2)$
+$w^2=\frac{x^4}{36}+o(x^4)$, donc $\ln\frac{\sin x}x=-\frac{x^2}6+\left(\frac1{120}-\frac1{72}\right)x^4+o(x^4)$.
+$$\ln\frac{\sin x}x=-\frac{x^2}6-\frac{x^4}{180}+o(x^4)$$
+ar:
+- Exposant variable : passer à l'exponentielle **avant** tout développement.
+ca: Première étape devant $(1+x)^{1/\sin x}$ ? || $e^{\frac{\ln(1+x)}{\sin x}}$
+df: $\lim_{x\to0}(1+x)^{1/\sin x}$ vaut || $1$ || $e$ || $0$ || $+\infty$ || 1 || L'exposant $\frac{\ln(1+x)}{\sin x}$ tend vers 1, donc la limite est $e^1$.
+
+=== tda-2 | Quatre limites, en $e$ et en 0 | td | UFR SI | 1 | 40
+src: Ancien TD d'analyse (photo « ANALYSE (3) »), exercice 2
+en:
+Calculer les limites en utilisant les développements limités :
+- a) $\dfrac{x^e-e^x}{1-\cos(x-e)}$ en $e$ ; b) $\dfrac{e^{\sqrt{4+x}}+e^{\sqrt{4-x}}-2e^2}{\tan^2x}$ en 0 ;
+- c) $\left(\dfrac{1-x}{1+x}\right)^{1/x}$ en 0 ; d) $\dfrac{8^x-4^x}{3^x-2^x}$ en 0.
+me:
+1. Dénominateur d'ordre 2 dans a) et b) : numérateur à l'ordre 2.
+2. c) et d) : écrire les puissances avec $\exp$ et $\ln$.
+q: a) en $e$
+s: On pose $x=e+u$ et on factorise $e^e$
+$x^e=e^e\left(1+\frac ue\right)^e=e^e\left(1+u+\frac{e(e-1)}2\cdot\frac{u^2}{e^2}+o(u^2)\right)=e^e\left(1+u+\frac{e-1}{2e}u^2\right)+o(u^2)$.
+$e^x=e^e\,e^u=e^e\left(1+u+\frac{u^2}2\right)+o(u^2)$.
+s: Différence
+$x^e-e^x=e^e\left(\frac{e-1}{2e}-\frac12\right)u^2+o(u^2)=-\frac{e^e}{2e}u^2+o(u^2)$.
+s: Quotient
+$1-\cos u=\frac{u^2}2+o(u^2)$ : limite $-\frac{e^e}e=-e^{e-1}\approx-5{,}575$.
+r: Limite a) | −e^(e−1)
+q: b) en 0
+s: $\sqrt{4+x}$ à l'ordre 2
+$\sqrt{4+x}=2\sqrt{1+\frac x4}=2+\frac x4-\frac{x^2}{64}+o(x^2)$.
+s: Exponentielles
+$e^{\sqrt{4+x}}=e^2\left[1+\left(\frac x4-\frac{x^2}{64}\right)+\frac12\cdot\frac{x^2}{16}\right]=e^2\left[1+\frac x4+\frac{x^2}{64}\right]+o(x^2)$. Pour $\sqrt{4-x}$, on change $x$ en $-x$.
+s: Somme et quotient
+Les termes en $x$ s'annulent : numérateur $\frac{e^2}{32}x^2+o(x^2)$ ; $\tan^2x=x^2+o(x^2)$. Limite $\frac{e^2}{32}\approx0{,}231$.
+r: Limite b) | e²/32
+q: c) en 0
+s: On passe à l'exponentielle
+$\frac1x\left[\ln(1-x)-\ln(1+x)\right]=\frac1x\left[-2x+o(x)\right]\to-2$. Limite $e^{-2}\approx0{,}135$.
+r: Limite c) | e⁻²
+q: d) en 0
+s: $a^x=e^{x\ln a}=1+x\ln a+o(x)$
+Numérateur : $x(\ln8-\ln4)=x\ln2$. Dénominateur : $x(\ln3-\ln2)=x\ln\frac32$. Limite $\frac{\ln2}{\ln3-\ln2}\approx1{,}710$.
+r: Limite d) | ln 2 / ln(3/2)
+ar:
+- $a^x=e^{x\ln a}$ : la porte d'entrée de toutes les puissances à exposant variable.
+ca: DL de $a^x$ en 0 à l'ordre 1 ? || $1+x\ln a+o(x)$
+df: $\lim_{x\to0}\left(\frac{1-x}{1+x}\right)^{1/x}$ vaut || $1$ || $e^{-1}$ || $e^{-2}$ || $0$ || 2 || L'exposant est équivalent à $\frac{-2x}x=-2$.
+
+=== devm-1 | $\operatorname{Arctg}\sqrt{\frac{x+1}{x+2}}$ : en 1, puis à l'infini | devoir | UFR SI | 1 | 45
+src: Devoir d'Analyse manuscrit (photo « ANALYSE (7) »), exercice 1
+lab: taylor?f=atan(sqrt((x+1)/(x+2)))&a=1&n=3 | Voir la question 2
+en:
+1. Trouver $\displaystyle\lim_{x\to+\infty}\sqrt{\frac{x+1}{x+2}}$.
+2. Donner la formule de Taylor-Young à l'ordre 3 au voisinage de 1 de $\operatorname{Arctg}\sqrt{\frac{x+1}{x+2}}$.
+3. Donner le développement limité à l'ordre 3 au voisinage de l'infini de $\sqrt{\frac{x+1}{x+2}}$.
+4. En déduire le DL à l'ordre 3 au voisinage de l'infini de $\operatorname{Arctg}\sqrt{\frac{x+1}{x+2}}$.
+me:
+1. À l'infini : poser $u=\frac1x\to0^+$.
+2. Question 2 : passer par la dérivée, qui est algébrique, plutôt que de composer.
+q: 1. Limite
+s: On factorise $x$
+$\frac{x+1}{x+2}=\frac{1+1/x}{1+2/x}\to1$, donc la limite vaut 1.
+q: 2. Taylor-Young en 1 à l'ordre 3
+s: La dérivée de $F(x)=\operatorname{Arctg}\sqrt{\frac{x+1}{x+2}}$
+On pose $w=\sqrt{\frac{x+1}{x+2}}$. $w^2=1-\frac1{x+2}$, donc $2ww'=\frac1{(x+2)^2}$ et $w'=\frac1{2w(x+2)^2}$.
+$1+w^2=\frac{2x+3}{x+2}$, donc $F'=\frac{w'}{1+w^2}=\frac1{2w(x+2)(2x+3)}$.
+s: Une forme plus simple
+$w(x+2)=\sqrt{(x+1)(x+2)}$ : $F'(x)=\dfrac1{2(2x+3)\sqrt{(x+1)(x+2)}}$.
+s: Valeurs en 1
+$F(1)=\operatorname{Arctg}\sqrt{\frac23}$. $F'(1)=\frac1{2\times5\times\sqrt6}=\frac{\sqrt6}{60}$.
+Avec $\frac{F''}{F'}=-\frac2{2x+3}-\frac12\left(\frac1{x+1}+\frac1{x+2}\right)$, en 1 : $-\frac25-\frac5{12}=-\frac{49}{60}$, donc $F''(1)=-\frac{49\sqrt6}{3600}$.
+En dérivant encore : $\frac{F'''}{F'}=\left(\frac{F''}{F'}\right)^2+\frac4{(2x+3)^2}+\frac12\left(\frac1{(x+1)^2}+\frac1{(x+2)^2}\right)$, en 1 : $\frac{2401}{3600}+\frac4{25}+\frac{13}{72}=\frac{403}{400}$, donc $F'''(1)=\frac{403\sqrt6}{24000}$.
+s: Formule de Taylor-Young
+$$F(x)=\operatorname{Arctg}\sqrt{\tfrac23}+\frac{\sqrt6}{60}(x-1)-\frac{49\sqrt6}{7200}(x-1)^2+\frac{403\sqrt6}{144000}(x-1)^3+o\left((x-1)^3\right)$$
+q: 3. DL de $\sqrt{\frac{x+1}{x+2}}$ à l'infini
+s: On pose $u=\frac1x$
+$\sqrt{\frac{1+u}{1+2u}}=(1+u)^{1/2}(1+2u)^{-1/2}$.
+$(1+u)^{1/2}=1+\frac u2-\frac{u^2}8+\frac{u^3}{16}+o(u^3)$ ; $(1+2u)^{-1/2}=1-u+\frac32u^2-\frac52u^3+o(u^3)$.
+s: Produit
+- Degré 1 : $\frac12-1=-\frac12$
+- Degré 2 : $\frac32-\frac12-\frac18=\frac78$
+- Degré 3 : $-\frac52+\frac34+\frac18+\frac1{16}=-\frac{25}{16}$
+$$\sqrt{\frac{x+1}{x+2}}=1-\frac1{2x}+\frac7{8x^2}-\frac{25}{16x^3}+o\left(\frac1{x^3}\right)$$
+q: 4. DL de l'arctangente à l'infini
+s: DL de $\operatorname{Arctg}(1+k)$ en $k=0$
+Sa dérivée est $\frac1{1+(1+k)^2}=\frac1{2+2k+k^2}=\frac12-\frac k2+\frac{k^2}4+o(k^2)$. On intègre : $\operatorname{Arctg}(1+k)=\frac\pi4+\frac k2-\frac{k^2}4+\frac{k^3}{12}+o(k^3)$.
+s: On remplace $k=-\frac u2+\frac78u^2-\frac{25}{16}u^3$
+$k^2=\frac{u^2}4-\frac78u^3+o(u^3)$ et $k^3=-\frac{u^3}8+o(u^3)$.
+- Degré 1 : $-\frac14$ ; degré 2 : $\frac7{16}-\frac1{16}=\frac38$
+- Degré 3 : $-\frac{25}{32}+\frac7{32}-\frac1{96}=-\frac{55}{96}$
+$$\operatorname{Arctg}\sqrt{\frac{x+1}{x+2}}=\frac\pi4-\frac1{4x}+\frac3{8x^2}-\frac{55}{96x^3}+o\left(\frac1{x^3}\right)$$
+at: La fonction intérieure tend vers 1, pas vers 0 : il faut le DL d'Arctg **en 1**.
+ar:
+- À l'infini, $u=\frac1x$ ramène tout en 0.
+- Une dérivée simple vaut mieux qu'une composition pénible.
+ca: Changement de variable pour un DL à l'infini ? || $u=\frac1x$, avec $u\to0^+$ si $x\to+\infty$.
+df: $\sqrt{\frac{x+1}{x+2}}$ au voisinage de $+\infty$ s'écrit || $1+\frac1{2x}+o\left(\frac1x\right)$ || $1-\frac1{2x}+o\left(\frac1x\right)$ || $1-\frac1x+o\left(\frac1x\right)$ || $\frac1{2x}+o\left(\frac1x\right)$ || 1 || $(1+u)^{1/2}(1+2u)^{-1/2}=1+\frac u2-u+o(u)$.
+
+=== laine-dl | Entraînement : six DL du recueil de P. Lainé | td | Littérature | 1 | 45
+src: Recueil « Développements limités, équivalents et calculs de limites » (Pascal Lainé, 38 pages, dans ton dossier TD), exercices 1, 10, 12 et 19. Le recueil contient ses propres corrections ; les calculs ci-dessous sont refaits.
+en:
+Développements limités au voisinage du point indiqué :
+- 1) $\frac{e^x}{(1+x)^3}$ en 0, ordre 2 ; 2) $\frac{\sin x}{1+\ln(1+x)}$ en 0, ordre 3 ; 3) $\sin(x^2)$ en 0, ordre 6 ;
+- 4) $\frac{\operatorname{ch}(x)\ln(1+x)}{\cos x}$ en 0, ordre 3 ; 5) $\cos x$ en $\frac\pi3$, ordre 4 ; 6) $\frac x{\sin x}$ en 0, ordre 4.
+q: 1) $\frac{e^x}{(1+x)^3}$, ordre 2
+s: Produit $e^x\,(1+x)^{-3}$
+$(1+x)^{-3}=1-3x+6x^2+o(x^2)$. Degré 1 : $1-3=-2$. Degré 2 : $\frac12-3+6=\frac72$. Résultat $1-2x+\frac72x^2+o(x^2)$.
+q: 2) $\frac{\sin x}{1+\ln(1+x)}$, ordre 3
+s: $\frac1{1+w}$ avec $w=x-\frac{x^2}2$
+$\frac1{1+w}=1-w+w^2=1-x+\frac{x^2}2+x^2+o(x^2)=1-x+\frac32x^2+o(x^2)$ ; l'ordre 2 suffit car $\sin x$ commence par $x$.
+Produit : $x-x^2+\left(\frac32-\frac16\right)x^3=x-x^2+\frac43x^3+o(x^3)$.
+q: 3) $\sin(x^2)$, ordre 6
+s: Substitution
+$x^2-\frac{x^6}6+o(x^6)$.
+q: 4) $\frac{\operatorname{ch}x\,\ln(1+x)}{\cos x}$, ordre 3
+s: $\frac{\operatorname{ch}x}{\cos x}$ d'abord
+$\left(1+\frac{x^2}2\right)\left(1+\frac{x^2}2\right)=1+x^2+o(x^2)$. Fois $x-\frac{x^2}2+\frac{x^3}3$ : $x-\frac{x^2}2+\frac43x^3+o(x^3)$.
+q: 5) $\cos x$ en $\frac\pi3$, ordre 4
+s: Formule d'addition avec $u=x-\frac\pi3$
+$\cos\left(\frac\pi3+u\right)=\frac12\cos u-\frac{\sqrt3}2\sin u=\frac12-\frac{\sqrt3}2u-\frac{u^2}4+\frac{\sqrt3}{12}u^3+\frac{u^4}{48}+o(u^4)$.
+q: 6) $\frac x{\sin x}$, ordre 4
+s: $\frac1{1-w}$ avec $w=\frac{x^2}6-\frac{x^4}{120}$
+$1+w+w^2=1+\frac{x^2}6+\left(\frac1{36}-\frac1{120}\right)x^4=1+\frac{x^2}6+\frac{7x^4}{360}+o(x^4)$.
+ar:
+- Substitution, produit, inverse $\frac1{1\pm w}$ : ces trois gestes font tous les DL.
+ca: DL de $\frac x{\sin x}$ à l'ordre 2 ? || $1+\frac{x^2}6+o(x^2)$
+df: $\sin(x^2)$ à l'ordre 6 ? || $x^2-\frac{x^4}6$ || $x^2-\frac{x^6}6$ || $x^2-\frac{x^3}6$ || $x-\frac{x^6}6$ || 1 || On remplace $u$ par $x^2$ dans $u-\frac{u^3}6$.
+
+=== laine-lim | Entraînement : six limites du recueil de P. Lainé | td | Littérature | 1 | 40
+src: Recueil de Pascal Lainé, exercices 17, 28, 34, 36 et 37
+en:
+Calculer les limites :
+- 1) $\frac{\ln x}{x^2-1}$ en 1 ; 2) $\sqrt{x^2+3x+2}-x$ en $+\infty$ ; 3) $\frac{e^x-1-x}{\sin^2x}$ en 0 ;
+- 4) $\frac{\ln x-\ln2}{x^3-x^2-x-2}$ en 2 ; 5) $\frac{e^{\cos x}-e^{\operatorname{ch}x}}{\cos x-\operatorname{ch}x}$ en 0 ; 6) $\left(\frac{2x+1}{2x-1}\right)^{2x}$ en $+\infty$.
+q: 1) en 1
+s: $x=1+u$
+$\ln(1+u)=u+o(u)$, $x^2-1=2u+u^2$ : limite $\frac12$.
+q: 2) en $+\infty$
+s: On factorise $x$
+$x\left(\sqrt{1+\frac3x+\frac2{x^2}}-1\right)=x\left(\frac3{2x}+o\left(\frac1x\right)\right)\to\frac32$.
+q: 3) en 0
+s: Ordre 2
+$\frac{x^2/2}{x^2}$ : limite $\frac12$.
+q: 4) en 2
+s: $x=2+u$
+$\ln x-\ln2=\frac u2+o(u)$. Le dénominateur s'annule en 2 ; sa dérivée $3x^2-2x-1$ y vaut 7 : dénominateur $7u+o(u)$. Limite $\frac1{14}$.
+q: 5) en 0
+s: C'est un taux d'accroissement de $\exp$ entre $\cos x$ et $\operatorname{ch}x$
+On factorise $e^{\operatorname{ch}x}$ : $\frac{e^{w}-1}w\,e^{\operatorname{ch}x}$ avec $w=\cos x-\operatorname{ch}x\to0$. Limite $1\times e^1=e$.
+q: 6) en $+\infty$
+s: On passe à l'exponentielle
+$2x\ln\frac{1+\frac1{2x}}{1-\frac1{2x}}=2x\left(\frac1x+o\left(\frac1x\right)\right)\to2$. Limite $e^2$.
+ar:
+- Avant de développer, regarde si l'expression est un taux d'accroissement déguisé.
+ca: $\lim_{x\to+\infty}\sqrt{x^2+3x+2}-x$ ? || $\frac32$
+df: $\lim_{x\to1}\frac{\ln x}{x^2-1}$ vaut || $0$ || $\frac12$ || $1$ || $+\infty$ || 1 || $\ln(1+u)\sim u$ et $(1+u)^2-1\sim2u$.

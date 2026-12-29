@@ -1,0 +1,218 @@
+=== ananum-4 | Jacobi ou Gauss-Seidel ? Les rayons spectraux | examen | UFR SI | 5 | 40
+src: Photo « ANALYSE NUMERIQUE (1) », exercice 4
+en:
+Soit le système (S) : $4x+3y=24$ ; $3x+4y-z=30$ ; $-y+4z=-24$, de matrice $A$. On note $J$ et $GS$ les matrices d'itération de Jacobi et de Gauss-Seidel.
+1) Calculer les rayons spectraux $\rho(J)$ et $\rho(GS)$. 2) Laquelle des deux méthodes choisir pour résoudre (S) ? Pourquoi ?
+Annexe de l'énoncé : l'algorithme de Cholesky.
+me:
+1. Découper $A=D+L+U$ (diagonale, partie inférieure, partie supérieure) ; $J=-D^{-1}(L+U)$ et $GS=-(D+L)^{-1}U$.
+2. [[det|Déterminant]] : résoudre $\det(M-\lambda I)=0$. Le rayon spectral est le plus grand $|\lambda|$.
+q: 1) Matrice de Jacobi
+s: On isole chaque inconnue
+$x=6-\frac34y$ ; $y=\frac{30}4-\frac34x+\frac14z$ ; $z=-6+\frac14y$. Donc
+$$J=\begin{pmatrix}0&-\frac34&0\\-\frac34&0&\frac14\\0&\frac14&0\end{pmatrix}$$
+s: Polynôme caractéristique
+$\det(J-\lambda I)=-\lambda\left(\lambda^2-\frac1{16}\right)+\frac34\cdot\frac34\lambda=-\lambda\left(\lambda^2-\frac1{16}-\frac9{16}\right)=-\lambda\left(\lambda^2-\frac58\right)$.
+s: Rayon spectral
+$\lambda=0$ ou $\lambda=\pm\sqrt{\frac58}$ : $\rho(J)=\sqrt{0{,}625}\approx0{,}791$.
+r: ρ(J) | 0,791
+q: 1) Matrice de Gauss-Seidel
+s: On réutilise les valeurs déjà calculées
+$x'=-\frac34y$ ; $y'=-\frac34x'+\frac14z=\frac9{16}y+\frac14z$ ; $z'=\frac14y'=\frac9{64}y+\frac1{16}z$.
+$$GS=\begin{pmatrix}0&-\frac34&0\\0&\frac9{16}&\frac14\\0&\frac9{64}&\frac1{16}\end{pmatrix}$$
+s: Valeurs propres
+$-\lambda\left[\left(\frac9{16}-\lambda\right)\left(\frac1{16}-\lambda\right)-\frac9{256}\right]=-\lambda\left(\lambda^2-\frac58\lambda\right)$ : $\lambda=0$ (double) ou $\lambda=\frac58$.
+s: Rayon spectral
+$\rho(GS)=0{,}625$.
+r: ρ(GS) | 0,625
+co: $\rho(GS)=\rho(J)^2$ : c'est toujours vrai pour une matrice tridiagonale.
+q: 2) Choix
+s: Les deux convergent
+Les deux rayons sont inférieurs à 1. L'erreur est multipliée à chaque tour par environ $\rho$ : **Gauss-Seidel** gagne, un tour en vaut deux de Jacobi.
+s: Chiffrer
+Pour diviser l'erreur par 1000 : $\frac{\ln1000}{-\ln0{,}625}\approx14{,}7$, soit 15 tours, contre environ 30 pour Jacobi.
+s: Solution, pour contrôler
+$x=3$, $y=4$, $z=-5$ : $12+12=24$ ; $9+16+5=30$ ; $-4-20=-24$.
+at: $A$ n'est pas en cause : c'est la matrice d'**itération** dont on calcule les valeurs propres.
+cp: $\rho(J)=\sqrt{5/8}\approx0{,}791$ et $\rho(GS)=\frac58=0{,}625$. Les deux sont $<1$, donc les deux méthodes convergent ; comme $\rho(GS)<\rho(J)$, on choisit Gauss-Seidel, environ deux fois plus rapide.
+ar:
+- Convergence $\iff\rho<1$ ; vitesse : le plus petit $\rho$ gagne.
+- Matrice tridiagonale : $\rho(GS)=\rho(J)^2$.
+ca: Condition de convergence d'une méthode itérative $X_{k+1}=MX_k+C$ ? || $\rho(M)<1$
+ca: Lien entre $\rho(GS)$ et $\rho(J)$ pour une matrice tridiagonale ? || $\rho(GS)=\rho(J)^2$
+df: Si $\rho(J)=0{,}79$ et $\rho(GS)=0{,}625$, on choisit || Jacobi, car $0{,}79$ est plus près de 1 || Gauss-Seidel, car son rayon est plus petit || aucune, elles divergent || les deux se valent || 1 || L'erreur est multipliée par $\rho$ à chaque tour.
+
+=== ananum-chol | Cholesky sur le système de l'épreuve | examen | UFR SI | 5 | 30
+src: Annexe de la photo « ANALYSE NUMERIQUE (1) » : l'algorithme est donné, je l'applique à la matrice de l'exercice 4.
+en:
+Avec l'algorithme de l'annexe, $l_{ij}=\frac1{l_{jj}}\left(a_{ij}-\sum_{k=1}^{j-1}l_{ik}l_{jk}\right)$ pour $j<i$ et $l_{ii}=\left(a_{ii}-\sum_{k=1}^{i-1}l_{ik}^2\right)^{1/2}$, factoriser $A=\begin{pmatrix}4&3&0\\3&4&-1\\0&-1&4\end{pmatrix}$ sous la forme $A=LL^T$, puis résoudre $AX=B$ avec $B=(24\,;30\,;-24)$.
+q: Factorisation
+s: Ligne 1
+$l_{11}=\sqrt4=2$.
+s: Ligne 2
+$l_{21}=\frac32=1{,}5$ ; $l_{22}=\sqrt{4-2{,}25}=\sqrt{1{,}75}\approx1{,}3229$.
+s: Ligne 3
+$l_{31}=0$ ; $l_{32}=\frac{-1-0}{1{,}3229}\approx-0{,}7559$ ; $l_{33}=\sqrt{4-0{,}5714}\approx1{,}8516$.
+q: Résolution
+s: Descente $LY=B$
+$y_1=12$ ; $y_2=\frac{30-1{,}5\times12}{1{,}3229}\approx9{,}071$ ; $y_3=\frac{-24+0{,}7559\times9{,}071}{1{,}8516}\approx-9{,}258$.
+s: Remontée $L^TX=Y$
+$z=\frac{-9{,}258}{1{,}8516}=-5$ ; $y=\frac{9{,}071+0{,}7559\times(-5)}{1{,}3229}=4$ ; $x=\frac{12-1{,}5\times4}2=3$.
+r: x, y, z | 3 ; 4 ; −5
+co: $\det A=(l_{11}l_{22}l_{33})^2=4\times1{,}75\times3{,}4286=24$.
+at: Cholesky n'existe que pour une matrice symétrique **définie positive** : si un nombre négatif apparaît sous la racine, la matrice ne l'est pas.
+ar:
+- Colonne par colonne, puis descente, puis remontée.
+ca: Conditions pour appliquer Cholesky ? || $A$ symétrique et définie positive.
+df: Pour $A$ avec $a_{11}=4$ et $a_{21}=3$, $l_{21}$ vaut || $0{,}75$ || $1{,}5$ || $3$ || $\sqrt3$ || 1 || $l_{11}=2$, donc $l_{21}=\frac32$.
+
+=== ex1516-3 | Système 4 × 4 par la méthode de Gauss | examen | UFR SI | 5 | 30
+src: Examen 2015-2016, exercice 3 (photo « ANALYSE (1) »)
+en:
+Résoudre par la méthode de Gauss : $-2x-y+4t=2$ ; $2x+3y+3z+2t=14$ ; $x+2y+z+t=7$ ; $-x-z+t=-1$.
+me:
+1. Mettre en première ligne une équation où $x$ a pour coefficient 1.
+2. Éliminer $x$, puis $y$, puis $z$ ([[gauss|rappel]]), et remonter.
+q: Élimination
+s: On place $x+2y+z+t=7$ en tête (L1)
+- L2 : $2x+3y+3z+2t=14$ ; L2 − 2L1 : $-y+z=0$.
+- L3 : $-2x-y+4t=2$ ; L3 + 2L1 : $3y+2z+6t=16$.
+- L4 : $-x-z+t=-1$ ; L4 + L1 : $2y+2t=6$, soit $y+t=3$.
+s: On utilise $z=y$
+L3 devient $5y+6t=16$, avec $y=3-t$ : $15-5t+6t=16$, donc $t=1$.
+q: Remontée
+s: De bas en haut
+$t=1$ ; $y=2$ ; $z=2$ ; $x=7-4-2-1=0$.
+r: x, y, z, t | 0 ; 2 ; 2 ; 1
+co: Équation 1 : $0-2+4=2$. Équation 2 : $0+6+6+2=14$. Équation 4 : $0-2+1=-1$.
+ar:
+- Choisir un pivot 1 évite toutes les fractions.
+- Remplacer dans les équations **d'origine** : 30 secondes qui sauvent l'exercice.
+ca: Que garde-t-on intact dans la méthode de Gauss ? || L'ensemble des solutions : échanger deux lignes, ou ajouter un multiple d'une ligne à une autre, ne le change pas.
+df: Le meilleur premier pivot ici est || $-2$, première équation || $2$, deuxième équation || $1$, troisième équation || n'importe lequel, le travail est le même || 2 || Un pivot 1 ne crée pas de fraction.
+
+=== ex1516-1 | L'escalier : 1, 2, 4, 8… | examen | UFR SI | 0 | 15
+src: Examen 2015-2016, exercice 1 (photo « ANALYSE (1) »)
+en:
+Un enfant monte des escaliers en comptant 2, 4, 8, … On pose $U_0=1$, puis $U_1=2$, $U_2=4$, $U_3=8$.
+1) Nature de la suite (raison, premier terme). 2) Exprimer $U_n$ en fonction de $n$. 3) Calculer $U_5$ et $U_6$. 4) Étudier la croissance. 5) $S_n=1+2+4+8+\dots+2^{n-1}$, somme des $n$ premiers termes : l'exprimer en fonction de $n$.
+q: Questions 1 à 3
+s: Nature
+$\frac{U_{n+1}}{U_n}=2$, constant : [[suites|suite géométrique]] de raison $q=2$ et de premier terme $U_0=1$.
+s: Expression et valeurs
+$U_n=2^n$ ; $U_5=32$ ; $U_6=64$.
+q: Question 4
+s: Signe de la différence
+$U_{n+1}-U_n=2^{n+1}-2^n=2^n>0$ : strictement croissante.
+q: Question 5
+s: Somme de $n$ termes
+$S_n=\frac{1-2^n}{1-2}=2^n-1$.
+co: $n=4$ : $1+2+4+8=15=2^4-1$.
+at: Compter les termes : de $2^0$ à $2^{n-1}$ il y en a $n$. L'exposant de la formule est ce **nombre de termes**.
+ar:
+- $1+q+\dots+q^{n-1}=\frac{1-q^n}{1-q}$ : l'exposant est le nombre de termes.
+ca: Somme $1+q+\dots+q^{n-1}$ ? || $\frac{1-q^n}{1-q}$ pour $q\neq1$
+df: $1+2+4+\dots+2^{n-1}$ vaut || $2^n$ || $2^n-1$ || $2^{n-1}-1$ || $n\,2^{n-1}$ || 1 || $n$ termes : $\frac{1-2^n}{1-2}=2^n-1$.
+
+=== dm2526-1 | Interpoler $\cos$ et $\sin$ sur 5 points | devoir | UFR SI | 5 | 45
+src: Projet d'analyse numérique 2025-2026, exercice 1
+lab: interpolation?c=cos | Voir l'erreur entre les points
+en:
+Construire sur $[0,2\pi]$ le polynôme d'interpolation de degré 4 de $\cos$ et de $\sin$ aux points $0,\ \frac\pi2,\ \pi,\ \frac{3\pi}2,\ 2\pi$, par Lagrange puis par Newton. Commenter.
+me:
+1. Newton : table des différences divisées, chaque colonne se déduit de la précédente.
+2. Lagrange : $P(x)=\sum y_iL_i(x)$ avec $L_i(x)=\prod_{j\neq i}\frac{x-x_j}{x_i-x_j}$ ; les valeurs nulles font disparaître des termes.
+q: cos par Lagrange
+s: Trois termes seulement
+Valeurs : $1,\,0,\,-1,\,0,\,1$. Donc $P=L_0-L_2+L_4$. Avec $h=\frac\pi2$ et $s=\frac xh$ :
+$L_0=\frac{(s-1)(s-2)(s-3)(s-4)}{24}$, $L_2=\frac{s(s-1)(s-3)(s-4)}4$, $L_4=\frac{s(s-1)(s-2)(s-3)}{24}$.
+s: On développe
+$P=1+\frac23s-\frac{17}6s^2+\frac43s^3-\frac16s^4$, soit avec $s=\frac{2x}\pi$ :
+$$P_{\cos}(x)=1+\frac{4x}{3\pi}-\frac{34x^2}{3\pi^2}+\frac{32x^3}{3\pi^3}-\frac{8x^4}{3\pi^4}$$
+q: cos par Newton
+s: Différences avant (points équidistants)
+$1,0,-1,0,1$ ; $\Delta$ : $-1,-1,1,1$ ; $\Delta^2$ : $0,2,0$ ; $\Delta^3$ : $2,-2$ ; $\Delta^4$ : $-4$.
+s: Polynôme
+$P=1-s+0+\frac{2}{6}s(s-1)(s-2)-\frac4{24}s(s-1)(s-2)(s-3)$ : en développant, on retrouve le même polynôme.
+co: Le polynôme de degré $\le4$ passant par 5 points est **unique** : Lagrange et Newton doivent donner la même chose.
+q: sin
+s: Valeurs $0,1,0,-1,0$
+$P=L_1-L_3$ ; le terme de degré 4 disparaît :
+$$P_{\sin}(x)=\frac{16x}{3\pi}-\frac{8x^2}{\pi^2}+\frac{8x^3}{3\pi^3}$$
+q: Commentaire chiffré
+s: Entre les points
+En $\frac\pi4$ : $P_{\cos}=0{,}781$ contre $\cos\frac\pi4=0{,}707$ (écart $0{,}074$) ; $P_{\sin}=0{,}875$ contre $0{,}707$ (écart $0{,}168$).
+s: Pourquoi
+L'erreur est $\frac{f^{(5)}(\xi)}{5!}\prod(x-x_i)$ : nulle aux points, maximale entre les deux premiers et les deux derniers.
+r: P_cos(π/4) | 0,781
+r: P_sin(π/4) | 0,875
+at: Le rapport de ton dossier écrit le numérateur de $L_i$ avec $x-x_i$ : c'est $x-x_j$, $j\neq i$. Avec $x-x_i$, $L_i(x_i)$ vaudrait 0 au lieu de 1.
+ar:
+- Aux points d'interpolation, l'erreur est nulle : pour juger, on regarde **entre** les points.
+ca: Que vaut $L_i(x_j)$ ? || 1 si $i=j$, 0 sinon.
+ca: Pourquoi Lagrange et Newton donnent-ils le même polynôme ? || Il existe un seul polynôme de degré $\le n$ passant par $n+1$ points distincts.
+df: Le polynôme de degré $\le4$ passant par 5 points donnés est || unique || double || différent selon Lagrange ou Newton || inexistant si les points sont équidistants || 0 || Deux solutions différeraient d'un polynôme de degré $\le4$ ayant 5 racines : il est nul.
+
+=== dm2526-2 | Le facteur de portance $N_q$ par interpolation | devoir | UFR SI | 5 | 45
+src: Projet d'analyse numérique 2025-2026, exercice 2
+lab: interpolation?c=nq | Déplacer les points et suivre l'erreur
+en:
+$N_q(\varphi)=e^{\pi\tan\varphi}\tan^2\left(\frac\pi4+\frac\varphi2\right)$. Approcher $N_q$ sur $[0°,50°]$ par interpolation de Lagrange de degré 2 puis 3 ; comparer aux valeurs exactes pour $\varphi=0,3,\dots,48°$. Commenter.
+me:
+1. $N_q$ est presque une exponentielle : elle passe de 1 à plus de 200.
+2. Le choix des points compte plus que la formule.
+q: Ordres de grandeur
+s: Valeurs exactes
+$N_q(0)=1$ ; $N_q(15°)=3{,}94$ ; $N_q(30°)=18{,}40$ ; $N_q(45°)=134{,}9$ ; $N_q(48°)=222{,}3$.
+q: Ce qui se passe avec un polynôme de degré 2 ou 3
+s: Points serrés au début
+Dans le rapport, les points sont $0,6,10$ (degré 2) puis $0,5,10,30$ (degré 3). Au-delà du dernier point, ce n'est plus une interpolation mais une **extrapolation** : l'erreur explose.
+s: Points répartis $0,15,30,45$
+En $48°$ : $178$ au lieu de $222{,}3$, soit $-20\,\%$. Mieux, mais insuffisant pour dimensionner une fondation.
+q: L'idée qui change tout
+s: Interpoler $\ln N_q$
+$\ln N_q$ est presque une droite aux petits angles. On interpole $\ln N_q$ aux points $0,15,30,45$, puis on prend l'exponentielle.
+s: Résultat
+Erreur inférieure à $1\,\%$ jusqu'à $42°$, et $217{,}4$ au lieu de $222{,}3$ en $48°$ ($-2{,}2\,\%$).
+co: Avec les mêmes quatre points et le même degré, on divise l'erreur par neuf en $48°$ : on a changé la **fonction**, pas la méthode.
+at: La calculatrice doit être en radians pour $\pi\tan\varphi$ écrit avec $\varphi$ en radians ; en degrés, on garde $\tan(\varphi°)$ et on convertit $\frac\pi4=45°$.
+ar:
+- Fonction à croissance exponentielle : interpoler son logarithme.
+- Ne jamais lire un polynôme d'interpolation hors de l'intervalle des points.
+ca: Différence entre interpoler et extrapoler ? || Interpoler : entre les points. Extrapoler : au-delà du dernier point, où l'erreur n'est plus maîtrisée.
+df: Pour approcher $N_q$ avec 4 points, le plus efficace est || de serrer les points près de 0 || d'interpoler $\ln N_q$ || d'augmenter $\varphi$ au-delà de 50° || de prendre le degré 1 || 1 || $\ln N_q$ varie doucement : un polynôme le suit bien.
+
+=== dm2526-3 | Résultante d'une charge répartie : exact, rectangles, trapèzes, Simpson | devoir | UFR SI | 5 | 45
+src: Projet d'analyse numérique 2025-2026, exercice 3
+lab: quadrature?f=21-24*x+15*x^2-2*x^3&a=1&b=4&n=10 | Voir les trois méthodes
+en:
+Une poutre porte $Q_1=37$ kN/m sur $[0,1]$, $q(x)=21-24x+15x^2-2x^3$ sur $[1,4]$, $Q_2=10$ kN/m sur $[4,5]$. Calculer $\int_1^4q(x)\,dx$ exactement, puis par les rectangles, les trapèzes et Simpson avec $n=10$ et $n=20$.
+q: Valeur exacte
+s: On prend une primitive
+$Q(x)=21x-12x^2+5x^3-\frac{x^4}2$. $Q(4)=84-192+320-128=84$ ; $Q(1)=21-12+5-0{,}5=13{,}5$.
+s: Résultat
+$\int_1^4q(x)\,dx=84-13{,}5=70{,}5$ kN.
+r: Intégrale exacte | 70,5 kN
+q: Méthodes numériques
+s: Pas
+$h=\frac{4-1}{10}=0{,}3$, puis $h=0{,}15$ pour $n=20$.
+s: Rectangles à gauche
+$h\sum_{i=0}^{n-1}q(x_i)$ : $66{,}45$ pour $n=10$ ; $68{,}475$ pour $n=20$. L'erreur ($-4{,}05$, puis $-2{,}025$) est divisée par 2 quand $n$ double : ordre 1.
+s: Trapèzes
+$66{,}45+\frac h2\left(q(4)-q(1)\right)=66{,}45+0{,}15\times27=70{,}5$ : exact ici.
+s: Simpson
+$70{,}5$ : exact, car Simpson est exacte pour tout polynôme de degré $\le3$.
+co: Pourquoi les trapèzes tombent juste : $q''(x)=30-12x$ s'annule au milieu $x=2{,}5$, et les erreurs des deux moitiés se compensent. C'est un hasard de symétrie, pas une règle.
+q: Vérifier la modélisation
+s: Raccord avec les charges voisines
+$q(1)=10$ et $q(4)=37$, alors que les charges voisines valent $37$ kN/m avant $x=1$ et $10$ kN/m après $x=4$. Le polynôme est donc orienté à l'envers, ou $Q_1$ et $Q_2$ sont échangées : à demander au prof. L'intégrale, elle, reste $70{,}5$.
+s: Résultante totale
+$37\times1+70{,}5+10\times1=117{,}5$ kN, dans les deux cas.
+at: Dans le rapport de ton dossier, l'intégrale est calculée entre 10 et 37 : ce sont les **valeurs de la charge**, pas les abscisses. Les bornes sont 1 et 4.
+cp: $\int_1^4(21-24x+15x^2-2x^3)dx=\left[21x-12x^2+5x^3-\frac{x^4}2\right]_1^4=84-13{,}5=70{,}5$ kN.
+ar:
+- Rectangles : ordre 1. Trapèzes : ordre 2. Simpson : ordre 4, exacte jusqu'au degré 3.
+- Les bornes d'une intégrale sont des abscisses, avec l'unité de $x$.
+ca: Jusqu'à quel degré Simpson est-elle exacte ? || 3
+ca: Erreur des trapèzes quand $n$ double ? || Divisée par 4 (ordre 2).
+df: $\int_1^4(21-24x+15x^2-2x^3)dx$ vaut || $37$ || $70{,}5$ || $84$ || $66{,}45$ || 1 || $84-13{,}5=70{,}5$.

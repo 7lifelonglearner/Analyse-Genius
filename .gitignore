@@ -1,0 +1,4 @@
+__pycache__/
+source/pdf/_tmp/
+.DS_Store
+source/textures/*.png

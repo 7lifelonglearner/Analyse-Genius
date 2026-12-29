@@ -1,0 +1,104 @@
+
+<h3>1. Qu’est-ce qu’une équation différentielle ?</h3>
+<div class="def"><b>Définition (cours).</b> La partie des mathématiques qui étudie les dérivées s’appelle le calcul différentiel. Une <b>équation différentielle</b> est une équation liant une fonction inconnue $y(x)$ et ses dérivées $y',y'',\dots$ L’inconnue n’est pas un nombre mais une <b>fonction</b>.<br>
+L’<b>ordre</b> d’une équation différentielle est le plus grand ordre de dérivation qui y apparaît.</div>
+<div class="ex"><b>Exemples du cours.</b> $y'-2xy=5x^2$ est d’ordre 1 ; $y''+3xy+\cos(x)\,y+x^5=0$ est d’ordre 2. Dans $y'-2y=5e^{x^2}$ : la <b>variable</b> est $x$, la <b>fonction</b> inconnue est $y$, sa <b>dérivée</b> est $y'$.</div>
+<p><b>Linéaire</b> veut dire : $y$ et ses dérivées apparaissent seulement au premier degré, multipliées par des coefficients qui ne dépendent que de $x$ (pas de $y^2$, $\sqrt y$, $y\,y'$, $\sin y$…). Le cours étudie trois familles :</p>
+<table class="t"><tr><th>Famille</th><th>Forme</th></tr>
+<tr><td>Ordre 1, coefficients constants</td><td>$ay'(x)+by(x)=f(x)$, $a,b$ réels</td></tr>
+<tr><td>Ordre 1, coefficients non constants</td><td>$a(x)y'(x)+b(x)y(x)=f(x)$</td></tr>
+<tr><td>Ordre 2, coefficients constants</td><td>$ay''+by'+cy=f(x)$, $a\neq0$</td></tr></table>
+<p>$f$ s’appelle le <b>second membre</b>. Si $f=0$, l’équation est dite <b>sans second membre</b> (ou homogène).</p>
+<div class="ex"><b>Exemple physique du cours : décharge d’un condensateur</b> de capacité $C$ dans une résistance $R$. La tension aux bornes de $R$ est $Ri=Rq'$ ($i=q'$ est le courant, $q$ la charge) et celle du condensateur $\frac qC$. La loi des mailles donne $Rq'+\frac1Cq=0$ : équation linéaire d’ordre 1 à coefficients constants, sans second membre. En génie civil, on retrouve les mêmes équations pour la barre en traction ($AE\,u'=N$) ou les vibrations ($u''=-\omega^2u$) vues au chapitre 1.</div>
+
+<h3>2. Ordre 1 à coefficients constants : l’équation sans second membre</h3>
+<div class="key"><b>Théorème (cours).</b> Les solutions de $ay'(x)+by(x)=0$ ($a\neq0$) sont les fonctions
+$$y_0(x)=k\,e^{-\frac ba x},\qquad k\text{ constante réelle.}$$</div>
+<p><b>Démonstration.</b> ① <b>Ce sont des solutions</b> : si $y_0=ke^{-\frac bax}$, alors $y_0'=-\frac ba\,ke^{-\frac bax}$, donc $ay_0'+by_0=-bke^{-\frac bax}+bke^{-\frac bax}=0$. ✔<br>
+② <b>Ce sont les seules</b> : soit $y$ une solution quelconque. Posons $z(x)=y(x)\,e^{\frac bax}$. Alors $z'=y'e^{\frac bax}+\frac ba\,y\,e^{\frac bax}=\frac1a\,(ay'+by)\,e^{\frac bax}=0$. Une fonction de dérivée nulle sur un intervalle est constante : $z=k$, donc $y=ke^{-\frac bax}$.</p>
+<p><b>Idée à retenir</b> : $y'=-\frac bay$, « la vitesse de variation est proportionnelle à la quantité » ; c’est la signature de l’exponentielle.</p>
+<div class="ex"><b>Exemples du cours.</b><br>
+• $2y'+y=0$ : $a=2$, $b=1$, $y_0=ke^{-\frac12x}$.<br>
+• $y'+2y=0$ : $a=1$, $b=2$, $y_0=ke^{-2x}$.<br>
+• $y'+y=0$ : $a=b=1$, $y_0=ke^{-x}$.<br>
+<b>Condition initiale</b> : si l’on impose $y(0)=4$ pour $2y'+y=0$, alors $k=4$ et $y=4e^{-x/2}$ ; en $x=2$ : $y=4e^{-1}\approx1{,}47$.</div>
+<div class="ex"><b>Décharge du condensateur.</b> $Rq'+\frac1Cq=0$ : $a=R$, $b=\frac1C$, donc $q(t)=q_0\,e^{-\frac{t}{RC}}$. La constante $\tau=RC$ (en secondes) est le <b>temps caractéristique</b> : au bout de $\tau$, il reste $e^{-1}\approx37\,\%$ de la charge. Pour $R=10$ kΩ et $C=100$ µF, $\tau=10^4\times10^{-4}=1$ s.</div>
+
+<h3>3. Solution particulière et solution générale</h3>
+<div class="key"><b>Principe (cours).</b> La solution générale de $ay'+by=f$ est
+$$y(x)=y_0(x)+y_p(x),$$
+somme de la solution générale $y_0$ de l’équation sans second membre et d’<b>une</b> solution particulière $y_p$ de l’équation complète.</div>
+<p><b>Démonstration.</b> Si $y_p$ est une solution particulière et $y$ une solution quelconque, alors $a(y-y_p)'+b(y-y_p)=(ay'+by)-(ay_p'+by_p)=f-f=0$ : $y-y_p$ est solution sans second membre, donc $y-y_p=y_0$. Inversement $y_0+y_p$ est bien solution (même calcul à l’envers). C’est la <b>linéarité</b> qui permet ce découpage.</p>
+<div class="key"><b>Solution particulière pour un second membre $\alpha e^{rx}$ (cours).</b> Pour $ay'+by=\alpha e^{rx}$ :<br>
+• si $r\neq-\frac ba$ : $y_p=Ae^{rx}$ ;<br>
+• si $r=-\frac ba$ : $y_p=Axe^{-\frac bax}$.<br>
+On trouve $A$ par <b>identification</b>, en remplaçant $y_p$ dans l’équation.</div>
+<p><b>Pourquoi ces formes ?</b> ① Avec $y_p=Ae^{rx}$ : $y_p'=rAe^{rx}$, donc $ay_p'+by_p=A(ar+b)e^{rx}$. On veut $\alpha e^{rx}$ : $A=\frac{\alpha}{ar+b}$, possible seulement si $ar+b\neq0$, c’est-à-dire $r\neq-\frac ba$.<br>
+② Si $r=-\frac ba$, $Ae^{rx}$ est solution de l’équation <b>sans</b> second membre (elle donne 0) : il faut autre chose. Avec $y_p=Axe^{rx}$ : $y_p'=A(1+rx)e^{rx}$, donc $ay_p'+by_p=Ae^{rx}\big[a+x(ar+b)\big]=aAe^{rx}$ ; on veut $\alpha e^{rx}$ : $A=\frac\alpha a$.</p>
+<div class="ex"><b>Exemple 1.</b> $y'+2y=3e^x$ : $r=1\neq-2$, $y_p=Ae^x$ : $A+2A=3$, $A=1$. Solution générale : $y=ke^{-2x}+e^x$.<br>
+<b>Exemple 2 (cas critique).</b> $y'+2y=3e^{-2x}$ : $r=-2=-\frac ba$. $y_p=Axe^{-2x}$ : $A=\frac31=3$. Solution : $y=(k+3x)e^{-2x}$.</div>
+<div class="ex"><b>Circuit RL (examen 2021-2022).</b> $Li'+Ri=E$ (E constante = $Ee^{0\cdot t}$, donc $r=0\neq-\frac RL$). Sans second membre : $i_0=ke^{-\frac RLt}$. Particulière : $i_p=A$ constante, $RA=E$, $A=\frac ER$. Générale : $i=ke^{-\frac RLt}+\frac ER$. À la fermeture de l’interrupteur, $i(0)=0$ : $k=-\frac ER$, donc
+$$i(t)=\frac ER\Big(1-e^{-\frac RLt}\Big).$$
+Chiffres : $E=12$ V, $R=6$ Ω, $L=0{,}3$ H : $\tau=\frac LR=0{,}05$ s, $i\to2$ A, et $i(\tau)=2(1-e^{-1})\approx1{,}26$ A.</div>
+
+<h3>4. Ordre 1 à coefficients non constants : sans second membre</h3>
+<p>Forme : $a(x)y'(x)+b(x)y(x)=f(x)$, avec $a,b,f$ des fonctions. Exemples du cours : $y'-2xy=5e^{x^2}$, $y'+2xy=3x$.</p>
+<div class="key"><b>Théorème (cours).</b> Sur un intervalle où $a(x)\neq0$, les solutions de $a(x)y'+b(x)y=0$ sont
+$$y_0(x)=k\,e^{G(x)},\qquad G\text{ une primitive de }-\frac{b(x)}{a(x)},\ k\in\mathbb R.$$</div>
+<p><b>Démonstration.</b> Par définition $G'=-\frac ba$. ① $y_0'=kG'e^{G}=-\frac bak\,e^G$, donc $ay_0'+by_0=-bke^G+bke^G=0$ ✔. ② Pour une solution quelconque $y$, posons $z=y\,e^{-G}$ : $z'=(y'-G'y)e^{-G}=\big(y'+\frac bay\big)e^{-G}=\frac1a(ay'+by)e^{-G}=0$, donc $z=k$ et $y=ke^{G}$. Avec $a,b$ constants, $G=-\frac bax$ : on retrouve la partie 2.</p>
+<div class="ex"><b>Exemples du cours.</b><br>
+• $xy'+y=0$ : $a=x$, $b=1$, $-\frac ba=-\frac1x$, $G=-\ln x$ (pour $x\gt0$). $y_0=ke^{-\ln x}=\frac kx$.<br>
+• $xy'-2y=0$ : $a=x$, $b=-2$, $-\frac ba=\frac2x$, $G=2\ln x=\ln(x^2)$. $y_0=ke^{\ln(x^2)}=kx^2$.<br>
+• $y'+2xy=0$ : $a=1$, $b=2x$, $G=-x^2$, $y_0=ke^{-x^2}$.<br>
+Vérification de $\frac kx$ : $x\cdot\big(-\frac k{x^2}\big)+\frac kx=0$ ✔.</div>
+<div class="warn">On travaille sur un intervalle où $a(x)\neq0$ : pour $xy'+y=0$, on résout sur $]0,+\infty[$ (ou sur $]-\infty,0[$, avec $G=-\ln|x|$). Et on utilise $e^{\ln u}=u$ et $e^{-\ln u}=\frac1u$.</div>
+
+<h3>5. Variation de la constante et solution générale</h3>
+<div class="key"><b>Méthode de la variation de la constante (cours).</b> On cherche une solution particulière de $a(x)y'+b(x)y=f(x)$ sous la forme $y_p(x)=k(x)\,e^{G(x)}$ (on « fait varier » la constante $k$). On obtient
+$$a(x)\,k'(x)\,e^{G(x)}=f(x)\quad\Longrightarrow\quad k'(x)=\frac{f(x)}{a(x)}e^{-G(x)}.$$</div>
+<p><b>Démonstration de la formule.</b> $y_p=ke^G\Rightarrow y_p'=k'e^G+kG'e^G$. Alors $ay_p'+by_p=ak'e^G+k\,(aG'+b)\,e^G$. Or $aG'=-b$, donc la parenthèse est nulle et il reste $ak'e^G=f$. Il ne reste plus qu’à trouver une primitive $k$ de $k'$.</p>
+<div class="ex"><b>Exemple du cours : $xy'+y=3x^2$.</b> $G=-\ln x$, donc $e^G=\frac1x$ et $e^{-G}=x$.<br>
+$k'(x)=\frac{3x^2}{x}\cdot x=3x^2$, donc $k(x)=x^3$ et $y_p=x^3\cdot\frac1x=x^2$.<br>
+Solution générale : $y=\frac kx+x^2$. Vérification : $x\big(-\frac k{x^2}+2x\big)+\frac kx+x^2=3x^2$ ✔.</div>
+<div class="ex"><b>Exemple du cours : $y'+2xy=3x$.</b> $a=1$, $b=2x$, $G=-x^2$.<br>
+$k'(x)=3x\,e^{x^2}$, donc $k(x)=\frac32e^{x^2}$ (dérive : $\frac32\cdot2xe^{x^2}=3xe^{x^2}$ ✔) et $y_p=\frac32e^{x^2}e^{-x^2}=\frac32$.<br>
+Solution générale : $y=ke^{-x^2}+\frac32$. Avec $y(0)=0$ : $k=-\frac32$, $y=\frac32\big(1-e^{-x^2}\big)$.</div>
+<div class="warn">Sur les diapos, la solution particulière est parfois notée $y_0(x)=k(x)e^{G(x)}$ : c’est bien $y_p$ qu’il faut lire ($y_0$ désigne la solution sans second membre). Et on <b>n’ajoute pas</b> de constante d’intégration dans $k(x)$ : une seule solution particulière suffit, la constante est déjà dans $y_0$.</div>
+<p><b>Ça marche aussi à coefficients constants.</b> $y'+2y=3x$ : $G=-2x$, $k'=3xe^{2x}$, une primitive (par parties) est $k=\big(\frac{3x}{2}-\frac34\big)e^{2x}$, d’où $y_p=\frac{3x}{2}-\frac34$ et $y=ke^{-2x}+\frac{3x}2-\frac34$.</p>
+
+<h3>6. Ordre 2 : l’équation caractéristique (cas $\Delta\gt0$)</h3>
+<p>Forme : $ay''(x)+by'(x)+cy(x)=f(x)$, $a\neq0$, $b,c$ constantes. Exemple du cours : $y''-3y'+2y=e^x$. On commence par l’équation sans second membre $ay''+by'+cy=0$.</p>
+<p><b>Idée (cours) : chercher $y=e^{rx}$.</b> Alors $y'=re^{rx}$, $y''=r^2e^{rx}$ et
+$$ay''+by'+cy=(ar^2+br+c)\,e^{rx}=0\iff ar^2+br+c=0$$
+(car $e^{rx}$ ne s’annule jamais). Cette équation du second degré en $r$ s’appelle l’<b>équation caractéristique</b> (ou polynôme caractéristique). On calcule le discriminant $\Delta=b^2-4ac$.</p>
+<div class="key"><b>Cas $\Delta\gt0$ (cours)</b> : deux racines réelles $r_1=\frac{-b-\sqrt\Delta}{2a}$, $r_2=\frac{-b+\sqrt\Delta}{2a}$ et
+$$y_0(x)=\lambda e^{r_1x}+\mu e^{r_2x},\qquad(\lambda,\mu)\in\mathbb R^2.$$</div>
+<p><b>Pourquoi une combinaison ?</b> $e^{r_1x}$ et $e^{r_2x}$ sont solutions ; l’équation étant linéaire, $a(\lambda y_1+\mu y_2)''+\dots=\lambda(ay_1''+by_1'+cy_1)+\mu(ay_2''+by_2'+cy_2)=0$. Deux constantes, car une équation d’ordre 2 demande deux conditions (par exemple position et vitesse initiales).</p>
+<div class="ex"><b>Exemple du cours : $y''-3y'+2y=0$.</b> Équation caractéristique $r^2-3r+2=0$, $\Delta=9-8=1\gt0$, $r_1=\frac{3-1}{2}=1$, $r_2=\frac{3+1}{2}=2$. Donc $y_0=\lambda e^x+\mu e^{2x}$.<br>
+Vérification avec $e^{2x}$ : $4e^{2x}-6e^{2x}+2e^{2x}=0$ ✔.<br>
+Avec $y(0)=1$ et $y'(0)=0$ : $\lambda+\mu=1$, $\lambda+2\mu=0$, donc $\mu=-1$, $\lambda=2$ : $y=2e^x-e^{2x}$.</div>
+
+<h3>7. Ordre 2 : cas $\Delta=0$ et $\Delta\lt0$</h3>
+<div class="key"><b>Cas $\Delta=0$ (cours)</b> : une racine double $r_0=-\frac{b}{2a}$ et $y_0(x)=(\lambda+\mu x)\,e^{r_0x}$.</div>
+<p><b>Démonstration</b> : $e^{r_0x}$ est solution ; vérifions $y=xe^{r_0x}$. $y'=(1+r_0x)e^{r_0x}$, $y''=(2r_0+r_0^2x)e^{r_0x}$, donc
+$$ay''+by'+cy=e^{r_0x}\big[x\,(ar_0^2+br_0+c)+(2ar_0+b)\big]=0,$$
+car $ar_0^2+br_0+c=0$ ($r_0$ racine) et $2ar_0+b=0$ ($r_0=-\frac b{2a}$). ✔</p>
+<div class="ex"><b>Exemple.</b> $y''-4y'+4y=0$ : $r^2-4r+4=(r-2)^2$, $\Delta=0$, $r_0=2$ : $y_0=(\lambda+\mu x)e^{2x}$.</div>
+<div class="key"><b>Cas $\Delta\lt0$ (cours)</b> : deux racines complexes conjuguées $r_{1,2}=r_0\pm i\omega$ avec $r_0=-\frac b{2a}$, $\omega=\frac{\sqrt{-\Delta}}{2a}$, et
+$$y_0(x)=e^{r_0x}\big(\lambda\cos\omega x+\mu\sin\omega x\big)=\lambda' e^{r_0x}\sin(\omega x+\varphi).$$</div>
+<p><b>Justification.</b> Avec la formule d’Euler $e^{i\omega x}=\cos\omega x+i\sin\omega x$, la fonction complexe $e^{(r_0+i\omega)x}=e^{r_0x}(\cos\omega x+i\sin\omega x)$ est solution (même calcul qu’en partie 6, valable pour $r$ complexe). Les coefficients $a,b,c$ étant réels, ses parties réelle $e^{r_0x}\cos\omega x$ et imaginaire $e^{r_0x}\sin\omega x$ sont solutions séparément ; on les combine. La seconde forme vient de $\lambda'\sin(\omega x+\varphi)=\lambda'\sin\varphi\cos\omega x+\lambda'\cos\varphi\sin\omega x$ : on pose $\lambda=\lambda'\sin\varphi$, $\mu=\lambda'\cos\varphi$.</p>
+<div class="ex"><b>Exemple 1 : oscillateur harmonique</b> (diapo « mouvement harmonique simple » du chapitre 1) : $u''+\omega^2u=0$, équation caractéristique $r^2+\omega^2=0$, $r=\pm i\omega$ ($r_0=0$) : $u=\lambda\cos\omega x+\mu\sin\omega x$ : oscillation sans amortissement.<br>
+<b>Exemple 2</b> : $y''+2y'+5y=0$ : $\Delta=4-20=-16$, $r=\frac{-2\pm4i}{2}=-1\pm2i$ : $y_0=e^{-x}(\lambda\cos2x+\mu\sin2x)$ : <b>oscillation amortie</b> (le facteur $e^{-x}$ écrase l’amplitude).</div>
+<div class="warn">Ne pas oublier le facteur $e^{r_0x}$ quand $r_0\neq0$, et ne pas confondre $\omega$ (partie imaginaire) avec la racine elle-même.</div>
+
+<h3>8. Ordre 2 avec second membre : solution générale</h3>
+<div class="key"><b>Cours.</b> La solution générale de $ay''+by'+cy=f(x)$ est $y=y_0+y_p$ : solution générale sans second membre + une solution particulière. (Même démonstration par linéarité qu’à l’ordre 1.)</div>
+<p>Le cours ne détaille pas la recherche de $y_p$ à l’ordre 2 ; on procède par <b>identification</b>, exactement comme à l’ordre 1 : pour un second membre $\alpha e^{rx}$, on essaie $Ae^{rx}$ ; si $r$ est racine simple de l’équation caractéristique, cet essai donne 0, on essaie alors $Axe^{rx}$.</p>
+<div class="ex"><b>Exemple du cours : $y''-3y'+2y=e^x$.</b><br>
+① Sans second membre (partie 6) : $y_0=\lambda e^x+\mu e^{2x}$.<br>
+② Essai $Ae^x$ : $A-3A+2A=0\neq1$ : impossible, car $r=1$ est racine.<br>
+③ Essai $y_p=Axe^x$ : $y_p'=A(1+x)e^x$, $y_p''=A(2+x)e^x$. Alors $y_p''-3y_p'+2y_p=Ae^x\big[(2+x)-3(1+x)+2x\big]=Ae^x(2-3)=-Ae^x$. On veut $e^x$ : $A=-1$, $y_p=-xe^x$.<br>
+④ Solution générale : $y=\lambda e^x+\mu e^{2x}-xe^x$.<br>
+⑤ Avec $y(0)=0$, $y'(0)=0$ : $\lambda+\mu=0$ et $\lambda+2\mu-1=0$, d’où $\mu=1$, $\lambda=-1$ : $y=e^{2x}-e^x-xe^x$. En $x=1$ : $y=e^2-2e\approx1{,}952$.</div>
+<div class="key"><b>Méthode complète (ordre 1 ou 2).</b> ① Écrire $y_0$ (exponentielle, ou équation caractéristique). ② Chercher $y_p$ (identification ou variation de la constante). ③ $y=y_0+y_p$. ④ Seulement à la fin, utiliser les conditions initiales pour fixer les constantes.</div>
+<div class="warn">Piège fréquent : appliquer les conditions initiales à $y_0$ seule, avant d’ajouter $y_p$. Les constantes se calculent sur la solution <b>complète</b>.</div>

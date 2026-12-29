@@ -1,0 +1,32 @@
+{
+ "ch0": {
+  "f": "Analyse-0-Prerequis.pdf",
+  "p": 15,
+  "b": 806647
+ },
+ "ch1": {
+  "f": "Analyse-1-Developpements-limites.pdf",
+  "p": 11,
+  "b": 723585
+ },
+ "ch2": {
+  "f": "Analyse-2-Plusieurs-variables.pdf",
+  "p": 9,
+  "b": 883325
+ },
+ "ch3": {
+  "f": "Analyse-3-Integrales.pdf",
+  "p": 12,
+  "b": 600148
+ },
+ "ch4": {
+  "f": "Analyse-4-Equations-differentielles.pdf",
+  "p": 14,
+  "b": 1237899
+ },
+ "ch5": {
+  "f": "Analyse-5-Methodes-numeriques.pdf",
+  "p": 5,
+  "b": 326232
+ }
+}

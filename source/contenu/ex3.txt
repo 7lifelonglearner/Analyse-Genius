@@ -1,0 +1,227 @@
+=== dm2324-1 | Moment d'inertie polaire d'une couronne | devoir | UFR SI | 3 | 25
+src: DM 2023-2024, exercice 1
+lab: domaine?d=anneau | Voir le découpage en polaires
+en:
+1. Définir le moment d'inertie d'une section et son sens physique. 2. Rappeler la formule du moment d'inertie polaire. 3. Calculer $I_p$ de la couronne de diamètre extérieur $D$ et de diamètre intérieur $d$.
+q: 1. et 2. Sens et formule
+s: Sens physique
+Il mesure à quel point la matière est **loin** de l'axe : chaque petit $dS$ compte avec le **carré** de sa distance. Plus il est grand, plus la section résiste à la flexion ou à la torsion.
+s: Formule
+$I_p=\iint_S(y^2+z^2)\,dS=\iint_Sr^2\,dS$, et $I_p=I_y+I_z$. Unité : mm⁴ ou m⁴.
+q: 3. Calcul pour la couronne
+s: En polaires
+$\frac d2\le r\le\frac D2$, $0\le\theta\le2\pi$, $dS=r\,dr\,d\theta$.
+s: Intégrale
+$$I_p=\int_0^{2\pi}d\theta\int_{d/2}^{D/2}r^2\cdot r\,dr=2\pi\left[\frac{r^4}4\right]_{d/2}^{D/2}=\frac{\pi(D^4-d^4)}{32}$$
+co: $d=0$ redonne le disque plein, $\frac{\pi D^4}{32}$. Pour $D=100$ mm et $d=80$ mm : $5{,}80\times10^6$ mm⁴.
+at: Oublier le $r$ de $dS=r\,dr\,d\theta$ donnerait des mm³ : l'unité trahit l'erreur.
+ar:
+- Couronne, disque, secteur : polaires, avec le jacobien $r$.
+ca: $I_p$ d'une couronne de diamètres $D$ et $d$ ? || $\frac{\pi(D^4-d^4)}{32}$
+df: En polaires, $dx\,dy$ devient || $dr\,d\theta$ || $r\,dr\,d\theta$ || $r^2\,dr\,d\theta$ || $\frac{dr\,d\theta}r$ || 1 || Le petit pavé a pour côtés $dr$ et $r\,d\theta$.
+
+=== dm2324-2 | Inertie d'un triangle par rapport à sa base | devoir | UFR SI | 3 | 20
+src: DM 2023-2024, exercice 2
+en:
+Un triangle a une base $B$ (en $z=0$) et une hauteur $H$. On pose $dS=b(z)\,dz$ avec $b(0)=B$ et $b(H)=0$. Déterminer $b(z)$, puis calculer $I_Y=\iint_Sz^2\,dS$.
+q: Largeur $b(z)$
+s: Une fonction affine
+Les côtés sont droits : $b(z)=\alpha z+\beta$. $b(0)=\beta=B$ ; $b(H)=\alpha H+B=0$, donc $b(z)=B\left(1-\frac zH\right)$.
+q: Intégrale
+s: Par tranches horizontales
+$$I_Y=\int_0^Hz^2B\left(1-\frac zH\right)dz=B\left[\frac{z^3}3-\frac{z^4}{4H}\right]_0^H=B\left(\frac{H^3}3-\frac{H^3}4\right)=\frac{BH^3}{12}$$
+co: Par rapport à l'axe du centre de gravité (à $\frac H3$), Huygens donne $\frac{BH^3}{12}-\frac{BH}2\left(\frac H3\right)^2=\frac{BH^3}{36}$, la valeur des formulaires de RDM.
+at: $\frac{BH^3}{12}$ est aussi la valeur du rectangle, mais par rapport à **son centre** : ne pas confondre les axes.
+ar:
+- Une tranche dont tous les points sont à la même distance de l'axe : l'intégrale double devient simple.
+ca: $I$ d'un triangle par rapport à sa base ? || $\frac{BH^3}{12}$
+df: Largeur du triangle à la hauteur $z$ (base $B$ en bas) ? || $B\frac zH$ || $B\left(1-\frac zH\right)$ || $\frac{BH}z$ || $B-H$ || 1 || Elle vaut $B$ en $z=0$ et 0 en $z=H$.
+
+=== dm2324-3 | Force équivalente à une charge triangulaire | devoir | UFR SI | 3 | 15
+src: DM 2023-2024, exercice 3. La figure écrit « 6 KN » : je lis l'intensité maximale, 6 kN/m en A.
+en:
+Un montant vertical de 3 m porte une charge triangulaire : 6 kN/m en bas (en A), 0 en haut. Calculer la force équivalente et la hauteur de son point d'application.
+q: Résultante
+s: Loi de charge
+$y$ : hauteur au-dessus de A. $q(y)=6\left(1-\frac y3\right)$ kN/m.
+s: Aire sous la charge
+$R=\int_0^3q(y)\,dy=6\left[y-\frac{y^2}6\right]_0^3=6\times1{,}5=9$ kN.
+r: Force équivalente | 9 kN
+q: Point d'application
+s: Même moment que la charge
+$R\,y_R=\int_0^3y\,q(y)\,dy=6\left[\frac{y^2}2-\frac{y^3}9\right]_0^3=6\times1{,}5=9$ kN·m, donc $y_R=1$ m.
+r: Hauteur au-dessus de A | 1 m
+co: Aire du triangle : $\frac12\times3\times6=9$. Le centre de gravité est au tiers, du côté de la grande base.
+ar:
+- Résultante = intégrale de $q$ ; position = intégrale de $y\,q$ divisée par $R$.
+ca: Position de la résultante d'une charge triangulaire ? || Au tiers de la longueur, du côté où la charge est la plus forte.
+df: Résultante d'une charge triangulaire de 0 à 6 kN/m sur 3 m ? || 18 kN || 9 kN || 6 kN || 3 kN || 1 || $\frac12\times3\times6=9$ kN.
+
+=== ex2425-4 | Moments d'inertie d'un rectangle 20 × 10 | examen | UFR SI | 3 | 20
+src: Examen 2024-2025, exercice 4
+lab: domaine?d=rectangle | Voir les tranches
+en:
+On considère un rectangle de 20 cm selon $y$ et 10 cm selon $z$, centré à l'origine. Calculer par intégrales doubles $I_z=\iint_Sy^2\,ds$ et $I_y=\iint_Sz^2\,ds$.
+me:
+1. Domaine rectangulaire centré : $-10\le y\le10$, $-5\le z\le5$, bornes constantes.
+2. [[integrale|Séparer]] le produit de deux intégrales simples.
+q: $I_z=\iint y^2\,ds$
+s: On sépare
+$$I_z=\int_{-5}^5dz\int_{-10}^{10}y^2\,dy=10\times\left[\frac{y^3}3\right]_{-10}^{10}=10\times\frac{2000}3=\frac{20000}3\approx6667\ \text{cm}^4$$
+r: I_z | 6667 cm⁴
+q: $I_y=\iint z^2\,ds$
+s: On sépare
+$$I_y=\int_{-10}^{10}dy\int_{-5}^5z^2\,dz=20\times\frac{250}3=\frac{5000}3\approx1667\ \text{cm}^4$$
+r: I_y | 1667 cm⁴
+co: Formule de RDM : $\frac{bh^3}{12}$ donne $\frac{10\times20^3}{12}=6667$ et $\frac{20\times10^3}{12}=1667$. Le rapport $4=\left(\frac{20}{10}\right)^2$ : la section est quatre fois plus raide dans le sens de sa grande hauteur.
+at: $I_z$ contient $y^2$ : c'est la distance **à l'axe z**. Ne pas inverser les deux.
+cp: $S=[-10,10]\times[-5,5]$. $I_z=\int_{-5}^5dz\int_{-10}^{10}y^2dy=\frac{20000}3\approx6667$ cm⁴ ; $I_y=\int_{-10}^{10}dy\int_{-5}^5z^2dz=\frac{5000}3\approx1667$ cm⁴.
+ar:
+- L'indice de $I$ nomme l'axe ; la variable au carré est **l'autre**.
+ca: $I_z$ d'un rectangle de hauteur $h$ (selon $y$) et de largeur $b$ ? || $\frac{bh^3}{12}$
+df: Dans $I_z=\iint_S(\ ?\ )\,ds$, on met || $z^2$ || $y^2$ || $yz$ || $y^2+z^2$ || 1 || La distance d'un point $(y,z)$ à l'axe $z$ est $|y|$.
+
+=== dev13-4 | $\ln(x+y+1)$ sur un triangle, $(2x-y)^2$ sur un parallélogramme | devoir | UFR SI | 3 | 40
+src: Devoir d'Analyse du 5 décembre 2013 (M. Tall), exercice 4 ; le 4.a est aussi dans l'ancien TD (photo « ANALYSE (4) »)
+en:
+Calculer : 4.a) $\displaystyle\iint_D\ln(x+y+1)\,dx\,dy$ où $D$ est le triangle $OAB$, $A(1,0)$, $B(0,1)$ ; 4.b) $\displaystyle\iint_D(2x-y)^2\,dx\,dy$ où $D$ est le parallélogramme limité par $y=x$, $y=2x$, $y=x+1$, $y=2x-2$.
+me:
+1. 4.a : $D=\{0\le x\le1,\ 0\le y\le1-x\}$, puis Fubini ; ou poser $s=x+y$.
+2. 4.b : les côtés s'écrivent $y-x=$ constante et $y-2x=$ constante : ce sont les nouvelles variables.
+q: 4.a) Triangle
+s: Intégrale intérieure
+Primitive de $\ln w$ : $w\ln w-w$. Avec $w=x+y+1$, $y$ de 0 à $1-x$, $w$ va de $x+1$ à 2 :
+$\int_0^{1-x}\ln(x+y+1)\,dy=2\ln2-2-(x+1)\ln(x+1)+(x+1)$.
+s: Intégrale extérieure, avec $w=x+1$ de 1 à 2
+$\int_1^2w\ln w\,dw=\left[\frac{w^2}2\ln w-\frac{w^2}4\right]_1^2=2\ln2-\frac34$ et $\int_1^2w\,dw=\frac32$.
+$$I=2\ln2-2-\left(2\ln2-\tfrac34\right)+\tfrac32=\frac14$$
+r: 4.a) | 1/4
+co: Raccourci : à $s=x+y$ fixé, la tranche a une longueur utile $s$, donc $I=\int_0^1s\ln(1+s)\,ds=\frac14$.
+q: 4.b) Parallélogramme
+s: Nouvelles variables
+$u=y-x$ va de 0 à 1 ; $v=y-2x$ va de $-2$ à 0.
+s: Jacobien
+$\frac{\partial(u,v)}{\partial(x,y)}=\begin{vmatrix}-1&1\\-2&1\end{vmatrix}=-1+2=1$, donc $dx\,dy=du\,dv$.
+s: Intégrale
+$(2x-y)^2=v^2$ :
+$$I=\int_0^1du\int_{-2}^0v^2\,dv=1\times\frac83=\frac83$$
+r: 4.b) | 8/3
+at: Le jacobien obtenu est celui de $(u,v)$ par rapport à $(x,y)$ : on multiplie par son **inverse**. Ici il vaut 1, mais écris-le.
+ar:
+- Un domaine limité par deux paires de droites parallèles : les membres constants donnent $u$ et $v$.
+ca: Primitive de $w\ln w$ ? || $\frac{w^2}2\ln w-\frac{w^2}4$
+df: Pour le domaine $y=x$, $y=x+1$, $y=2x$, $y=2x-2$, on pose || $u=x+y,\ v=x-y$ || $u=y-x,\ v=y-2x$ || $x=r\cos\theta,\ y=r\sin\theta$ || $u=xy,\ v=x+y$ || 1 || Les bords deviennent $u=0$, $u=1$, $v=0$, $v=-2$ : un rectangle.
+
+=== tdb-4 | Disque et ellipse | td | UFR SI | 3 | 25
+src: Ancien TD d'analyse (photo « ANALYSE (4) »), exercice 4
+lab: domaine?d=disque | Voir le disque
+en:
+Calculer : b) $\displaystyle\iint_D(x+y)^2\,dx\,dy$ sur le disque de centre $O$ et de rayon $a$ ; c) $\displaystyle\iint_D(x^2+y^2)\,dx\,dy$ sur l'ellipse $\dfrac{x^2}{a^2}+\dfrac{y^2}{b^2}\le1$.
+q: b) Disque de rayon $a$
+s: On développe et on passe en polaires
+$(x+y)^2=x^2+y^2+2xy=r^2(1+\sin2\theta)$.
+s: On sépare
+$\int_0^ar^3\,dr\times\int_0^{2\pi}(1+\sin2\theta)\,d\theta=\frac{a^4}4\times2\pi=\frac{\pi a^4}2$.
+co: Par symétrie $\iint xy=0$ : il reste $\iint(x^2+y^2)=I_p=\frac{\pi a^4}2$.
+q: c) Ellipse
+s: Polaires étirées
+$x=ar\cos\theta$, $y=br\sin\theta$, $0\le r\le1$ ; jacobien $ab\,r$.
+s: Intégrale
+$I=ab\int_0^1r^3dr\int_0^{2\pi}\left(a^2\cos^2\theta+b^2\sin^2\theta\right)d\theta=\frac{ab}4\times\pi(a^2+b^2)=\frac{\pi ab(a^2+b^2)}4$.
+co: $a=b$ redonne $\frac{\pi a^4}2$, le résultat du disque.
+ar:
+- $\int_0^{2\pi}\cos^2\theta\,d\theta=\int_0^{2\pi}\sin^2\theta\,d\theta=\pi$ : à savoir sans calcul.
+ca: Jacobien de $x=ar\cos\theta$, $y=br\sin\theta$ ? || $ab\,r$
+df: $\iint xy\,dx\,dy$ sur un disque centré en $O$ vaut || $\frac{\pi a^4}4$ || $0$ || $\frac{\pi a^4}8$ || $\pi a^2$ || 1 || $xy$ change de signe par symétrie : les contributions se compensent.
+
+=== tdb-5 | Trois intégrales triples | td | UFR SI | 3 | 45
+src: Ancien TD d'analyse (photo « ANALYSE (4) »), exercice 5. Les intégrales triples ne sont pas dans les diapos de 2024 : complément.
+en:
+Calculer : a) $\iiint(x+y+z)^2$ sur le tétraèdre $x,y,z\ge0$, $x+y+z\le1$ ; b) $\iiint x^2y$ sur $0\le y\le1-x^2$, $|x+y+z|\le1$ ; c) $\iiint xyz$ sur $x,y,z\ge0$, $x^2+y^2+z^2\le1$.
+me:
+1. Choisir la variable dont les bornes sont les plus simples et l'intégrer en premier.
+2. On retombe sur une intégrale double, puis simple.
+q: a) Tétraèdre
+s: On intègre en $z$, de 0 à $1-x-y$
+$\int_0^{1-x-y}(x+y+z)^2dz=\left[\frac{(x+y+z)^3}3\right]=\frac{1-(x+y)^3}3$.
+s: En $y$, de 0 à $1-x$
+$\int_0^{1-x}\frac{1-(x+y)^3}3dy=\frac{1-x}3-\frac{1-x^4}{12}$.
+s: En $x$, de 0 à 1
+$\frac16-\frac1{12}\left(1-\frac15\right)=\frac16-\frac1{15}=\frac1{10}$.
+r: a) | 1/10
+q: b) Tranche oblique
+s: En $z$ : une longueur constante
+$|x+y+z|\le1$ : $z$ va de $-1-x-y$ à $1-x-y$, longueur 2, et $x^2y$ ne dépend pas de $z$.
+s: Il reste une intégrale double
+$2\int_{-1}^1x^2\int_0^{1-x^2}y\,dy\,dx=\int_{-1}^1x^2(1-x^2)^2dx=2\left(\frac13-\frac25+\frac17\right)=\frac{16}{105}$.
+r: b) | 16/105
+q: c) Huitième de boule
+s: En $z$, de 0 à $\sqrt{1-x^2-y^2}$
+$xy\,\frac{1-x^2-y^2}2$.
+s: En polaires dans le quart de disque
+$\int_0^{\pi/2}\cos\theta\sin\theta\,d\theta\int_0^1\frac{r^2(1-r^2)}2\,r\,dr=\frac12\times\frac12\left(\frac14-\frac16\right)=\frac1{48}$.
+r: c) | 1/48
+ar:
+- Si la fonction ne dépend pas de la première variable intégrée, elle sort et il reste une longueur.
+ca: $\iiint xyz$ sur le huitième de boule unité ? || $\frac1{48}$
+df: Sur $|x+y+z|\le1$, à $x$ et $y$ fixés, $z$ parcourt un segment de longueur || $1$ || $2$ || $1-x-y$ || $|x+y|$ || 1 || De $-1-x-y$ à $1-x-y$ : longueur 2.
+
+=== devm-3 | Deux primitives et une intégrale de 0 à l'infini | devoir | UFR SI | 3 | 40
+src: Devoir d'Analyse manuscrit (photo « ANALYSE (7) »), exercice 3
+en:
+1. Primitives de : a) $\dfrac1{x(x^2+1)^2}$ (indication : $\frac ax+\frac{bx+d}{x^2+1}+\frac{cx+e}{(x^2+1)^2}$) ; b) $\dfrac1{\sqrt{1+e^x}}$ (poser $t=\sqrt{1+e^x}$).
+2. Donner la nature de $\displaystyle\int_1^{+\infty}\frac{\ln t}{1+t^2}dt$ et de $\displaystyle\int_0^1\frac{\ln t}{1+t^2}dt$. 3. Montrer que $\displaystyle\int_0^{+\infty}\frac{\ln t}{1+t^2}dt=0$.
+q: 1.a) $\frac1{x(x^2+1)^2}$
+s: [[elements-simples|Décomposition]]
+On multiplie par $x(x^2+1)^2$ : $1=a(x^2+1)^2+(bx+d)x(x^2+1)+(cx+e)x$.
+$x=0$ : $a=1$. Degré 4 : $a+b=0$, $b=-1$. Degré 3 : $d=0$. Degré 2 : $2a+b+c=0$, $c=-1$. Degré 1 : $d+e=0$, $e=0$.
+$$\frac1{x(x^2+1)^2}=\frac1x-\frac x{x^2+1}-\frac x{(x^2+1)^2}$$
+s: Primitive
+$$\ln|x|-\tfrac12\ln(x^2+1)+\frac1{2(x^2+1)}+c$$
+co: On dérive et on remet au même dénominateur : on retrouve bien la fonction de départ.
+q: 1.b) $\frac1{\sqrt{1+e^x}}$
+s: [[chgt-var|Changement de variable]]
+$t=\sqrt{1+e^x}$ : $e^x=t^2-1$, $x=\ln(t^2-1)$, $dx=\frac{2t}{t^2-1}dt$.
+s: On simplifie
+$\int\frac1t\cdot\frac{2t}{t^2-1}dt=\int\frac2{t^2-1}dt=\int\left(\frac1{t-1}-\frac1{t+1}\right)dt=\ln\frac{t-1}{t+1}+c$.
+s: Retour à $x$
+$\ln\left(\dfrac{\sqrt{1+e^x}-1}{\sqrt{1+e^x}+1}\right)+c$.
+q: 2. Nature des deux intégrales
+s: En $+\infty$
+$t^{3/2}\frac{\ln t}{1+t^2}\sim\frac{\ln t}{\sqrt t}\to0$ : la fonction est négligeable devant $\frac1{t^{3/2}}$, intégrable en $+\infty$. **Convergente**.
+s: En 0
+$\frac{\ln t}{1+t^2}\sim\ln t$, et $\int_0^1\ln t\,dt=\left[t\ln t-t\right]_0^1=-1$ : **convergente**.
+q: 3. L'intégrale totale est nulle
+s: On pose $t=\frac1w$ dans $\int_0^1$
+$dt=-\frac{dw}{w^2}$, $\ln t=-\ln w$, $1+t^2=\frac{w^2+1}{w^2}$ :
+$\int_0^1\frac{\ln t}{1+t^2}dt=\int_{+\infty}^1\frac{-\ln w}{(w^2+1)/w^2}\cdot\frac{-dw}{w^2}=-\int_1^{+\infty}\frac{\ln w}{1+w^2}dw$.
+s: On additionne
+Les deux morceaux convergent et sont opposés : la somme vaut 0.
+at: On ne peut couper $\int_0^{+\infty}$ en deux qu'**après** avoir prouvé que chaque morceau converge.
+ar:
+- $t\mapsto\frac1t$ échange $]0,1]$ et $[1,+\infty[$ : à essayer dès qu'un $\ln$ et un $1+t^2$ se rencontrent.
+ca: Critère de Riemann en $+\infty$ : $\int_1^{+\infty}\frac{dt}{t^\alpha}$ converge si ? || $\alpha>1$
+df: $\int_0^{+\infty}\frac{\ln t}{1+t^2}dt$ vaut || $+\infty$ || $\frac\pi2$ || $0$ || $1$ || 2 || Le changement $t\to\frac1t$ transforme $\int_0^1$ en l'opposé de $\int_1^{+\infty}$.
+
+=== devm-2 | Nature de deux séries | devoir | UFR SI | 1 | 20
+src: Devoir d'Analyse manuscrit (photo « ANALYSE (7) »), exercice 2
+en:
+Étudier la nature des séries : a) $\displaystyle\sum_{n\ge1}n\ln\left(1+\frac1{n^2}\right)$ ; b) $\displaystyle\sum_{n\ge1}e^n\left(1-\cos\frac1n\right)\operatorname{sh}\frac1n$.
+me:
+1. Regarder d'abord si le terme général tend vers 0.
+2. Sinon, chercher un [[equivalents|équivalent]] avec un DL et comparer à une série de [[series|Riemann]].
+q: a)
+s: Équivalent
+$\ln\left(1+\frac1{n^2}\right)\sim\frac1{n^2}$, donc $n\ln\left(1+\frac1{n^2}\right)\sim\frac1n$.
+s: Conclusion
+Termes positifs, équivalents à $\frac1n$ : la série harmonique diverge, donc la série **diverge**.
+at: Le terme général tend vers 0, et pourtant la série diverge : « tend vers 0 » est nécessaire, pas suffisant.
+q: b)
+s: Équivalent
+$1-\cos\frac1n\sim\frac1{2n^2}$ et $\operatorname{sh}\frac1n\sim\frac1n$ : terme général $\sim\frac{e^n}{2n^3}\to+\infty$.
+s: Conclusion
+Le terme général ne tend pas vers 0 : la série **diverge grossièrement**.
+ar:
+- Trois lignes : signe, équivalent, série de référence.
+ca: $\sum\frac1{n^\alpha}$ converge quand ? || Si et seulement si $\alpha>1$.
+df: $\sum n\ln\left(1+\frac1{n^2}\right)$ || converge, car le terme tend vers 0 || diverge, comme $\sum\frac1n$ || converge, comme $\sum\frac1{n^2}$ || diverge grossièrement || 1 || $n\times\frac1{n^2}=\frac1n$ : même nature que la série harmonique.

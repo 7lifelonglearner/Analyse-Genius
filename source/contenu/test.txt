@@ -1,0 +1,59 @@
+# 1 | Calcul algébrique
+$(3x-2)^2$ vaut || $9x^2-4$ || $9x^2-12x+4$ || $9x^2+4$ || $3x^2-12x+4$ || 1 || identites || Double produit : $2\times3x\times2=12x$, avec un signe moins.
+$\frac1{x\sqrt x}$ s'écrit || $x^{-1/2}$ || $x^{3/2}$ || $x^{-3/2}$ || $x^{-2}$ || 2 || puissances || $x\sqrt x=x^{1+\frac12}=x^{3/2}$, puis l'inverse change le signe de l'exposant.
+$\frac{x^2+x}{x}$, pour $x\neq0$, vaut || $x^2+1$ || $x+1$ || $x^2$ || $2x$ || 1 || fractions || On factorise : $\frac{x(x+1)}x=x+1$. On ne simplifie que des facteurs.
+
+# 2 | Équations et signes
+Les solutions de $x^2=5x$ sont || $5$ || $0$ et $5$ || $-5$ et $5$ || $\sqrt5$ et $-\sqrt5$ || 1 || produit-nul || $x(x-5)=0$. En divisant par $x$, on perd la solution $0$.
+Les racines de $r^2+4r+13=0$ sont || $-2\pm3i$ || $-2\pm6i$ || $2\pm3i$ || $-5$ et $1$ || 0 || second-degre || $\Delta=16-52=-36$, donc $r=\frac{-4\pm6i}2=-2\pm3i$.
+$\frac{xy-1}x>0$ équivaut à || $xy>1$ || $xy>1$ si $x>0$, et $xy<1$ si $x<0$ || $y>1$ || $xy<1$ || 1 || signe || Multiplier par $x$ renverse l'inégalité quand $x<0$.
+
+# 3 | Fonctions usuelles et domaines
+$e^{-\ln x}$ vaut, pour $x>0$ || $-x$ || $\frac1x$ || $x$ || $1-x$ || 1 || ln-exp || $-\ln x=\ln\frac1x$, donc $e^{-\ln x}=\frac1x$.
+Le domaine de $\frac{\ln(2-x)}{\sqrt{x+1}}$ est || $[-1,2]$ || $]-1,2[$ || $]-1,+\infty[$ || $]-\infty,2[$ || 1 || domaine || $2-x>0$ et $x+1>0$, strict car la racine est au dénominateur.
+$\ln(a+b)$ vaut || $\ln a+\ln b$ || $\ln a\times\ln b$ || $\ln(ab)$ || rien de plus simple en général || 3 || ln-exp || C'est $\ln(ab)$ qui vaut $\ln a+\ln b$.
+
+# 4 | Trigonométrie
+$\sin\frac\pi3$ vaut || $\frac12$ || $\frac{\sqrt2}2$ || $\frac{\sqrt3}2$ || $1$ || 2 || trig-valeurs || Les sinus de $0,\frac\pi6,\frac\pi4,\frac\pi3,\frac\pi2$ sont $\frac{\sqrt0}2,\frac{\sqrt1}2,\frac{\sqrt2}2,\frac{\sqrt3}2,\frac{\sqrt4}2$.
+$\sin x\cos x$ vaut || $\sin2x$ || $\frac12\sin2x$ || $\frac12\cos2x$ || $\sin^2x$ || 1 || linearisation || $\sin2x=2\sin x\cos x$, donc on divise par 2.
+$\cos(a+b)$ vaut || $\cos a\cos b+\sin a\sin b$ || $\cos a\cos b-\sin a\sin b$ || $\cos a+\cos b$ || $\sin a\cos b+\cos a\sin b$ || 1 || trig-formules || Le signe change pour le cosinus ; la dernière proposition est $\sin(a+b)$.
+
+# 5 | Limites
+Laquelle de ces formes est indéterminée ? || $\frac10$ || $\frac0\infty$ || $1^\infty$ || $\infty+\infty$ || 2 || fi || $\frac10$ est un infini dont on cherche le signe ; $\frac0\infty=0$ ; $1^\infty$ se transforme avec $e^{v\ln u}$.
+$\lim_{x\to0}\frac{1-\cos x}{x^2}$ vaut || $0$ || $\frac12$ || $1$ || $+\infty$ || 1 || limites-ref || $\cos x=1-\frac{x^2}2+o(x^2)$.
+$\lim_{x\to0^+}x\ln x$ vaut || $-\infty$ || $0$ || $1$ || elle n'existe pas || 1 || croissances || En $0^+$, toute puissance de $x$ l'emporte sur le logarithme.
+
+# 6 | Dérivées
+La dérivée de $e^{-x^2}$ est || $e^{-x^2}$ || $-2x\,e^{-x^2}$ || $-x^2e^{-x^2-1}$ || $2x\,e^{-x^2}$ || 1 || deriv-comp || $(e^u)'=u'e^u$ avec $u=-x^2$, $u'=-2x$.
+La dérivée de $\frac x{x^2+1}$ est || $\frac1{2x}$ || $\frac{1-x^2}{(x^2+1)^2}$ || $\frac{1+3x^2}{(x^2+1)^2}$ || $\frac{x^2-1}{(x^2+1)^2}$ || 1 || deriv-regles || $\frac{u'v-uv'}{v^2}=\frac{(x^2+1)-2x^2}{(x^2+1)^2}$.
+La dérivée de $\arctan x$ est || $\frac1{\cos^2x}$ || $\frac1{\sqrt{1-x^2}}$ || $\frac1{1+x^2}$ || $1+\tan^2x$ || 2 || deriv-table || $\frac1{\sqrt{1-x^2}}$ est la dérivée d'arcsin ; les deux autres, celle de $\tan$.
+
+# 7 | Primitives et intégrales
+Une primitive de $\frac{2x}{1+x^2}$ est || $\arctan x$ || $\ln(1+x^2)$ || $\frac{x^2}{1+x^2}$ || $2\arctan x$ || 1 || prim-comp || Forme $\frac{u'}u$ avec $u=1+x^2$.
+Une primitive de $e^{3x}$ est || $3e^{3x}$ || $e^{3x}$ || $\frac{e^{3x}}3$ || $\frac{e^{3x+1}}{3x+1}$ || 2 || prim-table || On dérive pour vérifier : $\left(\frac{e^{3x}}3\right)'=e^{3x}$.
+$\int_1^4q(x)\,dx$, avec $Q$ une primitive de $q$, vaut || $Q(1)-Q(4)$ || $Q(4)-Q(1)$ || $q(4)-q(1)$ || $Q(3)$ || 1 || integrale || La borne du haut d'abord.
+
+# 8 | Techniques d'intégration
+Dans $\int xe^{2x}dx$ par parties, on choisit || $u=e^{2x}$, $v'=x$ || $u=x$, $v'=e^{2x}$ || $u=xe^{2x}$, $v'=1$ || $u=2x$, $v'=e^x$ || 1 || ipp || On dérive $x$, qui devient 1 : l'intégrale restante est immédiate.
+$\frac x{x+1}$ s'écrit aussi || $1+\frac1{x+1}$ || $1-\frac1{x+1}$ || $\frac1{x+1}$ || $x+1$ || 1 || elements-simples || $\frac{(x+1)-1}{x+1}=1-\frac1{x+1}$.
+En posant $t=x^2$ dans $\int_0^3xe^{x^2}dx$, les bornes deviennent || $0$ et $3$ || $0$ et $9$ || $0$ et $\sqrt3$ || $0$ et $6$ || 1 || chgt-var || $x=3$ donne $t=9$ : on change l'expression, la différentielle **et** les bornes.
+
+# 9 | Nombres complexes
+$e^{i\theta}$ vaut || $\cos\theta-i\sin\theta$ || $\cos\theta+i\sin\theta$ || $\sin\theta+i\cos\theta$ || $i\theta$ || 1 || euler || Formule d'Euler.
+Avec $r=-1\pm2i$, la forme réelle des solutions est || $\lambda e^{-x}+\mu e^{2x}$ || $e^{-x}(\lambda\cos2x+\mu\sin2x)$ || $e^{2x}(\lambda\cos x+\mu\sin x)$ || $\lambda\cos x+\mu\sin2x$ || 1 || euler || La partie réelle va dans l'exponentielle, la partie imaginaire dans l'oscillation.
+Le module de $3-4i$ est || $-1$ || $5$ || $7$ || $\sqrt7$ || 1 || complexe || $\sqrt{9+16}=5$.
+
+# 10 | Courbes, régions, polaires
+$x^2+y^2\le4$ décrit || un cercle de rayon 4 || un disque de rayon 2 || un disque de rayon 4 || l'extérieur d'un cercle || 1 || region || $R^2=4$, donc $R=2$ ; l'inégalité $\le$ donne l'intérieur, bord compris.
+Le triangle de sommets $O$, $(1,0)$, $(0,1)$ s'écrit || $0\le x\le1,\ 0\le y\le1$ || $0\le x\le1,\ 0\le y\le1-x$ || $0\le y\le x\le1$ || $x+y\ge1$ || 1 || region || La droite qui joint $(1,0)$ et $(0,1)$ a pour équation $x+y=1$.
+La courbe $y=1+\frac1x$ a pour asymptotes || $x=0$ et $y=0$ || $x=0$ et $y=1$ || $x=1$ et $y=0$ || $y=x$ || 1 || courbes-plan || C'est l'hyperbole $y=\frac1x$ montée de 1.
+
+# 11 | Déterminants et systèmes
+$\begin{vmatrix}2&3\\1&4\end{vmatrix}$ vaut || $11$ || $5$ || $-5$ || $10$ || 1 || det || $2\times4-3\times1=5$.
+Pour éliminer $x$ entre $x+2y=5$ et $3x-y=1$, on calcule || L2 + 3 L1 || L2 − 3 L1 || L2 − L1 || 3 L2 − L1 || 1 || gauss || $3x-3x=0$ : il reste $-7y=-14$, donc $y=2$.
+$\lambda+\mu=5$ et $\lambda+4\mu=8$ donnent || $\lambda=1,\ \mu=4$ || $\lambda=4,\ \mu=1$ || $\lambda=2,\ \mu=3$ || $\lambda=5,\ \mu=0$ || 1 || cramer || On soustrait : $3\mu=3$, donc $\mu=1$ et $\lambda=4$.
+
+# 12 | Suites, sommes, séries
+$1+q+q^2+\dots+q^{n-1}$ ($q\neq1$) vaut || $\frac{1-q^{n-1}}{1-q}$ || $\frac{1-q^n}{1-q}$ || $\frac{1-q^{n+1}}{1-q}$ || $nq$ || 1 || suites || L'exposant est le nombre de termes : de $q^0$ à $q^{n-1}$, il y en a $n$.
+La série $\sum\frac1n$ || converge, car $\frac1n\to0$ || diverge || converge vers 1 || converge vers $\ln2$ || 1 || series || C'est la série de Riemann avec $\alpha=1$ ; il faut $\alpha>1$.
+$\sum_{k=0}^3\frac{1}{k!}$ vaut || $\frac83$ || $\frac{11}6$ || $2$ || $\frac52$ || 0 || factorielle || $1+1+\frac12+\frac16=\frac{16}6=\frac83$, et $0!=1$.

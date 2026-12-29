@@ -1,0 +1,159 @@
+Une épreuve d'Analyse sur deux commence par une fonction de deux variables : domaine, dérivées partielles, différentielle, courbe de niveau. Ce chapitre suit les diapos du Dr H. Fall ; ce qui y est ajouté est signalé.
+
+:pre p2 p3 p6 p10 p11
+
+# 1. Fonctions de deux variables : domaine, surface, courbes de niveau (diapos 2 à 10)
+:def Fonction de deux variables (diapo 2)
+Soit $D$ une partie de $\mathbb R^2$. Une fonction $f$ définie sur $D$ associe à chaque couple $(x,y)$ de $D$ un réel unique, noté $z=f(x,y)$. $D$ est son **domaine de définition**.
+:end
+- Un rectangle de longueur $x$ et de largeur $y$ : périmètre $P(x,y)=2(x+y)$, aire $A(x,y)=xy$. Le domaine est $\mathbb R_+^*\times\mathbb R_+^*$, parce qu'une longueur est positive : c'est la **physique** qui le restreint, pas la formule.
+- La loi des gaz parfaits $PV=nRT$ : l'équation d'état $f(P,V,T)=PV-nRT=0$ relie trois variables.
+- $\sqrt{x^2+y^2}$, $x^2+y^5+xy$ et $x+\frac12y+1$ sont définies sur $\mathbb R^2$ ; $\ln(x)\ln(y)$ demande $x>0$ **et** $y>0$ (la diapo écrit $(\mathbb R^+)^2$ : il faut lire $\mathbb R_+^*$, zéro exclu).
+:thm Trouver le domaine {domaine-2v}
+On écrit les conditions ([[domaine|les quatre questions]]), puis on **dessine** la partie du plan qui les vérifie : chaque condition est une [[region|région]] limitée par une courbe. Bord inclus avec $\ge$, exclu avec $>$.
+:end
+:def Graphe d'une fonction de deux variables (diapo 7)
+$\mathcal S_f=\{(x,y,z)\in\mathbb R^3\mid z=f(x,y),\ (x,y)\in D\}$ : à chaque point $(x,y)$ du domaine correspond un point de la surface, à la hauteur $f(x,y)$.
+:end
+:intu Une carte plutôt qu'un relief
+Une surface est difficile à dessiner. Une carte de géographie fait mieux : elle relie les points de même altitude. Ces lignes sont les **courbes de niveau**. Serrées, la pente est raide ; espacées, c'est presque plat.
+:end
+:fig niveaux | La cuvette z = x² + y² : à gauche la surface coupée par des plans horizontaux, à droite les mêmes coupes vues du dessus, des cercles de rayon √k.
+
+:thm Tracer une courbe de niveau $z=k$ {courbe-niveau}
+1. Écrire $f(x,y)=k$.
+2. Isoler $y$ en fonction de $x$ (ou reconnaître une [[courbes-plan|courbe connue]]).
+3. Vérifier que les points restent dans $D_f$.
+4. Faire un petit tableau de valeurs avec le pas demandé, puis tracer.
+:end
+:ex $z=x^2+y^2$ (diapos 9 et 10, et ton tableur « Diagramme d'itération »)
+La courbe $z=k$ est le [[courbes-plan|cercle]] $x^2+y^2=k$, de rayon $\sqrt k$ : rayons $1$, $1{,}41$, $1{,}73$, $2$ pour $k=1,2,3,4$. Les cercles se resserrent quand on s'éloigne : la cuvette est de plus en plus raide. Ton tableau de valeurs donne la même chose ligne par ligne : $f(3,4)=25$, $f(4,3)=25$, $f(5,0)=25$ sont sur le même cercle.
+:end
+:lab relief?f=x^2+y^2 | Ouvrir cette surface et ses courbes de niveau
+:fig hyperbole | Le domaine de ln((xy − 1)/x) : la région au-dessus de l'hyperbole y = 1/x, de chaque côté de l'axe. En rouge, la courbe de niveau z = 0, d'équation y = 1 + 1/x.
+:stop Domaine et courbe de niveau $z=0$ de $f(x,y)=\ln\left(\frac{xy-1}x\right)$ ?
+Il faut $x\neq0$ et $\frac{xy-1}x=y-\frac1x>0$, donc $y>\frac1x$ : au-dessus de l'hyperbole, sur chacun des deux côtés $x<0$ et $x>0$. Et $z=0$ équivaut à $y-\frac1x=1$, soit $y=1+\frac1x$ : l'hyperbole remontée de 1, bien dans le domaine.
+:end
+:mem Domaine et courbes de niveau
+
+# 2. Dérivées partielles, ordre 1 et ordre 2 (diapos 11 à 14)
+:def Dérivée partielle (diapo 11) {derivee-partielle}
+La dérivée partielle de $f$ par rapport à $x$ au point $(a,b)$ est la dérivée de la fonction **d'une seule variable** $x\mapsto f(x,b)$ :
+$$\frac{\partial f}{\partial x}(a,b)=\lim_{h\to0}\frac{f(a+h,b)-f(a,b)}h$$
+On fige $y$, on dérive en $x$. Pour $\frac{\partial f}{\partial y}$, on fige $x$. Autres notations : $f_x$, $f'_x$.
+:end
+:fig coupe | Figer y = b, c'est couper la surface par un plan vertical. La courbe obtenue est une fonction de x seul ; sa pente en a est ∂f/∂x(a, b).
+:thm Dérivées d'ordre 2 et théorème de Schwarz {schwarz}
+$$\frac{\partial^2f}{\partial x^2}=\frac\partial{\partial x}\left(\frac{\partial f}{\partial x}\right)\qquad\frac{\partial^2f}{\partial y^2}=\frac\partial{\partial y}\left(\frac{\partial f}{\partial y}\right)\qquad\frac{\partial^2f}{\partial x\partial y}=\frac\partial{\partial x}\left(\frac{\partial f}{\partial y}\right)$$
+Si les dérivées secondes sont continues, $\dfrac{\partial^2f}{\partial x\partial y}=\dfrac{\partial^2f}{\partial y\partial x}$ : l'ordre des dérivations ne compte pas.
+:end
+:ex Les exemples du cours (diapos 12 à 14)
+- $f=x^2+y^5+xy$ : $f'_x=2x+y$, $f'_y=5y^4+x$ ; $f''_{xx}=2$, $f''_{yy}=20y^3$, $f''_{xy}=f''_{yx}=1$.
+- $f=x+\frac12y+1$ : $f'_x=1$, $f'_y=\frac12$ ; toutes les dérivées secondes sont nulles, la surface est un plan.
+- $g=x^3e^y$ : $g'_x=3x^2e^y$, $g'_y=x^3e^y$ ; $g''_{xx}=6xe^y$, $g''_{yy}=x^3e^y$, $g''_{xy}=g''_{yx}=3x^2e^y$.
+:end
+:att Lire la notation dans le bon ordre
+$\frac{\partial^2f}{\partial x\partial y}=\frac{\partial}{\partial x}\left(\frac{\partial f}{\partial y}\right)$ : on dérive d'abord par rapport à la variable **la plus proche** de $f$, ici $y$. Schwarz dit que l'ordre ne change pas le résultat : calcule les deux, c'est un contrôle gratuit.
+:end
+:stop Calcule $f'_x$, $f'_y$ et $f''_{xy}$ pour $f(x,y)=y\,e^{2xy}$ (examen 2023-2024).
+$f'_x=y\cdot2y\,e^{2xy}=2y^2e^{2xy}$. $f'_y=e^{2xy}+y\cdot2x\,e^{2xy}=(1+2xy)e^{2xy}$ ([[deriv-regles|produit]] et [[deriv-comp|composée]]).
+$f''_{xy}=\frac{\partial}{\partial x}\left[(1+2xy)e^{2xy}\right]=2y\,e^{2xy}+(1+2xy)2y\,e^{2xy}=4y(1+xy)e^{2xy}$. Contrôle : $\frac{\partial}{\partial y}(2y^2e^{2xy})=4y\,e^{2xy}+4xy^2e^{2xy}$, identique.
+:end
+:mem Dérivées partielles
+
+# 3. La différentielle (diapo 15)
+:def Différentielle {differentielle}
+$$df=\frac{\partial f}{\partial x}\,dx+\frac{\partial f}{\partial y}\,dy\qquad\text{et, à trois variables,}\qquad df=\frac{\partial f}{\partial x}\,dx+\frac{\partial f}{\partial y}\,dy+\frac{\partial f}{\partial z}\,dz$$
+:end
+**D'où elle vient.** On va de $(x,y)$ à $(x+dx,y+dy)$ en deux temps. D'abord selon $x$ : la fonction gagne environ $\frac{\partial f}{\partial x}dx$ (DL d'ordre 1). Ensuite selon $y$ : environ $\frac{\partial f}{\partial y}dy$. On additionne. La différentielle est donc le **DL d'ordre 1** à deux variables : $f(x+h,y+k)\approx f(x,y)+\frac{\partial f}{\partial x}h+\frac{\partial f}{\partial y}k$.
+:ex S'en servir : l'aire d'un rectangle de 20 sur 10 mesuré à 1 mm près
+$A=xy$, $dA=y\,dx+x\,dy$. Avec $x=20$ cm, $y=10$ cm, $dx=dy=0{,}1$ cm : $dA=10\times0{,}1+20\times0{,}1=3$ cm², soit $1{,}5\,\%$ de 200 cm². L'erreur sur le petit côté pèse le plus.
+:end
+:ex Différentielle à trois variables (diapo 15)
+$f=x^2y^3z^7+x+\sin z+\sqrt2$ : $f'_x=2xy^3z^7+1$, $f'_y=3x^2y^2z^7$, $f'_z=7x^2y^3z^6+\cos z$. D'où
+$$df=(2xy^3z^7+1)\,dx+3x^2y^2z^7\,dy+(7x^2y^3z^6+\cos z)\,dz$$
+La constante $\sqrt2$ disparaît : dérivée nulle dans les trois directions.
+:end
+:stop Quelle est la différence entre $\frac{\partial f}{\partial x}$ et $df$ ?
+$\frac{\partial f}{\partial x}$ est une **pente** : la variation de $f$ par unité de $x$, $y$ étant figé. $df=f'_x\,dx+f'_y\,dy$ est une **variation totale** : ce que gagne $f$ quand $x$ bouge de $dx$ et $y$ de $dy$. Une réponse sans $dx$ et $dy$ n'est pas une différentielle.
+:end
+:hc Le gradient (ajout, absent des diapos)
+Le vecteur $\vec\nabla f=\left(\frac{\partial f}{\partial x},\frac{\partial f}{\partial y}\right)$ indique la direction de plus forte montée et reste **perpendiculaire** aux courbes de niveau : le long d'une courbe de niveau, $df=0$, c'est-à-dire $\vec\nabla f\cdot(dx,dy)=0$. Le labo « Relief » le trace.
+:end
+:mem La différentielle
+
+# 4. Extremums et points critiques (diapos 16 à 18)
+:def Maximum, minimum (diapo 16)
+$f(x_0,y_0)$ est un maximum **global** si $f(x,y)\le f(x_0,y_0)$ pour tout $(x,y)\in D$ ; un maximum **local** si c'est vrai seulement dans un voisinage de $(x_0,y_0)$. Même chose avec $\ge$ pour un minimum.
+:end
+:thm Point critique (diapo 17) {point-critique}
+Si $f$ a un extremum en $(x_0,y_0)$, à l'intérieur du domaine, et si ses dérivées partielles existent en ce point, alors
+$$\frac{\partial f}{\partial x}(x_0,y_0)=0\qquad\text{et}\qquad\frac{\partial f}{\partial y}(x_0,y_0)=0$$
+Un tel point s'appelle **point critique**. (Un point où l'une des dérivées partielles n'existe pas est aussi appelé critique : le sommet du cône $\sqrt{x^2+y^2}$.)
+:end
+**Pourquoi.** En $(x_0,y_0)$, la coupe $x\mapsto f(x,y_0)$ a elle aussi un extremum : sa dérivée, qui est $\frac{\partial f}{\partial x}$, y est nulle. Même raison en $y$.
+:att La réciproque est fausse
+$f=x^2-y^2$ a ses deux dérivées nulles en $(0,0)$, mais $f(x,0)=x^2$ y est minimale et $f(0,y)=-y^2$ y est maximale : ce n'est ni l'un ni l'autre, c'est un **col** (point selle).
+:end
+:fig trois_pts | Trois points critiques : au fond d'une cuvette, un minimum ; au sommet d'une bosse, un maximum ; sur une selle, un col.
+:thm Trancher avec les dérivées secondes (critère de Monge, ajout : absent des diapos) {monge}
+On pose $r=\frac{\partial^2f}{\partial x^2}$, $s=\frac{\partial^2f}{\partial x\partial y}$, $t=\frac{\partial^2f}{\partial y^2}$ au point critique.
+- $rt-s^2>0$ et $r>0$ : minimum local ;
+- $rt-s^2>0$ et $r<0$ : maximum local ;
+- $rt-s^2<0$ : col ;
+- $rt-s^2=0$ : on ne peut pas conclure.
+Les épreuves demandent $r$, $s$, $t$ aux points critiques sans toujours demander la nature : la donner prend une ligne.
+:end
+:demo le critère
+Au point critique, le DL d'ordre 2 s'écrit $f(x_0+h,y_0+k)-f(x_0,y_0)=\frac12\left(rh^2+2shk+tk^2\right)+\dots$ On [[second-degre|complète le carré]], pour $r\neq0$ :
+$$rh^2+2shk+tk^2=r\left(h+\frac srk\right)^2+\frac{rt-s^2}rk^2$$
+Si $rt-s^2>0$, les deux morceaux ont le signe de $r$ : l'expression garde ce signe dans toutes les directions, positif pour un minimum, négatif pour un maximum. Si $rt-s^2<0$, ils ont des signes opposés : on monte dans une direction, on descend dans l'autre, c'est un col.
+:end
+:ex Points critiques de $x^4+y^4-4xy$ (diapo 18, terminé)
+$f'_x=4x^3-4y=0$ et $f'_y=4y^3-4x=0$ donnent $y=x^3$ et $x=y^3$, donc [[produit-nul|$x^9=x$]] : $x\in\{-1,0,1\}$.
+La diapo s'arrête à « $x=-1,0,1$ et $y=-1,0,1$ ». Attention : cela ne fait pas neuf points. Comme $y=x^3$, il n'y en a que **trois** : $(-1,-1)$, $(0,0)$, $(1,1)$.
+Nature : $r=12x^2$, $s=-4$, $t=12y^2$. En $(0,0)$ : $rt-s^2=-16<0$, point selle. En $(\pm1,\pm1)$ (mêmes signes) : $144-16=128>0$ et $r=12>0$, minimum, avec $f=-2$.
+:end
+:lab relief?f=x^4+y^4-4*x*y&r=1.8 | Voir les deux cuvettes et le col
+:stop En un point critique, $r=2$, $s=3$, $t=2$. Nature ? Et avec $r=-2$, $s=0$, $t=-5$ ?
+$rt-s^2=4-9=-5<0$ : point selle, même si $r$ et $t$ sont positifs. Ensuite $rt-s^2=10>0$ et $r<0$ : maximum local.
+:end
+:mem Extremums et points critiques
+
+# 5. Sur la copie : l'exercice 1 de toutes les épreuves
+:thm Les cinq questions qui reviennent chaque année
+| Question | Ce que tu écris |
+| 1.1 Domaine | la condition ([[domaine|les quatre questions]]), puis l'ensemble en notation $D_f=\{(x,y)\in\mathbb R^2\mid\dots\}$ |
+| 1.2 Dérivées d'ordre 1 et 2 | « $y$ étant constant », $f'_x$ ; « $x$ étant constant », $f'_y$ ; puis les trois dérivées secondes et « égales, d'après Schwarz » |
+| 1.3 Différentielle | $df=f'_x\,dx+f'_y\,dy$, avec les expressions remplacées |
+| 1.4 Courbe de niveau | $f(x,y)=k$, $y$ en fonction de $x$, tableau de valeurs, tracé |
+| 1.5 Points où $f'_x=f'_y=0$ | l'équation la plus simple d'abord, puis substitution, puis la liste des **couples** |
+:end
+**Gagner du temps.** Avant de dériver, simplifie : $\ln\frac{xy-1}x=\ln\left(y-\frac1x\right)$ se dérive en deux lignes, le quotient de départ en huit.
+:stop Domaine de $f(x,y)=(x^2+y^2)e^{-x}$ : rédige la réponse en une phrase.
+« $x^2+y^2$ est un polynôme et l'exponentielle est définie sur $\mathbb R$ : il n'y a aucune condition, donc $D_f=\mathbb R^2$. » La justification compte autant que le résultat.
+:end
+:mem Méthode pour l'exercice 1
+
+# 6. Équations aux dérivées partielles par changement de variables
+Cette partie n'est pas dans les diapos, mais elle tombe dans le devoir de 2013 et dans les deux anciens TD de ton dossier « Sujets ».
+:thm La méthode {edp-chgt}
+On cherche $f(x,y)$. L'énoncé donne $u$ et $v$ ; on pose $f(x,y)=g(u,v)$. La **règle de la chaîne** (dérivée d'une composée, une contribution par variable intermédiaire) donne
+$$\frac{\partial f}{\partial x}=\frac{\partial g}{\partial u}\frac{\partial u}{\partial x}+\frac{\partial g}{\partial v}\frac{\partial v}{\partial x}\qquad \frac{\partial f}{\partial y}=\frac{\partial g}{\partial u}\frac{\partial u}{\partial y}+\frac{\partial g}{\partial v}\frac{\partial v}{\partial y}$$
+On remplace dans l'équation : il ne reste qu'une dérivée, par exemple $\frac{\partial g}{\partial v}=0$. On intègre, et la « constante » d'intégration est une **fonction** de l'autre variable.
+:end
+:ex Devoir 2013 : $2f'_x-f'_y=0$ avec $u=x+y$, $v=x+2y$
+$f'_x=g'_u+g'_v$ et $f'_y=g'_u+2g'_v$. Donc $2f'_x-f'_y=2g'_u+2g'_v-g'_u-2g'_v=g'_u$. L'équation devient $g'_u=0$ : $g$ ne dépend que de $v$, $g(u,v)=\varphi(v)$, et
+$$f(x,y)=\varphi(x+2y),\quad\varphi\text{ fonction dérivable quelconque.}$$
+Vérification : $f'_x=\varphi'$, $f'_y=2\varphi'$, donc $2\varphi'-2\varphi'=0$.
+:end
+:thm En polaires, deux raccourcis {edp-polaires}
+$$x\frac{\partial f}{\partial x}+y\frac{\partial f}{\partial y}=r\frac{\partial g}{\partial r}\qquad x\frac{\partial f}{\partial y}-y\frac{\partial f}{\partial x}=\frac{\partial g}{\partial\theta}$$
+:end
+:demo ces deux raccourcis
+Avec $x=r\cos\theta$, $y=r\sin\theta$ : $\frac{\partial g}{\partial r}=f'_x\cos\theta+f'_y\sin\theta$ ; en multipliant par $r$, $r\,g'_r=x f'_x+y f'_y$. Et $\frac{\partial g}{\partial\theta}=f'_x(-r\sin\theta)+f'_y(r\cos\theta)=-y f'_x+x f'_y$.
+:end
+:stop Résous $xf'_x+yf'_y=\sqrt{x^2+y^2}$ (devoir 2013, 3.b).
+En polaires, $r\,g'_r=r$, donc $g'_r=1$ (pour $r>0$) et $g=r+\varphi(\theta)$. Ainsi $f(x,y)=\sqrt{x^2+y^2}+\varphi(\theta)$, où $\varphi$ est une fonction quelconque de l'angle ; pour $x>0$, on peut l'écrire $\psi\left(\frac yx\right)$.
+:end
+:mem Équations aux dérivées partielles

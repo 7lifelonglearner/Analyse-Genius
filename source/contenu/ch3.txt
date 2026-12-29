@@ -1,0 +1,108 @@
+Une intégrale simple additionne des bandes et donne une aire. Une intégrale double additionne des colonnes et donne un volume, une masse, un moment d'inertie. Les diapos du Dr H. Fall traitent l'intégrale simple (rappel) puis l'intégrale double ; les triples, annoncées dans le titre du cours, n'ont pas de diapo : elles sont ajoutées ici parce que l'ancien TD en demande.
+
+:pre p4 p7 p8 p10 p11
+
+:fig colonnes | Le même geste en une et deux dimensions : on découpe, on additionne, puis on affine le découpage jusqu'à la limite.
+
+# 1. Intégrale simple : une aire, calculée par une primitive
+:old ana3 1
+:stop $\int_0^{2\pi}\sin x\,dx=0$. L'aire entre la courbe et l'axe est-elle nulle ?
+Non. L'intégrale compte **négativement** ce qui est sous l'axe : $+2$ sur $[0,\pi]$ et $-2$ sur $[\pi,2\pi]$. L'aire géométrique vaut $\int_0^{2\pi}|\sin x|dx=4$.
+:end
+:mem Intégrale simple
+
+# 2. Changement de variable dans une intégrale simple
+:old ana3 2
+:stop Dans $\int_0^1x\,e^{x^2}dx$, on pose $t=x^2$. Écris les trois modifications et le résultat.
+$dt=2x\,dx$ donc $x\,dx=\frac{dt}2$ ; $e^{x^2}=e^t$ ; les bornes 0 et 1 deviennent 0 et 1. Résultat : $\frac12\int_0^1e^tdt=\frac{e-1}2\approx0{,}859$.
+:end
+:mem Changement de variable
+
+# 3. Intégrale double sur un rectangle : Fubini
+:old ana3 3
+:att Les bornes et la variable vont ensemble
+La diapo 9 écrit $\int_0^1\int_3^5xy\,dx\,dy$ puis calcule la même chose dans les deux ordres sans dire quelle variable va de 3 à 5. Écris toujours les bornes sous la forme $\int_{x=0}^{1}\int_{y=3}^{5}$ : c'est ce que fait la diapo 10, et l'ambiguïté disparaît.
+:end
+:stop Calcule $\iint_{[0,2]\times[0,1]}(x+2y)\,dx\,dy$.
+$\int_0^1(x+2y)\,dy=x+1$, puis $\int_0^2(x+1)\,dx=2+2=4$.
+:end
+:mem Fubini sur un rectangle
+
+# 4. Fonctions à variables séparées
+:old ana3 4
+:mem Variables séparées
+
+# 5. Intégrale double sur un domaine quelconque
+:old ana3 5
+:thm Trouver les bornes sans se tromper {bornes}
+1. **Dessiner** le domaine et noter l'équation de chaque côté ([[courbes-plan|courbes à reconnaître]], [[region|régions]]).
+2. Choisir l'ordre. Tranche verticale : $x$ a des bornes fixes, $y$ va de la courbe du bas à celle du haut.
+3. La variable **extérieure** a toujours des bornes numériques.
+4. Si l'intégrale intérieure est impossible, ou si le domaine se coupe en deux, essayer l'autre ordre.
+5. Contrôler avec $f=1$ : on doit retrouver l'aire du domaine.
+:end
+:lab domaine?d=parabole | Faire balayer le domaine par les tranches
+:stop Écris $\iint_Df$ sur le triangle $O$, $A(1,0)$, $B(0,1)$ dans les deux ordres.
+La droite $(AB)$ : $x+y=1$. Tranches verticales : $\int_0^1\left(\int_0^{1-x}f\,dy\right)dx$. Tranches horizontales : $\int_0^1\left(\int_0^{1-y}f\,dx\right)dy$. Avec $f=1$, les deux donnent $\frac12$.
+:end
+:mem Domaine quelconque
+
+# 6. Changement de variables et jacobien
+:old ana3 6
+:thm Le raccourci du jacobien inverse {jacobien-inverse}
+Si l'énoncé donne $u$ et $v$ en fonction de $x$ et $y$, il est souvent plus rapide de calculer $J'=\begin{vmatrix}\frac{\partial u}{\partial x}&\frac{\partial u}{\partial y}\\\frac{\partial v}{\partial x}&\frac{\partial v}{\partial y}\end{vmatrix}$. Alors $dx\,dy=\dfrac1{|J'|}du\,dv$.
+:end
+:ex Devoir 2013, 4.b : un parallélogramme devient un rectangle
+$D$ est limité par $y=x$, $y=2x$, $y=x+1$, $y=2x-2$. On pose $u=y-x$ et $v=2x-y$ : les droites deviennent $u=0$, $u=1$, $v=0$, $v=2$.
+$J'=\begin{vmatrix}-1&1\\2&-1\end{vmatrix}=1-2=-1$, donc $dx\,dy=du\,dv$. Alors $\iint_D(2x-y)^2dx\,dy=\int_0^1du\int_0^2v^2dv=\frac83$.
+:end
+:stop Pour $x=au$ et $y=bv$, que vaut le jacobien ? En déduire l'aire de l'ellipse $\frac{x^2}{a^2}+\frac{y^2}{b^2}\le1$.
+$J=\begin{vmatrix}a&0\\0&b\end{vmatrix}=ab$. L'ellipse devient le disque unité $u^2+v^2\le1$, d'aire $\pi$ : l'aire de l'ellipse est $\pi ab$.
+:end
+:mem Jacobien
+
+# 7. Coordonnées polaires
+:old ana3 7
+:att Trois oublis en polaires
+Oublier le facteur $r$ ; laisser traîner un $x$ ou un $y$ ; prendre de mauvais angles : un disque entier demande $\theta\in[0,2\pi]$, un quart de disque $[0,\frac\pi2]$.
+:end
+:lab domaine?d=anneau | Le quart d'anneau de la diapo 18
+:stop Calcule $\iint_D(x^2+y^2)\,dx\,dy$ sur le disque de rayon $a$.
+$\int_0^{2\pi}d\theta\int_0^ar^2\cdot r\,dr=2\pi\cdot\frac{a^4}4=\frac{\pi a^4}2$. C'est le moment d'inertie polaire d'une section circulaire pleine.
+:end
+:mem Coordonnées polaires
+
+# 8. Intégrales triples (ajout : pas de diapo)
+:thm Fubini en trois dimensions
+$$\iiint_Df\,dx\,dy\,dz=\iint_{D_{xy}}\left(\int_{z_1(x,y)}^{z_2(x,y)}f\,dz\right)dx\,dy$$
+On intègre d'abord en $z$, entre la surface du bas et celle du haut ; il reste une intégrale double sur l'**ombre** $D_{xy}$ du solide au sol. Avec $f=1$, on obtient le volume.
+:end
+:thm Cylindriques et sphériques {spheriques}
+Cylindriques : $x=r\cos\theta$, $y=r\sin\theta$, $z=z$, et $dx\,dy\,dz=r\,dr\,d\theta\,dz$.
+Sphériques : $x=\rho\sin\varphi\cos\theta$, $y=\rho\sin\varphi\sin\theta$, $z=\rho\cos\varphi$ ($\varphi$ compté depuis l'axe $Oz$, de 0 à $\pi$), et $dx\,dy\,dz=\rho^2\sin\varphi\,d\rho\,d\varphi\,d\theta$.
+:end
+:ex Volume du tétraèdre $x,y,z\ge0$, $x+y+z\le1$
+$\int_0^1\int_0^{1-x}(1-x-y)\,dy\,dx=\int_0^1\frac{(1-x)^2}2dx=\frac16$. On retrouve $\frac13\times$ base $\times$ hauteur $=\frac13\cdot\frac12\cdot1$.
+:end
+:ex Volume d'une boule de rayon $R$
+$\int_0^{2\pi}d\theta\int_0^\pi\sin\varphi\,d\varphi\int_0^R\rho^2d\rho=2\pi\times2\times\frac{R^3}3=\frac43\pi R^3$.
+:end
+:stop Quelles sont les bornes en sphériques du huitième de boule où $x,y,z\ge0$ ?
+$0\le\rho\le R$, $0\le\varphi\le\frac\pi2$ (au-dessus du plan $z=0$), $0\le\theta\le\frac\pi2$ (premier quadrant).
+:end
+:mem Intégrales triples
+
+# 9. À quoi ça sert : aire, centre de gravité, moments d'inertie
+:thm Les intégrales d'une section $S$ {inertie}
+$$\text{Aire}=\iint_SdS\qquad y_G=\frac1{\text{Aire}}\iint_Sy\,dS$$
+$$I_z=\iint_Sy^2dS\qquad I_y=\iint_Sz^2dS\qquad I_p=\iint_S(y^2+z^2)dS=I_y+I_z$$
+:end
+:ex Examen 2024-2025, exercice 4 : rectangle de 20 cm (selon $y$) sur 10 cm (selon $z$), centré en $O$
+$I_z=\int_{-5}^5dz\int_{-10}^{10}y^2dy=10\times\frac{2\times10^3}3=\frac{20\,000}3\approx6\,667$ cm⁴.
+$I_y=\int_{-10}^{10}dy\int_{-5}^5z^2dz=20\times\frac{2\times5^3}3=\frac{5\,000}3\approx1\,667$ cm⁴.
+On retrouve $\frac{bh^3}{12}$ : la dimension au **cube** est celle qui est perpendiculaire à l'axe. Posée sur chant, la section est quatre fois plus raide.
+:end
+:stop Pourquoi un tube résiste-t-il presque autant à la torsion qu'un rond plein du même diamètre ?
+Parce que $I_p=\iint r^2dS$ pondère chaque élément par le **carré** de sa distance au centre. La matière du cœur compte peu : avec $d=\frac D2$, on enlève 25 % de la matière et seulement $\left(\frac12\right)^4\approx6\,\%$ de l'inertie.
+:end
+:mem Aires et inerties
