@@ -8,7 +8,8 @@ from site_conf import NOM, PREFIXE, SCRIPTS
 ART='--artifact' in sys.argv; O=os.path.abspath(sys.argv[sys.argv.index('--artifact')+1])+'/' if ART else R
 rd=lambda f: open(S+f,encoding='utf8').read()
 def wr(f,t): os.makedirs(os.path.dirname(O+f) or '.',exist_ok=True); open(O+f,'w',encoding='utf8').write(t)
-d=build_data.data(); m=S+'pdf/meta.json'; d['pdf']=json.load(open(m)) if os.path.exists(m) else {}
+d=build_data.data(); m=S+'fiches/meta.json'; d['pdf']=json.load(open(m)) if os.path.exists(m) else {}
+d['fiches']=json.load(open(S+'fiches/fiches.json',encoding='utf8'))
 if not ART: d['site']=1 # les PDF sont de vrais fichiers
 wr('donnees.js','window.__MS_DATA='+json.dumps(d,ensure_ascii=False,separators=(',',':')).replace('</script','<\\/script')+';\n')
 wr('app.js',''.join(rd(f)+'\n' for f in SCRIPTS)); shutil.copyfile(S+'style.css',O+'style.css')

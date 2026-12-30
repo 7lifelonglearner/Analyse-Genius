@@ -1,7 +1,7 @@
 // Hors ligne : l'appli est gardée dès la première visite, les images du cours ensuite, chaque PDF dès qu'il a été téléchargé une fois.
 // Fichier produit par source/build.py à partir de source/sw.modele.js.
-const P = 'ana', PAGE = `${P}-page-e2b1db35c3`, IMG = `${P}-img-e3b0c44298`, PDF = `${P}-pdf`;
-const BASE = ["katex.css?v=4570ee4b4d", "style.css?v=4570ee4b4d", "katex.js?v=4570ee4b4d", "donnees.js?v=4570ee4b4d", "app.js?v=4570ee4b4d", "polices/gabarito-latin-wght-normal.woff2", "polices/w-com.woff2", "textures/t0.webp", "textures/t0n.webp", "textures/t1.webp", "textures/t1n.webp", "textures/t2.webp", "textures/t3.webp", "textures/t3n.webp", "textures/t4.webp", "textures/t5.webp", "textures/t5n.webp", "icones/icone-180.png", "icones/icone-192.png", "icones/icone-512.png", "manifest.webmanifest"];
+const P = 'ana', PAGE = `${P}-page-535aa78363`, IMG = `${P}-img-e3b0c44298`, PDF = `${P}-pdf`;
+const BASE = ["katex.css?v=1c8f1540b7", "style.css?v=1c8f1540b7", "katex.js?v=1c8f1540b7", "donnees.js?v=1c8f1540b7", "app.js?v=1c8f1540b7", "polices/gabarito-latin-wght-normal.woff2", "polices/w-com.woff2", "textures/t0.webp", "textures/t0n.webp", "textures/t1.webp", "textures/t1n.webp", "textures/t2.webp", "textures/t3.webp", "textures/t3n.webp", "textures/t4.webp", "textures/t5.webp", "textures/t5n.webp", "icones/icone-180.png", "icones/icone-192.png", "icones/icone-512.png", "manifest.webmanifest"];
 const IMAGES = [];
 self.addEventListener('install', (e) => {
   e.waitUntil(caches.open(PAGE).then((c) => c.addAll(['./'].concat(BASE).map((u) => new Request(u, { cache: 'reload' })))).then(() => self.skipWaiting()));

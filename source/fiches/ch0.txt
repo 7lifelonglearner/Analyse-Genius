@@ -1,0 +1,47 @@
+# Les bases à réactiver
+idee: En Analyse, on perd rarement ses points sur l'idée du chapitre. On les perd sur une dérivée de composée oubliée, un $\ln$ mal simplifié, un signe dans une factorisation.
+idee: Cette fiche rassemble ces gestes. Garde-la à côté de toi pendant les exercices.
+fig: cercle_trigo :: Cosinus en abscisse, sinus en ordonnée. Toujours en **radians**.
+def: Domaine de définition :: Ensemble des valeurs pour lesquelles la fonction existe. Dénominateur $\neq0$, contenu d'une racine $\ge0$, contenu d'un $\ln$ $>0$, contenu d'un arcsin ou arccos dans $[-1,1]$.
+def: Fonction paire, impaire :: **Paire** : $f(-x)=f(x)$. **Impaire** : $f(-x)=-f(x)$, et son intégrale sur $[-a,a]$ est nulle.
+def: Primitive de $f$ :: Fonction $F$ telle que $F'=f$. Deux primitives diffèrent d'une constante.
+def: Forme indéterminée :: Limite qu'on ne peut pas lire directement : $\frac00$, $\frac\infty\infty$, $0\times\infty$, $\infty-\infty$, $1^\infty$, $0^0$, $\infty^0$. Il faut transformer.
+def: Équivalents $f\sim g$ :: $f/g\to1$. Permis dans un produit ou un quotient, **jamais** dans une somme.
+def: Coordonnées polaires :: Un point repéré par sa distance $r\ge0$ à l'origine et son angle $\theta$ avec l'axe $Ox$.
+for: Second degré :: \Delta=b^2-4ac\qquad x=\frac{-b\pm\sqrt\Delta}{2a} :: Somme des racines : $-b/a$. Produit : $c/a$. Si $\Delta<0$ : $x=\frac{-b\pm i\sqrt{-\Delta}}{2a}$.
+for: Logarithme :: \ln(ab)=\ln a+\ln b\qquad\ln\frac ab=\ln a-\ln b\qquad\ln(a^n)=n\ln a :: $a,b>0$.
+for: Exponentielle :: e^{a+b}=e^ae^b\qquad e^{\ln u}=u\qquad e^{-\ln u}=\frac1u :: $u>0$.
+for: Dérivées :: (uv)'=u'v+uv'\qquad\left(\frac uv\right)'=\frac{u'v-uv'}{v^2}\qquad\big(f(u)\big)'=u'\,f'(u) :: 
+for: Composées :: (e^u)'=u'e^u\qquad(\ln u)'=\frac{u'}{u}\qquad(u^n)'=n\,u'\,u^{n-1} :: 
+for: Intégration par parties :: \int_a^bu\,v'\,dx=\big[uv\big]_a^b-\int_a^bu'\,v\,dx :: 
+for: Primitives composées :: \int\frac{u'}{u}=\ln|u|\qquad\int u'e^u=e^u\qquad\int u'u^n=\frac{u^{n+1}}{n+1} :: $n\neq-1$.
+for: Trigonométrie :: \cos^2x=\frac{1+\cos2x}{2}\qquad\sin^2x=\frac{1-\cos2x}{2}\qquad\sin2x=2\sin x\cos x :: $\cos^2x+\sin^2x=1$.
+for: Limites en 0 :: \frac{\sin x}{x}\to1\qquad\frac{e^x-1}{x}\to1\qquad\frac{\ln(1+x)}{x}\to1 :: 
+for: Croissances comparées :: \frac{e^x}{x^n}\to+\infty\qquad\frac{\ln x}{x^\alpha}\to0 :: En $+\infty$, avec $\alpha>0$.
+for: Polaires, Euler :: x=r\cos\theta\qquad y=r\sin\theta\qquad e^{i\theta}=\cos\theta+i\sin\theta :: $x^2+y^2=r^2$.
+tab: = Dérivées et primitives
+tab: Fonction | Dérivée | Primitive
+tab: $x^\alpha$ | $\alpha x^{\alpha-1}$ | $\frac{x^{\alpha+1}}{\alpha+1}$, si $\alpha\neq-1$
+tab: $1/x$ | $-1/x^2$ | $\ln\lvert x\rvert$
+tab: $\ln x$ | $1/x$ | $x\ln x-x$
+tab: $e^{ax}$ | $a\,e^{ax}$ | $e^{ax}/a$
+tab: $\sin x$ | $\cos x$ | $-\cos x$
+tab: $\cos x$ | $-\sin x$ | $\sin x$
+tab: $\tan x$ | $1+\tan^2x$ | $-\ln\lvert\cos x\rvert$
+tab: $1/(1+x^2)$ | $-2x/(1+x^2)^2$ | $\arctan x$
+pas: Équation : tout du même côté, puis **factorise**. Un produit est nul si l'un de ses facteurs est nul.
+pas: Inéquation : tableau de signes. Multiplier par un nombre négatif renverse le sens.
+pas: Limite avec des racines : quantité conjuguée. Limite avec une somme : développement limité.
+pas: Fraction $\frac{1}{(x-a)(x-b)}$ : coupe-la en $\frac{1}{a-b}\left(\frac{1}{x-a}-\frac{1}{x-b}\right)$.
+pas: Primitive trouvée : **dérive-la** pour vérifier.
+piege: $\ln(a+b)$, $\sqrt{a^2+b^2}$ et $\frac{1}{a+b}$ ne se simplifient pas.
+piege: Diviser par $x$ fait perdre la solution $x=0$.
+piege: $e^{-\ln x}=\frac1x$, pas $-x$.
+piege: $\frac{xy-1}{x}>0$ ne donne $xy>1$ que si $x>0$. Si $x<0$, c'est $xy<1$.
+ex: $\int xe^{2x}dx$ : $u=x$, $v'=e^{2x}$, donc $u'=1$ et $v=\frac{e^{2x}}{2}$. On trouve $\frac{xe^{2x}}{2}-\int\frac{e^{2x}}{2}dx=\mathbf{\left(\frac x2-\frac14\right)e^{2x}}+k$.
+ex: $x^3=y$ et $y^3=x$ : $x^9=x$, donc $x(x^8-1)=0$ et $x\in\{0,1,-1\}$. Les couples sont $\mathbf{(0,0)}$, $\mathbf{(1,1)}$ et $\mathbf{(-1,-1)}$.
+q: Dérivée de $\sin(x^2)$ ? :: $2x\cos(x^2)$.
+q: Domaine de $\ln(x-1)$ ? :: $x>1$.
+q: Primitive de $\frac{x}{x^2+1}$ ? :: $\frac12\ln(x^2+1)$.
+q: Que vaut $\frac{x}{x+1}$ sous une forme facile à intégrer ? :: $1-\frac{1}{x+1}$.
+q: $\sin x\sim x$ et $\tan x\sim x$. Peut-on en déduire la limite de $\frac{\tan x-\sin x}{x^3}$ ? :: Non. Une différence demande un développement limité. La limite est $\frac12$.

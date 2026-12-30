@@ -1,0 +1,42 @@
+# Les fonctions de plusieurs variables
+idee: $z=f(x,y)$ est un **relief** : à chaque point du plan correspond une altitude. La carte de ce relief, ce sont les courbes de niveau. Serrées, la pente est raide.
+idee: Pour dériver, on **fige** une variable et on dérive l'autre. Aux sommets et aux creux, les deux dérivées partielles sont nulles : on cherche ces points, puis on décide leur nature.
+fig: niveau :: Courbes de niveau de $z=x^2+y^2$ : des cercles de rayon $\sqrt k$, de plus en plus serrés.
+fig: nature :: En un point critique : creux, sommet ou col. Le col monte dans une direction et descend dans l'autre.
+def: Fonction de deux variables :: Règle qui associe à chaque couple $(x,y)$ de $D$ un réel unique $z=f(x,y)$. $D$ est son **domaine**.
+def: Graphe :: Surface formée des points $(x,y,z)$ tels que $z=f(x,y)$.
+def: Courbe de niveau $k$ :: Ensemble des points $(x,y)$ du domaine où $f(x,y)=k$.
+def: Dérivée partielle :: Dérivée de $f$ par rapport à une variable, l'autre étant constante.
+def: Différentielle :: Variation de $f$ au premier ordre quand $x$ varie de $dx$ et $y$ de $dy$. Sert aux calculs d'erreur.
+def: Extremum local :: Maximum ou minimum dans un voisinage du point. **Global** : sur tout le domaine.
+def: Point critique :: Point où $\frac{\partial f}{\partial x}=0$ **et** $\frac{\partial f}{\partial y}=0$ (ou bien où l'une des deux n'existe pas).
+def: Col, ou point selle :: Point critique qui n'est ni un maximum ni un minimum.
+for: Dérivée partielle :: \frac{\partial f}{\partial x}(a,b)=\lim_{h\to0}\frac{f(a+h,b)-f(a,b)}{h} :: $y$ reste égal à $b$.
+for: Théorème de Schwarz :: \frac{\partial^2f}{\partial x\,\partial y}=\frac{\partial^2f}{\partial y\,\partial x} :: Si les dérivées secondes sont continues.
+for: Différentielle :: df=\frac{\partial f}{\partial x}\,dx+\frac{\partial f}{\partial y}\,dy :: Un terme de plus par variable de plus.
+for: Dérivées secondes :: r=\frac{\partial^2f}{\partial x^2}\qquad s=\frac{\partial^2f}{\partial x\,\partial y}\qquad t=\frac{\partial^2f}{\partial y^2} :: À calculer au point critique.
+for: Règle de la chaîne :: \frac{\partial f}{\partial x}=\frac{\partial g}{\partial u}\frac{\partial u}{\partial x}+\frac{\partial g}{\partial v}\frac{\partial v}{\partial x} :: Avec $f(x,y)=g(u,v)$. De même pour $y$.
+for: En polaires :: x\frac{\partial f}{\partial x}+y\frac{\partial f}{\partial y}=r\frac{\partial g}{\partial r}\qquad x\frac{\partial f}{\partial y}-y\frac{\partial f}{\partial x}=\frac{\partial g}{\partial\theta} :: 
+tab: = Nature d'un point critique (critère de Monge, absent des diapos)
+tab: Signe de $rt-s^2$ | Signe de $r$ | Nature
+tab: positif | $r>0$ | **minimum** local
+tab: positif | $r<0$ | **maximum** local
+tab: négatif | peu importe | **col**
+tab: nul | peu importe | on ne peut pas conclure
+pas: **Domaine** : écris les conditions, puis $D_f=\{(x,y)\in\mathbb R^2\mid\dots\}$, et dessine la région.
+pas: **Dérivées** : « $y$ étant constant », puis « $x$ étant constant ». Puis les secondes, « égales d'après Schwarz ».
+pas: **Différentielle** : remplace les dérivées dans $df$.
+pas: **Courbe de niveau** : $f(x,y)=k$, isole $y$, tableau de valeurs, tracé dans le domaine.
+pas: **Points critiques** : l'équation la plus simple d'abord, substitution, liste des **couples**, puis $rt-s^2$.
+piege: Point critique ne veut pas dire extremum : $x^2-y^2$ a un col en $(0,0)$.
+piege: Trois valeurs de $x$ et trois de $y$ ne font pas neuf points : garde les couples qui vérifient les deux équations.
+piege: En dérivant par rapport à $x$, un terme qui ne contient que $y$ disparaît.
+piege: Équation aux dérivées partielles : la « constante » d'intégration est une **fonction** de l'autre variable.
+ex: $f=x^4+y^4-4xy$. $4x^3-4y=0$ et $4y^3-4x=0$ donnent $y=x^3$ et $x^9=x$ : les points sont $(0,0)$, $(1,1)$ et $(-1,-1)$. $r=12x^2$, $s=-4$, $t=12y^2$.
+ex+: En $(0,0)$ : $rt-s^2=-16$ : **col**. En $(1,1)$ et $(-1,-1)$ : $144-16=128$ et $r=12$ : **minimum**, avec $f=\mathbf{-2}$.
+ex: Rectangle de 20 cm sur 10 cm, mesuré à 1 mm près : $dA=y\,dx+x\,dy=10\times0{,}1+20\times0{,}1=\mathbf{3}$ **cm²**, soit 1,5 % de l'aire.
+q: $f=x^3e^y$ : que vaut $\frac{\partial^2f}{\partial x\,\partial y}$ ? :: $3x^2e^y$.
+q: Domaine de $\sqrt{4-x^2-y^2}$ ? :: Le disque de centre $O$ et de rayon 2, bord compris.
+q: Que valent les dérivées partielles à un sommet lisse, à l'intérieur du domaine ? :: Zéro toutes les deux.
+q: $rt-s^2=5$ et $r=-2$ : quelle nature ? :: Un maximum local.
+q: $\frac{\partial g}{\partial u}=0$ : que vaut $g(u,v)$ ? :: $\varphi(v)$, une fonction quelconque de $v$ seul.

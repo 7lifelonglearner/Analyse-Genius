@@ -1,0 +1,42 @@
+# Les développements limités
+idee: Un polynôme se calcule à la main. $\sin x$ ou $\sqrt{1+x}$, non. **Près d'un point**, on remplace donc la fonction par un polynôme qui a la même valeur, la même pente, la même courbure.
+idee: Plus l'ordre est élevé, meilleure est l'approximation, mais elle reste **locale**. En génie civil, l'ordre 1 est partout : petites déformations, petits angles.
+fig: sinus_dl :: $\sin x$ et ses développements. Tout colle près de 0, tout se sépare en s'éloignant.
+def: Développement limité à l'ordre $n$ :: Écriture de $f$, près d'un point, comme un polynôme de degré $n$ au plus, plus un reste négligeable.
+def: $o(x^n)$ :: Reste négligeable devant $x^n$ : son quotient par $x^n$ tend vers 0. Le Dr Fall écrit $x^n\varepsilon(x)$, avec $\varepsilon(x)\to0$ : c'est la même chose.
+def: Partie régulière :: Le polynôme du développement, sans le reste.
+def: Linéariser :: Garder seulement l'ordre 1, et dire quel terme on néglige.
+def: Unicité :: Une fonction a un seul développement d'ordre $n$ en un point, quelle que soit la méthode.
+def: Parité :: Fonction paire : seulement des puissances paires. Fonction impaire : seulement des puissances impaires.
+for: Taylor en 0 :: f(x)=f(0)+f'(0)\,x+\frac{f''(0)}{2!}x^2~~{}+\dots+\frac{f^{(n)}(0)}{n!}x^n+o(x^n) :: $f$ dérivable $n$ fois en 0.
+for: Taylor en $x_0$ :: f(x)=f(x_0)+f'(x_0)(x-x_0)~~{}+\frac{f''(x_0)}{2!}(x-x_0)^2+\dots :: Reste : $o\big((x-x_0)^n\big)$.
+for: Exponentielle :: e^x=1+x+\frac{x^2}{2!}+\frac{x^3}{3!}+\dots+\frac{x^n}{n!}+o(x^n) :: 
+for: Sinus :: \sin x=x-\frac{x^3}{3!}+\frac{x^5}{5!}+o(x^6) :: $\mathrm{sh}\,x$ : la même chose, sans signe moins.
+for: Cosinus :: \cos x=1-\frac{x^2}{2!}+\frac{x^4}{4!}+o(x^5) :: $\mathrm{ch}\,x$ : la même chose, sans signe moins.
+for: Inverse :: \frac{1}{1-x}=1+x+x^2+\dots+x^n+o(x^n) :: Pour $\frac{1}{1+x}$, les signes alternent.
+for: Logarithme :: \ln(1+x)=x-\frac{x^2}{2}+\frac{x^3}{3}-\frac{x^4}{4}+o(x^4) :: 
+for: Puissance :: (1+x)^\alpha=1+\alpha x+\frac{\alpha(\alpha-1)}{2!}x^2+o(x^2) :: $\sqrt{1+x}=1+\frac x2-\frac{x^2}{8}+o(x^2)$.
+for: Tangente, arctangente :: \tan x=x+\frac{x^3}{3}+o(x^4)\qquad\arctan x=x-\frac{x^3}{3}+o(x^4) :: 
+tab: = Quelle opération, quel ordre
+tab: Tu veux | Tu fais | Attention
+tab: $f+g$, $f\times g$ | chaque DL à l'ordre $n$, puis tronquer | jette tout ce qui dépasse $x^n$
+tab: $g(f(x))$ | remplacer $u$ par le DL de $f$ | il faut $f(x)\to0$
+tab: $f/g$ avec $x^q$ en bas | développer à l'ordre $n+q$ | simplifier par $x^q$, puis diviser
+tab: une primitive | intégrer le DL et ajouter $F(0)$ | on gagne un ordre
+tab: $f(x)^{g(x)}$ | passer à $e^{g\ln f}$ | il faut $f(x)>0$
+pas: Écris le point et l'ordre. Si le point n'est pas 0, pose $x=a+u$, avec $u\to0$.
+pas: Choisis l'ordre des morceaux ($n$, ou $n+q$ s'il y a une division).
+pas: Écris chaque DL usuel **avec son reste**, puis calcule et tronque.
+pas: Limite $\frac00$ : premier terme non nul en haut, $a_px^p$, et en bas, $b_qx^q$. Si $p=q$, la limite est $a_p/b_q$.
+pas: Contrôle : parité, valeur en 0, essai à la calculatrice avec $x=0{,}1$.
+piege: Les factorielles sont dans $e^x$, $\sin$ et $\cos$. **Pas** dans $\ln(1+x)$ ni $\arctan$.
+piege: $e^{\cos x}$ : $\cos x\to1$, pas 0. Écris $e\cdot e^{\cos x-1}$.
+piege: Diviser par $x^q$ fait perdre $q$ ordres.
+piege: Écrire $\sin x=x$ est faux. Écris $\sin x=x+o(x^2)$, ou $\sin x\approx x$.
+ex: $\displaystyle\lim_{x\to0}\frac{e^{x^2}-\cos x}{x^2}$ : $e^{x^2}=1+x^2+o(x^2)$ et $\cos x=1-\frac{x^2}{2}+o(x^2)$. Le haut vaut $\frac32x^2+o(x^2)$ : la limite est $\mathbf{\frac32}$.
+ex: Barre en traction : $\lambda=\sqrt{1+2\varepsilon}=1+\frac12(2\varepsilon)+o(\varepsilon)\approx\mathbf{1+\varepsilon}$. L'allongement relatif est $\varepsilon$ : c'est l'hypothèse des petites déformations.
+q: Que vaut $\ln(1-x)$ à l'ordre 2 ? :: $-x-\frac{x^2}{2}+o(x^2)$.
+q: Le DL de $\cos x$ peut-il contenir $x^3$ ? :: Non : $\cos$ est paire.
+q: À quel ordre développer pour $\frac{\ln(1+x)}{\sin x}$ à l'ordre 3 ? :: À l'ordre 4, car $\sin x$ commence par $x$.
+q: $\lim(1+x)^{1/x}$ en 0 ? :: $e$, car $\frac{\ln(1+x)}{x}\to1$.
+q: D'où vient le $n!$ de la formule de Taylor ? :: Dériver $x^n$ exactement $n$ fois donne $n!$.

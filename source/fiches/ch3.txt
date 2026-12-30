@@ -1,0 +1,36 @@
+# Les intégrales simples et multiples
+idee: Intégrer, c'est **additionner une infinité de petits morceaux**. Une intégrale simple donne une aire, une intégrale double un volume, et avec $f=1$ une intégrale double donne une aire.
+idee: Une intégrale double se calcule comme deux intégrales simples emboîtées. Tout le travail est dans les **bornes** : dessine le domaine avant de calculer.
+fig: tranche :: Tranche verticale : $x$ est fixé, $y$ va de la courbe du bas à celle du haut.
+fig: polaire :: Le petit carreau polaire a pour côtés $dr$ et $r\,d\theta$. Son aire est $r\,dr\,d\theta$.
+def: Intégrale de $f$ sur $[a,b]$ :: Si $f\ge0$, aire comprise entre le graphe, l'axe des abscisses et les droites $x=a$ et $x=b$.
+def: Primitive :: Fonction $F$ telle que $F'=f$ sur l'intervalle.
+def: Intégrale double :: Si $f\ge0$, volume compris entre le domaine $D$ et la surface $z=f(x,y)$.
+def: Fonction à variables séparées :: Fonction de la forme $g(x)\,h(y)$.
+def: Jacobien :: Déterminant des dérivées partielles d'un changement de variables. $|J|$ dit de combien les aires sont multipliées.
+def: Centre de gravité, moment quadratique :: Position moyenne de la surface. Intégrale du carré de la distance à un axe : la raideur en flexion.
+for: Calcul par une primitive :: \int_a^bf(x)\,dx=F(b)-F(a) :: Borne du **haut** moins borne du bas.
+for: Changement de variable :: \int_a^bf(x)\,dx=\int_\alpha^\beta f(\varphi(t))\,\varphi'(t)\,dt :: Avec $x=\varphi(t)$, $a=\varphi(\alpha)$, $b=\varphi(\beta)$.
+for: Fubini, tranches verticales :: \iint_Df\,dx\,dy=\int_a^b\left(\int_{c(x)}^{d(x)}f\,dy\right)dx :: Horizontales : on échange les rôles de $x$ et $y$.
+for: Variables séparées :: \iint g(x)\,h(y)\,dx\,dy~~{}=\int_a^bg(x)\,dx\times\int_c^dh(y)\,dy :: Seulement si $D$ est un **rectangle**.
+for: Jacobien :: J=\begin{vmatrix}\frac{\partial x}{\partial u}&\frac{\partial x}{\partial v}\\[3pt]\frac{\partial y}{\partial u}&\frac{\partial y}{\partial v}\end{vmatrix}\qquad dx\,dy=|J|\,du\,dv :: Si l'énoncé donne $u$ et $v$ : $dx\,dy=\frac{1}{|J'|}\,du\,dv$, avec $J'$ calculé dans l'autre sens.
+for: Polaires :: x=r\cos\theta\qquad y=r\sin\theta\qquad dx\,dy=r\,dr\,d\theta :: $x^2+y^2=r^2$.
+for: Cylindriques, sphériques :: dV=r\,dr\,d\theta\,dz\qquad dV=\rho^2\sin\varphi\,d\rho\,d\varphi\,d\theta :: $\varphi$ compté depuis $Oz$, de 0 à $\pi$.
+for: Aire, centre de gravité :: A=\iint_SdS\qquad y_G=\frac1A\iint_Sy\,dS :: 
+for: Moments quadratiques :: I_z=\iint_Sy^2\,dS\qquad I_y=\iint_Sz^2\,dS\qquad I_p=I_y+I_z :: Rectangle : $\frac{bh^3}{12}$. Tube : $I_p=\frac{\pi(D^4-d^4)}{32}$.
+pas: **Dessine** le domaine et note l'équation de chaque côté.
+pas: Disque, anneau ou $x^2+y^2$ : passe en **polaires**. Bords parallèles : pose $u$ et $v$.
+pas: Sinon, choisis l'ordre. La variable **extérieure** a des bornes numériques.
+pas: Intègre d'abord à l'intérieur, l'autre variable étant constante. Écris « $y=$ » dans les crochets.
+pas: Si l'intérieur est impossible, change l'ordre. Contrôle avec $f=1$ : tu dois retrouver l'aire.
+piege: Oublier le $r$ de $r\,dr\,d\theta$.
+piege: Changer la variable sans changer les **bornes**, ou oublier $\varphi'(t)$.
+piege: Séparer $\cos(x+y)$, ou séparer sur un triangle : interdit.
+piege: Deux coquilles des diapos : lis $F(b)-F(a)$ à la diapo 3, et $\frac{4}{21}$, pas $\frac{2}{15}$, à la diapo 14.
+ex: $D$ entre $y=x^2$ et $y=1$, $f=x^2y$ : $\displaystyle\int_{-1}^1x^2\left[\frac{y^2}{2}\right]_{y=x^2}^{y=1}dx=\frac12\int_{-1}^1(x^2-x^6)\,dx=\frac12\left(\frac23-\frac27\right)=\mathbf{\frac{4}{21}}$.
+ex: Quart d'anneau $2\le r\le3$ : $\displaystyle\iint\frac{dx\,dy}{1+x^2+y^2}=\frac\pi2\int_2^3\frac{r\,dr}{1+r^2}=\frac\pi4\ln\frac{10}{5}=\mathbf{\frac\pi4\ln2}\approx0{,}544$.
+q: Que donne $\iint_D1\,dx\,dy$ ? :: L'aire de $D$.
+q: Quels angles pour un disque entier ? :: $\theta$ de 0 à $2\pi$.
+q: $x=2u$, $y=3v$ : que vaut $dx\,dy$ ? :: $6\,du\,dv$.
+q: Pourquoi intégrer $e^{x^2}$ d'abord en $y$ ? :: $e^{x^2}$ n'a pas de primitive usuelle en $x$. En $y$, c'est une constante.
+q: Quelle dimension est au cube dans $\frac{bh^3}{12}$ ? :: Celle qui est perpendiculaire à l'axe.

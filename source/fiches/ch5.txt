@@ -1,0 +1,41 @@
+# Les méthodes numériques
+idee: Beaucoup d'intégrales et de grands systèmes ne se résolvent pas à la main. On accepte une réponse **approchée**, à condition de savoir **estimer l'erreur** et de pouvoir la réduire.
+idee: Trois outils : l'**interpolation** (un polynôme par des points de mesure), l'**intégration numérique** (des petites aires simples) et la résolution de **systèmes** (en une fois, ou par approches successives).
+fig: trapeze :: Trapèzes : on remplace la courbe par des segments. L'aire manquante est l'erreur.
+def: Interpolation :: Trouver une fonction simple qui passe exactement par des points donnés.
+def: Nœuds, pas $h$ :: Points où l'on connaît la fonction. Le pas est la distance entre deux nœuds voisins : $h=\frac{b-a}{n}$. $m_i$ est le **milieu** du morceau $[x_i,x_{i+1}]$.
+def: Ordre d'une méthode :: Méthode d'ordre $p$ : l'erreur se comporte comme $C\,h^p$. Diviser $h$ par 2 divise l'erreur par $2^p$.
+def: Méthode directe, itérative :: **Directe** : résultat en un nombre fixé d'opérations (Gauss, Cholesky). **Itérative** : on améliore une approximation jusqu'à la précision voulue (Jacobi, Gauss-Seidel).
+def: Rayon spectral $\rho$ :: Plus grand module des valeurs propres de la matrice d'itération. La méthode converge pour tout départ si et seulement si $\rho<1$.
+def: Diagonale strictement dominante :: Sur chaque ligne, $|a_{ii}|$ dépasse la somme des autres valeurs absolues.
+for: Lagrange :: P(x)=\sum_{i=0}^ny_i\,L_i(x)\qquad L_i(x)=\prod_{j\neq i}\frac{x-x_j}{x_i-x_j} :: $L_i$ vaut 1 en $x_i$ et 0 aux autres nœuds.
+for: Newton :: P(x)=y_0+f[x_0,x_1](x-x_0)~~{}+f[x_0,x_1,x_2](x-x_0)(x-x_1)~~{}+\dots :: Un point de plus ajoute un seul terme.
+for: Différences divisées :: f[x_0,x_1]=\frac{y_1-y_0}{x_1-x_0}\qquad f[x_0,x_1,x_2]=\frac{f[x_1,x_2]-f[x_0,x_1]}{x_2-x_0} :: 
+for: Erreur d'interpolation :: f(x)-P(x)~~{}=\frac{f^{(n+1)}(c)}{(n+1)!}(x-x_0)\cdots(x-x_n) :: Pour un $c$ de l'intervalle.
+for: Jacobi, Gauss-Seidel :: J=-D^{-1}(L+U)\qquad GS=-(D+L)^{-1}U :: $A=D+L+U$ : diagonale, partie du bas, partie du haut.
+for: Cholesky :: A=L\,{}^tL\qquad l_{ii}=\sqrt{a_{ii}-\sum_{k<i}l_{ik}^2}\qquad l_{ij}=\frac{a_{ij}-\sum_{k<j}l_{ik}l_{jk}}{l_{jj}} :: $A$ symétrique définie positive, $j<i$. Deux fois moins de calculs que Gauss.
+tab: = Intégration numérique
+tab: Méthode | Formule | Ordre
+tab: Rectangles à gauche | $h\sum_{i=0}^{n-1}f(x_i)$ | 1
+tab: Point milieu | $h\sum_{i=0}^{n-1}f(m_i)$ | 2
+tab: Trapèzes | $h\left[\frac{f(x_0)+f(x_n)}{2}+\sum_{i=1}^{n-1}f(x_i)\right]$ | 2
+tab: Simpson | $\frac h6\sum_{i=0}^{n-1}\left[f(x_i)+4f(m_i)+f(x_{i+1})\right]$ | 4
+tab: = Majorer l'erreur
+tab: Rectangles à gauche | Trapèzes | Simpson
+tab: $\frac{(b-a)h}{2}\max\lvert f'\rvert$ | $\frac{(b-a)h^2}{12}\max\lvert f''\rvert$ | $\frac{(b-a)h^4}{2880}\max\lvert f^{(4)}\rvert$
+pas: **Interpolation** : $n+1$ points distincts donnent un seul polynôme de degré $n$ au plus. Contrôle en remplaçant chaque point.
+pas: **Intégrale** : calcule $h$, dresse le tableau $x_i$, $f(x_i)$, puis applique la formule.
+pas: **Ordre** : refais avec $h/2$ et regarde par combien l'erreur est divisée (2, 4 ou 16).
+pas: **Gauss** : crée des zéros sous la diagonale, puis remonte. Pivot nul : échange deux lignes.
+pas: **Itératif** : vérifie la diagonale dominante, tire chaque inconnue de son équation, recommence jusqu'à ce que rien ne bouge.
+piege: Dans $L_i$, le numérateur est $x-x_j$, pas $x-x_i$.
+piege: Trapèzes : les deux bouts comptent pour une **moitié**.
+piege: Simpson s'écrit aussi $\frac h3[1,4,2,\dots,4,1]$ quand les milieux sont des nœuds. Regarde comment l'énoncé définit $h$.
+piege: Jacobi prend toutes les **anciennes** valeurs. Gauss-Seidel réutilise tout de suite les **nouvelles**.
+ex: Points $(0,1)$, $(1,3)$, $(3,2)$ : $f[0,1]=2$, $f[1,3]=-\frac12$, $f[0,1,3]=\frac{-\frac12-2}{3}=-\frac56$. $P=1+2x-\frac56x(x-1)=\mathbf{-\frac56x^2+\frac{17}{6}x+1}$. Contrôle : $P(3)=2$.
+ex: $\int_0^1e^x\,dx=1{,}71828$. Trapèzes avec $n=2$ : $\frac12\left[\frac{1+e}{2}+e^{0{,}5}\right]=\mathbf{1{,}7539}$, erreur 0,036. Avec $n=4$ : erreur 0,009, soit quatre fois moins.
+q: Par 4 points distincts, quel degré au plus ? :: 3.
+q: On divise $h$ par 2 avec Simpson : que devient l'erreur ? :: Elle est divisée par 16 environ.
+q: $\rho=1{,}2$ : la méthode converge-t-elle ? :: Pas pour tout départ : il faut $\rho<1$.
+q: Quel avantage de Newton sur Lagrange ? :: Ajouter un point ajoute un terme, sans refaire les autres.
+q: Quelle condition simple garantit Jacobi et Gauss-Seidel ? :: Une diagonale strictement dominante.

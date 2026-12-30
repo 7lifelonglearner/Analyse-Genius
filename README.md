@@ -7,7 +7,7 @@ Web app pour apprendre l'Analyse, licence 3 de génie civil, UFR SI, d'après le
 - 54 corrigés pas à pas : TD, devoirs et examens
 - 10 vraies épreuves chronométrées, des cartes, des défis, un carnet d'erreurs, un formulaire
 - 8 labos : Taylor, relief et courbes de niveau, domaines, champ de directions, ordre 2, interpolation, intégration, gammes
-- 6 PDF à télécharger, un par chapitre
+- 6 fiches de révision, une par chapitre : définitions, formules, méthode, pièges, exemple, questions. Deux pages en PDF
 
 L'app s'ouvre aussi sans réseau après une première visite. Un PDF reste disponible sans réseau une fois qu'il a été téléchargé. La progression est enregistrée dans le navigateur de chaque appareil.
 
@@ -23,7 +23,7 @@ Dans GitHub : Settings, puis Pages, puis « Deploy from a branch », branche `ma
 | `source/ana.js` | les calculs : dérivées, développements limités, équations différentielles, interpolation… |
 | `source/contenu/` | le contenu : cours (`ch0.txt` à `ch5.txt`, `lecons/`), corrigés (`ex1.txt` à `ex5.txt`), test, formulaire |
 | `source/figs.py`, `source/textures/` | figures du cours, dessins des chapitres |
-| `source/pdf/` | fabrication des PDF |
+| `source/fiches/` | les fiches de révision : un texte `chN.txt` par chapitre, les dessins dans `figures.py` |
 | `test/` | contrôles |
 
 ## Modifier le site
@@ -38,11 +38,12 @@ Pour regarder le résultat avant de l'envoyer : `python3 -m http.server`, puis o
 ### Écrire dans les fichiers `.txt`
 `$…$` pour une formule, `$$…$$` pour une formule seule sur sa ligne, `**…**` pour le gras. Un encadré commence par `:def`, `:thm`, `:ex`, `:att`, `:intu`, `:demo` ou `:stop` et finit par `:end`. `{nom}` après le titre d'un encadré lui donne un nom, et `[[nom|texte]]` ouvre cet encadré depuis n'importe quel chapitre.
 
-## Refaire les PDF
-Seulement si le contenu change. Il faut Chrome et les bibliothèques Python `playwright` et `pikepdf`.
+## Changer une fiche de révision
+Modifie `source/fiches/chN.txt` (une ligne par définition, formule, étape…), puis :
 
 ```
-python3 source/pdf/pages.py        # tous les chapitres, ou par exemple : pages.py ch3 ch5
+python3 source/fiches/fiches.py
+python3 source/fiches/pdf.py        # il faut Chrome, Playwright et pikepdf
 python3 source/build.py
 ```
 

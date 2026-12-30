@@ -1,0 +1,1 @@
+{"app": "Analyse Genius", "source": "Cours d'Analyse du Dr Hamed Fall, UFR SI, L3 Génie civil", "prefixe": "Analyse", "katex": "katex", "style": "source/style.css", "texture": "textures/t{n}.webp", "polices": "source/fiches/polices/", "titres": "polices/gabarito-latin-wght-normal.woff2", "sortie": "pdf/", "meta": "source/fiches/meta.json"}

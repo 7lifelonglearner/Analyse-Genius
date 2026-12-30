@@ -1,0 +1,43 @@
+# Les équations différentielles
+idee: L'inconnue n'est pas un nombre, c'est une **fonction**. L'équation relie cette fonction à ses dérivées : charge d'un condensateur, balancement d'un pendule, flambement d'une barre.
+idee: Pour une équation linéaire, la réponse a toujours la même forme : $y=y_0+y_p$. $y_0$ résout l'équation **sans second membre**, $y_p$ est **une** solution de l'équation complète.
+fig: trois_cas :: Second ordre sans second membre. Selon $\Delta$ : retour sans oscillation, ou oscillation amortie.
+def: Équation différentielle :: Équation qui lie une fonction inconnue $y(x)$ à ses dérivées $y'$, $y''$…
+def: Ordre :: Le plus grand ordre de dérivation qui apparaît dans l'équation.
+def: Équation sans second membre :: L'équation où l'on remplace $f(x)$ par 0. Sa solution générale est $y_0$.
+def: Solution particulière $y_p$ :: Une solution, une seule suffit, de l'équation complète.
+def: Équation caractéristique :: $ar^2+br+c=0$, obtenue en cherchant $y=e^{rx}$.
+def: Conditions initiales, aux limites :: **Initiales** : données au même instant, solution unique. **Aux limites** : données en deux points. *Une barre articulée à ses deux bouts.*
+def: Variation de la constante :: Méthode où l'on cherche $y_p$ en remplaçant la constante $k$ de $y_0$ par une fonction $k(x)$.
+for: Solution générale :: y=y_0+y_p :: Équation **linéaire**, d'ordre 1 ou 2.
+for: Ordre 1, coefficients constants :: ay'+by=0\ \Rightarrow\ y_0=k\,e^{-\frac bax} :: $k$ constante réelle.
+for: Ordre 1, coefficients variables :: a(x)y'+b(x)y=0\ \Rightarrow\ y_0=k\,e^{G(x)} :: $G$ : une primitive de $-\frac{b(x)}{a(x)}$, là où $a(x)\neq0$.
+for: Variation de la constante :: y_p=k(x)\,e^{G(x)}\qquad k'(x)=\frac{f(x)}{a(x)}\,e^{-G(x)} :: Sans constante d'intégration dans $k(x)$.
+for: Ordre 2, $\Delta>0$ :: y_0=\lambda e^{r_1x}+\mu e^{r_2x} :: Deux racines réelles $r_1$ et $r_2$.
+for: Ordre 2, $\Delta=0$ :: y_0=(\lambda+\mu x)\,e^{r_0x}\qquad r_0=-\frac{b}{2a} :: 
+for: Ordre 2, $\Delta<0$ :: y_0=e^{r_0x}(\lambda\cos\omega x+\mu\sin\omega x)\qquad\omega=\frac{\sqrt{-\Delta}}{2a} :: Racines $r_0\pm i\omega$, avec $a>0$.
+for: Variables séparables :: y'=g(x)\,h(y)\ \Rightarrow\ \int\frac{dy}{h(y)}=\int g(x)\,dx :: Homogène : pose $y=xz$. Bernoulli $y'+ay=by^m$ : pose $z=y^{1-m}$.
+for: Trois résultats :: i=\frac ER\left(1-e^{-\frac RLt}\right)\qquad\theta=\theta_0\cos\left(\sqrt{\tfrac g\ell}\,t\right)\qquad P_{cr}=\frac{\pi^2EI}{L^2} :: Circuit RL, pendule, flambement.
+tab: = Quelle forme essayer pour $y_p$
+tab: Second membre | Essaie | Si c'est déjà solution sans second membre
+tab: constante | $A$ | $Ax$
+tab: polynôme de degré $n$ | polynôme **complet** de degré $n$ | multiplie par $x$
+tab: $\alpha e^{rx}$ | $Ae^{rx}$ | $Axe^{rx}$, puis $Ax^2e^{rx}$ si racine double
+tab: $\alpha\cos\omega x+\beta\sin\omega x$ | $A\cos\omega x+B\sin\omega x$ | multiplie par $x$
+pas: Identifie : ordre, coefficients constants ou non, **intervalle**.
+pas: $y_0$ : exponentielle (ordre 1) ou équation caractéristique (ordre 2).
+pas: $y_p$ : forme du tableau, ou variation de la constante. Reporte dans l'équation pour trouver $A$.
+pas: $y=y_0+y_p$.
+pas: **À la fin seulement**, les conditions. Puis vérifie en remplaçant dans l'équation.
+piege: Fixer $k$ sur $y_0$ seule, avant d'ajouter $y_p$.
+piege: Oublier le signe moins de $-\frac ba$, ou le facteur $e^{r_0x}$ quand $\Delta<0$.
+piege: Second membre $2x$ : essaie $Ax+B$, pas seulement $Ax$.
+piege: $e^{-\ln x}=\frac1x$.
+ex: $(x+1)y'+y=6x(x+1)$, $y(1)=0$, sur $]-1,+\infty[$. $y_0=\frac{k}{x+1}$. $k'=\frac{6x(x+1)}{x+1}(x+1)=6x^2+6x$, donc $k(x)=2x^3+3x^2$.
+ex+: $y=\frac{2x^3+3x^2+k}{x+1}$. $y(1)=\frac{5+k}{2}=0$ donne $k=-5$ : $y=\mathbf{\frac{2x^3+3x^2-5}{x+1}}$.
+ex: $y''-3y'+2y=e^x$ : $r^2-3r+2=0$, racines 1 et 2. 1 est racine, donc on essaie $y_p=Axe^x$ : $-Ae^x=e^x$, $A=-1$. $y=\mathbf{\lambda e^x+\mu e^{2x}-xe^x}$.
+q: Solution de $y'+2y=0$ avec $y(0)=3$ ? :: $y=3e^{-2x}$.
+q: Combien de constantes à l'ordre 2 ? :: Deux.
+q: $r=-1\pm2i$ : quelle solution ? :: $e^{-x}(\lambda\cos2x+\mu\sin2x)$.
+q: $y'+2y=3e^{-2x}$ : quelle forme pour $y_p$ ? :: $Axe^{-2x}$, car $e^{-2x}$ est déjà solution sans second membre.
+q: Que reste-t-il de la charge d'un condensateur après $t=RC$ ? :: Environ 37 %.
